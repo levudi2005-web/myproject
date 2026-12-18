@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Giới thiệu USaD.">
+  <title>Giới thiệu | USaD</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="css/about.css?v=14">
+</head>
+<body>
+  <main class="about-page">
+    <header class="brand-header" aria-label="Thương hiệu USaD">
+      <a href="index.html" aria-label="USaD">
+        <img class="brand-lockup" src="logo and words.png?v=26" alt="USaD">
+      </a>
+    </header>
+
+    <section class="panel-tools" aria-label="Tùy chọn giao diện">
+      <div class="language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
+        <button class="language-button is-selected" id="language-vi" type="button" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+        <button class="language-button" id="language-en" type="button" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Chế độ màu">
+        <button class="theme-button is-selected" id="theme-light" type="button" aria-label="Bật chế độ sáng" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+          <span>Sáng</span>
+        </button>
+        <button class="theme-button" id="theme-dark" type="button" aria-label="Bật chế độ tối" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"></path></svg>
+          <span>Tối</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="about-board" aria-label="Thông tin USaD">
+      <article class="intro-card">
+        <div class="card-kicker">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="page-kicker">GIỚI THIỆU USaD</span>
+        </div>
+        <h1 id="page-title">Một nơi để <span>học hỏi</span>, sáng tạo và phát triển.</h1>
+        <p id="page-lead" class="page-lead">USaD là không gian gọn gàng để ghi lại điều đã học, thử ý tưởng mới và theo dõi tiến trình mỗi ngày.</p>
+        <div class="card-actions">
+          <a class="primary-button" id="primary-action" href="auth.html">Bắt đầu với USaD</a>
+          <button class="secondary-button" id="privacy-action" type="button">Cookie &amp; phiên</button>
+        </div>
+      </article>
+
+      <div class="info-board" id="info-board">
+        <button class="info-card is-active" type="button" data-page="journal">
+          <span class="info-index">01</span>
+          <strong>Nhật ký Mây</strong>
+          <p>Ghi điều đã học, điều đã làm và tâm trạng.</p>
+        </button>
+        <button class="info-card" type="button" data-page="privacy">
+          <span class="info-index">02</span>
+          <strong>Bảo mật &amp; dữ liệu</strong>
+          <p>Ưu tiên lưu trữ dữ liệu trong trình duyệt.</p>
+        </button>
+        <button class="info-card" type="button" data-page="terms">
+          <span class="info-index">03</span>
+          <strong>Điều khoản</strong>
+          <p>Phạm vi và cách sử dụng giao diện demo.</p>
+        </button>
+        <button class="info-card" type="button" data-page="contact">
+          <span class="info-index">04</span>
+          <strong>Liên hệ</strong>
+          <p>levudi2005@gmail.com</p>
+        </button>
+      </div>
+    </section>
+
+    <div class="site-links">
+      <a href="mailto:levudi2005@gmail.com">Liên hệ</a>
+      <button type="button" id="open-cookie">Cookie &amp; phiên</button>
+    </div>
+
+    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Đồng ý cookie" hidden>
+      <div>
+        <strong>Cookie và phiên làm việc</strong>
+        <p>Trang dùng lưu trữ cần thiết để ghi nhớ ngôn ngữ, giao diện và lựa chọn đồng ý.</p>
+      </div>
+      <div class="cookie-actions">
+        <button id="reject-cookies" type="button">Chỉ cần thiết</button>
+        <button id="accept-cookies" type="button">Chấp nhận</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/about.js" defer></script>
+</body>
+</html>

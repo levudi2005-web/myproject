@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập | USaD</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="css/style.css?v=37">
+</head>
+<body>
+  <main class="login-page">
+    <header class="brand-header" aria-label="Thương hiệu USaD">
+      <a href="index.html" aria-label="Về trang giới thiệu USaD">
+        <img class="brand-lockup" src="logo and words.png?v=26" alt="USaD">
+      </a>
+    </header>
+
+    <section class="form-panel" aria-label="Đăng nhập USaD">
+      <div class="panel-tools">
+        <div class="language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
+          <button class="language-button is-selected" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="language-button" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="Chế độ màu">
+          <button class="theme-button is-selected" type="button" data-theme="light" aria-label="Bật chế độ sáng" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            <span>Sáng</span>
+          </button>
+          <button class="theme-button" type="button" data-theme="dark" aria-label="Bật chế độ tối" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"></path></svg>
+            <span>Tối</span>
+          </button>
+        </div>
+      </div>
+
+      <article class="login-card">
+        <section class="auth-view" id="login-view" data-auth-view="login" aria-labelledby="login-title">
+          <header class="login-heading">
+            <h2 id="login-title" tabindex="-1">Đăng nhập vào USaD</h2>
+          </header>
+
+          <form class="login-form" id="login-form" method="post" novalidate>
+            <div class="field" id="username-field">
+              <label for="username">Tên đăng nhập hoặc email</label>
+              <div class="input-wrap" data-filled="false">
+                <input id="username" name="username" type="text" autocomplete="username" required>
+              </div>
+            </div>
+
+            <div class="field" id="password-field">
+              <div class="field-label-row">
+                <label for="password">Mật khẩu</label>
+                <a class="static-link" href="#forgot-password" data-auth-link="forgot-password">Quên mật khẩu?</a>
+              </div>
+              <div class="input-wrap" data-filled="false">
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+                <button class="password-toggle" type="button" aria-label="Hiện mật khẩu" aria-pressed="false">
+                  <svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"></circle><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-options">
+              <label class="remember">
+                <input type="checkbox" name="remember">
+                <span class="checkmark" aria-hidden="true"></span>
+                <span>Ghi nhớ tôi</span>
+              </label>
+            </div>
+
+            <button class="submit-button" id="login-button" type="submit" data-state="ready">
+              <span class="submit-spinner" aria-hidden="true"></span>
+              <span class="submit-label">
+                <span class="submit-copy" data-submit-copy="normal">Đăng nhập</span>
+                <span class="submit-copy" data-submit-copy="loading">Đang xử lý...</span>
+              </span>
+            </button>
+
+            <p class="form-feedback" id="form-feedback" data-message="none" data-kind="info" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="separator"><span>Hoặc tiếp tục với</span></div>
+          <div class="social-buttons" role="group" aria-label="Phương thức đăng nhập">
+            <button class="social-button" type="button" data-social="Facebook" aria-label="Đăng nhập bằng Facebook">
+              <svg class="social-mark facebook-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2V10H7.5v3h2.7v8z"></path></svg>
+              <span>Facebook</span>
+            </button>
+            <button class="social-button" type="button" data-social="Google" aria-label="Đăng nhập bằng Google">
+              <svg class="social-mark google-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.8 3-4.4 3-7.3z"></path><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"></path><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.2 1.1 4.6L6.4 14z"></path><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.8 9.8 0 0 0 12 2a10 10 0 0 0-8.9 5.4l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z"></path></svg>
+              <span>Google</span>
+            </button>
+            <button class="social-button" type="button" data-social="X" aria-label="Đăng nhập bằng X">
+              <svg class="social-mark x-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.5 22H3.3l7.5-8.6L3 2h6.3l4.3 5.7L18.9 2Zm-1.1 18h1.7L8.2 3.9H6.4L17.8 20Z"></path></svg>
+              <span>X</span>
+            </button>
+          </div>
+
+          <p class="signup-prompt">
+            <span>Chưa có tài khoản?</span>
+            <a class="static-link" href="#signup" data-auth-link="signup">Tạo tài khoản</a>
+          </p>
+        </section>
+
+        <section class="auth-view" id="signup-view" data-auth-view="signup" aria-labelledby="signup-title" hidden>
+          <header class="login-heading">
+            <h2 id="signup-title" tabindex="-1">Tạo tài khoản</h2>
+          </header>
+
+          <form class="login-form" id="signup-form" method="post" novalidate>
+            <div class="field" id="signup-username-field">
+              <label for="signup-username">Tên đăng nhập</label>
+              <div class="input-wrap" data-filled="false"><input id="signup-username" type="text" autocomplete="username" required></div>
+            </div>
+            <div class="field" id="signup-email-field">
+              <label for="signup-email">Email</label>
+              <div class="input-wrap" data-filled="false"><input id="signup-email" type="email" autocomplete="email" required></div>
+            </div>
+            <div class="field" id="signup-password-field">
+              <label for="signup-password">Mật khẩu</label>
+              <div class="input-wrap" data-filled="false">
+                <input id="signup-password" type="password" autocomplete="new-password" required>
+                <button class="password-toggle" type="button" data-password-target="signup-password" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"></circle><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+              </div>
+            </div>
+            <div class="field" id="signup-confirm-field">
+              <label for="signup-confirm">Xác nhận mật khẩu</label>
+              <div class="input-wrap" data-filled="false">
+                <input id="signup-confirm" type="password" autocomplete="new-password" required>
+                <button class="password-toggle" type="button" data-password-target="signup-confirm" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"></circle><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+              </div>
+            </div>
+            <label class="consent-row">
+              <input id="signup-consent" type="checkbox" required>
+              <span class="checkmark" aria-hidden="true"></span>
+              <span><span>Tôi đã đọc và đồng ý với </span><a href="about.html#privacy" target="_blank" rel="noopener">Chính sách dữ liệu</a><span> và </span><a href="about.html" target="_blank" rel="noopener">Điều khoản sử dụng</a>.</span>
+            </label>
+            <button class="submit-button auth-submit" type="submit" id="signup-button">Tạo tài khoản</button>
+            <p class="form-feedback" id="signup-feedback" data-message="none" data-kind="info" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="separator"><span>Hoặc đăng ký với</span></div>
+          <div class="social-buttons" role="group" aria-label="Phương thức đăng ký">
+            <button class="social-button" type="button" data-social="Facebook" aria-label="Đăng ký bằng Facebook">
+              <svg class="social-mark facebook-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2V10H7.5v3h2.7v8z"></path></svg>
+              <span>Facebook</span>
+            </button>
+            <button class="social-button" type="button" data-social="Google" aria-label="Đăng ký bằng Google">
+              <svg class="social-mark google-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.8 3-4.4 3-7.3z"></path><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"></path><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.2 1.1 4.6L6.4 14z"></path><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.8 9.8 0 0 0 12 2a10 10 0 0 0-8.9 5.4l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z"></path></svg>
+              <span>Google</span>
+            </button>
+            <button class="social-button" type="button" data-social="X" aria-label="Đăng ký bằng X">
+              <svg class="social-mark x-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.5 22H3.3l7.5-8.6L3 2h6.3l4.3 5.7L18.9 2Zm-1.1 18h1.7L8.2 3.9H6.4L17.8 20Z"></path></svg>
+              <span>X</span>
+            </button>
+          </div>
+
+          <p class="signup-prompt"><span>Đã có tài khoản?</span><a class="static-link" href="#" data-auth-link="login">Đăng nhập</a></p>
+        </section>
+
+        <section class="auth-view" id="forgot-view" data-auth-view="forgot-password" aria-labelledby="forgot-title" hidden>
+          <header class="login-heading">
+            <h2 id="forgot-title" tabindex="-1">Khôi phục mật khẩu</h2>
+          </header>
+          <div class="recovery-steps" aria-label="Tiến trình khôi phục">
+            <span class="recovery-step is-active" data-step-indicator="email">1</span>
+            <span class="recovery-line"></span>
+            <span class="recovery-step" data-step-indicator="otp">2</span>
+            <span class="recovery-line"></span>
+            <span class="recovery-step" data-step-indicator="reset">3</span>
+          </div>
+
+          <form class="login-form recovery-form" id="forgot-email-form" novalidate>
+            <div class="field" id="forgot-email-field">
+              <label for="forgot-email">Email</label>
+              <div class="input-wrap" data-filled="false"><input id="forgot-email" type="email" autocomplete="email" required></div>
+            </div>
+            <button class="submit-button auth-submit" type="submit">Gửi mã OTP</button>
+          </form>
+
+          <form class="login-form recovery-form" id="forgot-otp-form" novalidate hidden>
+            <div class="field">
+              <label for="recovery-otp">Mã OTP 6 số</label>
+              <div class="otp-inputs" id="recovery-otp">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Số OTP 1">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số OTP 2">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số OTP 3">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số OTP 4">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số OTP 5">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số OTP 6">
+              </div>
+            </div>
+            <button class="submit-button auth-submit" type="submit">Xác nhận OTP</button>
+            <button class="resend-button" id="resend-otp" type="button">Gửi lại mã OTP</button>
+          </form>
+
+          <form class="login-form recovery-form" id="forgot-reset-form" novalidate hidden>
+            <div class="field" id="reset-password-field">
+              <label for="reset-password">Mật khẩu mới</label>
+              <div class="input-wrap" data-filled="false">
+                <input id="reset-password" type="password" autocomplete="new-password" required>
+                <button class="password-toggle" type="button" data-password-target="reset-password" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"></circle><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+              </div>
+            </div>
+            <div class="field" id="reset-confirm-field">
+              <label for="reset-confirm">Xác nhận mật khẩu mới</label>
+              <div class="input-wrap" data-filled="false">
+                <input id="reset-confirm" type="password" autocomplete="new-password" required>
+                <button class="password-toggle" type="button" data-password-target="reset-confirm" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"></circle><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+              </div>
+            </div>
+            <button class="submit-button auth-submit" type="submit">Đặt lại mật khẩu</button>
+          </form>
+
+          <p class="form-feedback" id="forgot-feedback" data-message="none" data-kind="info" role="status" aria-live="polite"></p>
+          <p class="signup-prompt"><a class="static-link" href="#" data-auth-link="login">Quay lại đăng nhập</a></p>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/github-auth.js" defer></script>
+</body>
+</html>
