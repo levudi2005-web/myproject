@@ -1,4 +1,27 @@
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
+
+const BASE = "https://usad.duckdns.org";
+const DEMO_CREDENTIALS = process.env.USAD_DEMO_CREDENTIALS || "/etc/usad/demo-credentials.txt";
+
+function readDemoCredentials() {
+  const text = readFileSync(DEMO_CREDENTIALS, "utf8");
+  const username = (text.match(/^username:\s*(.+)$/m) || [])[1];
+  const password = (text.match(/^password:\s*(.+)$/m) || [])[1];
+  if (!username || !password) throw new Error(`Missing username/password in ${DEMO_CREDENTIALS}`);
+  return { username: username.trim(), password: password.trim() };
+}
+
+async function loginDemo(context) {
+  const credentials = readDemoCredentials();
+  const response = await context.request.post(`${BASE}/api/auth/login`, {
+    headers: { origin: BASE, referer: `${BASE}/auth.html` },
+    data: { identifier: credentials.username, password: credentials.password, remember: false }
+  });
+  if (!response.ok()) {
+    throw new Error(`Demo login failed with HTTP ${response.status()}`);
+  }
+}
 
 export async function launch() {
   const browser = await chromium.launch({ headless: true });
@@ -11,6 +34,7 @@ export async function newPage(browser, options = {}) {
     viewport: options.viewport || { width: 1440, height: 900 },
     acceptDownloads: true
   });
+  await loginDemo(context);
   const page = await context.newPage();
   const logs = { errors: [], warnings: [], pageErrors: [], failed: [] };
   page.on("console", (message) => {
@@ -22,8 +46,12 @@ export async function newPage(browser, options = {}) {
   page.on("response", (response) => {
     if (response.status() >= 400) logs.failed.push(`${response.status()} ${response.url()}`);
   });
-  page.on("requestfailed", (request) => logs.failed.push(`FAIL ${request.url()} ${request.failure()?.errorText}`));
-  await page.goto("https://usad.duckdns.org/tools/database-studio/", { waitUntil: "domcontentloaded", timeout: 30000 });
+  page.on("requestfailed", (request) => {
+    const failure = request.failure()?.errorText || "";
+    if (failure.includes("ERR_ABORTED")) return;
+    logs.failed.push(`FAIL ${request.url()} ${failure}`);
+  });
+  await page.goto(`${BASE}/tools/database-studio/`, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForFunction(() => window.usadStudio && document.querySelector("#status-counts")?.textContent?.length > 0, { timeout: 20000 });
   await page.waitForTimeout(400);
   return { context, page, logs };

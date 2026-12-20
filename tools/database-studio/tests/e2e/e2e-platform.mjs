@@ -9,8 +9,15 @@ function readCredentials(file) {
   const text = readFileSync(file, "utf8");
   const username = (text.match(/^username:\s*(.+)$/m) || [])[1];
   const password = (text.match(/^password:\s*(.+)$/m) || [])[1];
+  const cscCode = (text.match(/^CSC \(4 digits\):\s*(\d+)\s*$/m) || [])[1] || "";
+  const mmdCode = (text.match(/^MMD \(6 digits\):\s*(\d+)\s*$/m) || [])[1] || "";
   if (!username || !password) throw new Error(`Missing username/password in ${file}`);
-  return { username: username.trim(), password: password.trim() };
+  return {
+    username: username.trim(),
+    password: password.trim(),
+    cscCode: cscCode.trim(),
+    mmdCode: mmdCode.trim()
+  };
 }
 
 const USER = readCredentials("/etc/usad/demo-credentials.txt");
@@ -64,7 +71,11 @@ try {
     mimeType: "text/plain",
     buffer: Buffer.from("workspace-ui-smoke")
   });
-  await page.waitForSelector("#file-list tr", { timeout: 20000 });
+  await page.waitForFunction(
+    () => document.querySelector("#file-list")?.innerText.includes("ui-smoke.txt"),
+    null,
+    { timeout: 20000 }
+  );
   assert((await page.locator("#file-list").innerText()).includes("ui-smoke.txt"), "workspace file upload visible in UI");
   await page.locator("#file-list tr", { hasText: "ui-smoke.txt" }).locator("button").click();
   await page.waitForFunction(
@@ -104,6 +115,8 @@ try {
   assert((await adminPage.locator("#admin-login-view").isVisible()), "admin login view is visible");
   await adminPage.fill("#admin-identifier", ADMIN.username);
   await adminPage.fill("#admin-password", ADMIN.password);
+  if (ADMIN.cscCode) await adminPage.fill("#admin-csc-code", ADMIN.cscCode);
+  if (ADMIN.mmdCode) await adminPage.fill("#admin-mmd-code", ADMIN.mmdCode);
   await Promise.all([
     adminPage.waitForSelector("#admin-dashboard:not([hidden])", { timeout: 20000 }),
     adminPage.click("#admin-login-button")
@@ -115,7 +128,7 @@ try {
   );
   const usersText = await adminPage.locator("#admin-users-body").innerText();
   assert(usersText.includes("demo_user") && usersText.includes("/ 100.0 MB"), "admin sees user workspace quota");
-  assert(usersText.includes("Không dùng Docker (admin)"), "admin row shows no Docker workspace");
+  assert(usersText.includes("Không dùng Docker"), "admin row shows no Docker workspace");
   assert((await adminPage.locator("#runtime-available").innerText()) === "Đang hoạt động", "admin sees Docker runtime");
   await adminPage.screenshot({ path: "/tmp/usad-admin.png", fullPage: true });
   await adminContext.close();

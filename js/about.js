@@ -31,6 +31,7 @@ const languageVi = document.querySelector("#language-vi");
 const languageEn = document.querySelector("#language-en");
 const themeLight = document.querySelector("#theme-light");
 const themeDark = document.querySelector("#theme-dark");
+const themeManager = typeof window !== "undefined" && window.USADTheme ? window.USADTheme : null;
 const currentLanguage = () => (document.documentElement.lang === "en" ? "en" : "vi");
 
 function setText(id, value) {
@@ -74,6 +75,10 @@ function applyLanguage(language) {
 
 function setTheme(theme) {
   const nextTheme = theme === "dark" ? "dark" : "light";
+  if (themeManager) {
+    themeManager.apply(nextTheme, { persist: true });
+    return;
+  }
   document.documentElement.dataset.theme = nextTheme;
   localStorage.setItem("usad_theme", nextTheme);
   if (themeLight) {
@@ -88,8 +93,10 @@ function setTheme(theme) {
 
 if (languageVi) languageVi.addEventListener("click", () => applyLanguage("vi"));
 if (languageEn) languageEn.addEventListener("click", () => applyLanguage("en"));
-if (themeLight) themeLight.addEventListener("click", () => setTheme("light"));
-if (themeDark) themeDark.addEventListener("click", () => setTheme("dark"));
+if (!themeManager) {
+  if (themeLight) themeLight.addEventListener("click", () => setTheme("light"));
+  if (themeDark) themeDark.addEventListener("click", () => setTheme("dark"));
+}
 
 applyLanguage(localStorage.getItem("usad_language") === "en" ? "en" : "vi");
 setTheme(localStorage.getItem("usad_theme") === "dark" ? "dark" : "light");

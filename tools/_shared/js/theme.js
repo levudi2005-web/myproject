@@ -10,6 +10,8 @@ export function getTheme() {
 export function applyTheme(theme, { persist = true } = {}) {
   current = theme === "dark" ? "dark" : "light";
   document.documentElement.dataset.theme = current;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", current === "dark" ? "#060c19" : "#2877f5");
   if (persist) {
     try {
       localStorage.setItem("usad_theme", current);
@@ -44,7 +46,7 @@ export function initTheme() {
   }
   applyTheme(saved, { persist: false });
   document.querySelectorAll("button[data-theme]").forEach((button) => {
-    if (button.dataset.themeBound === "1") return;
+    if (button.dataset.themeBound === "1" || button.dataset.themeSyncBound === "1") return;
     button.dataset.themeBound = "1";
     button.addEventListener("click", () => applyTheme(button.getAttribute("data-theme")));
   });

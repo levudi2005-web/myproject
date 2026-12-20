@@ -477,6 +477,7 @@ uses a non-runnable operator template, and L-04 is documented for Java.
   grow-only resize of the ext4 image, and reject allocations beyond the pool
   (HTTP 507). Threshold notifications use 70/80/90/100 % of the shared pool;
   no `storage_quota_alert` notifications remain after smoke cleanup.
-- **Rollback point:** `backups/usad_pre_hardening_2026-12-20_234025.sql.gz`
+- **Rollback point:** `/var/backups/usad/usad_pre_hardening_2026-12-20_234025.sql.gz`
+  (stored root-only outside the webroot; `/backups/*` is denied by Nginx)
   (gzip integrity checked). The backup predates the hardening changes and is the
   restore point for rollback.

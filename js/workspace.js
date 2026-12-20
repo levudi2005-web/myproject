@@ -1,5 +1,7 @@
 "use strict";
 
+const themeManager = typeof window !== "undefined" && window.USADTheme ? window.USADTheme : null;
+
 const translations = {
   vi: {
     "nav.home": "Trang chủ",
@@ -278,10 +280,15 @@ function applyLanguage(nextLanguage) {
 }
 
 function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
-  localStorage.setItem("usad_theme", document.documentElement.dataset.theme);
+  const nextTheme = theme === "dark" ? "dark" : "light";
+  if (themeManager) {
+    themeManager.apply(nextTheme, { persist: true });
+    return;
+  }
+  document.documentElement.dataset.theme = nextTheme;
+  localStorage.setItem("usad_theme", nextTheme);
   document.querySelectorAll("button[data-theme]").forEach((button) => {
-    const selected = button.dataset.theme === document.documentElement.dataset.theme;
+    const selected = button.dataset.theme === nextTheme;
     button.classList.toggle("is-selected", selected);
     button.setAttribute("aria-pressed", String(selected));
   });
@@ -695,9 +702,11 @@ async function initialize() {
 document.querySelectorAll("[data-language]").forEach((button) => {
   button.addEventListener("click", () => applyLanguage(button.dataset.language));
 });
-document.querySelectorAll("button[data-theme]").forEach((button) => {
-  button.addEventListener("click", () => applyTheme(button.dataset.theme));
-});
+if (!themeManager) {
+  document.querySelectorAll("button[data-theme]").forEach((button) => {
+    button.addEventListener("click", () => applyTheme(button.dataset.theme));
+  });
+}
 
 elements.uploadButton.addEventListener("click", () => elements.fileInput.click());
 elements.fileInput.addEventListener("change", () => uploadFiles(elements.fileInput.files));

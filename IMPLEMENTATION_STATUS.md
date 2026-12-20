@@ -230,14 +230,15 @@ hardening migration `V003__hardening_audit_mfa_storage.sql`.
 | --- | --- | --- |
 | Auth / RBAC | Admin roles blocked from user login; admin portal uses separate cookie (`usad_admin_session`, `Path=/api/admin`, `SameSite=Strict`); mutations require `X-USaD-Admin: 1` | ✅ PASS |
 | OTP hardening | `USAD_OTP_DEV_MODE=0` in `/etc/usad/backend.env`; live `/api/auth/register` and `/api/auth/resend-otp` responses omit `devOtp`; password-reset responses use the same flag guard; `/api/admin/security-center` returns `otpDevMode: false` | ✅ PASS |
-| Admin portal MFA | `/api/admin/mfa/{status,enroll,confirm,disable}` wired in `admin/index.html` + `admin/admin.js`; status shows disabled and no credentials stored for the seed admin | ✅ PASS |
+| Admin portal MFA | `/api/admin/mfa/{status,enroll,confirm,disable}` wired in `admin/index.html` + `admin/admin.js`; status shows disabled; seed admin has a security card (CSC/MMD) whose values exist only in the root-only host credential file | ✅ PASS |
 | Audit log | 5 triggers present (`trg_audit_logs_no_update`, `_no_delete`, `_require_chain`, `trg_audit_chain_no_delete`, `_guard_update`); `verifyChain()` → `valid: true`, 24 chained + 54 legacy entries, head `audit_id=96`, `chainHeadMatches: true` | ✅ PASS |
 | Audit actor immutability | `fk_audit_logs_actor` removed from schema and V003; registering and deleting a test account left the chain valid with the historical actor id intact | ✅ PASS |
 | Login outcome constraint | `chk_login_events_outcome` includes `mfa_failed` in `03_constraints.sql` and V003 §7; verified in `information_schema.CHECK_CONSTRAINTS` | ✅ PASS |
 | Workspace pool | `USAD_WORKSPACE_TOTAL_GB=20`, default quota 100 MB/account; overview/monitoring expose pool totals; quota API enforces ≥16 MB, grow-only resize, pool guard returns 507 | ✅ PASS |
 | Admin UI sections | Pool usage, MFA, security centre, audit-log table and per-user quota controls present and element ids match between `admin/index.html` and `admin/admin.js` | ✅ PASS |
 | Database shape | 47 base tables + 3 views in schema `usad`; 78 audit rows (54 legacy + 24 chained, ids 17–96); no smoke users/workspaces/notifications left | ✅ PASS |
-| Backup / rollback | `backups/usad_pre_hardening_2026-12-20_234025.sql.gz` passes `gzip -t` | ✅ PASS |
+| Backup / rollback | `/var/backups/usad/usad_pre_hardening_2026-12-20_234025.sql.gz` (root-only, outside webroot) passes `gzip -t` | ✅ PASS |
+| Credential rotation / webroot seal | Admin and demo passwords rotated (bcrypt cost 12) and all prior sessions revoked; seed SQL holds only hashes; nginx returns 403 for backups, credential paths, docs, tests, dependencies and metadata; public login no longer names an admin role | ✅ PASS |
 
 ### Test suites (all green after the FK drop and UI completion)
 

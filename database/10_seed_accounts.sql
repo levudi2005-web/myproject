@@ -1,8 +1,7 @@
 -- Seed the two real bootstrap accounts used on the USaD installation.
 -- This file contains bcrypt hashes only, never plaintext passwords.
--- Passwords are stored outside the repository in:
---   /etc/usad/admin-credentials.txt  (admin portal: /admin/)
---   /etc/usad/demo-credentials.txt   (user portal:  /auth.html -> /workspace.html)
+-- Operational credentials are issued outside the repository with root-only
+-- permissions; never commit plaintext passwords or host credential paths here.
 --
 -- The script is idempotent and resets the two known accounts to the seeded
 -- credentials, active status and latest policy acceptances.
@@ -26,7 +25,7 @@ VALUES (@admin_id, 'Quản trị USaD', 'vi', 'Asia/Ho_Chi_Minh')
 ON DUPLICATE KEY UPDATE display_name = VALUES(display_name);
 
 INSERT INTO user_credentials (user_id, password_hash, password_changed_at, must_reset_password)
-VALUES (@admin_id, '$2b$12$y.mP6TXcIWvP/C6uf3iEseFwpoRY0VomoBvIp.jXLYJALCUAVaWOC', NOW(6), 0)
+VALUES (@admin_id, '$2b$12$C1ZvDQXEMFxeGKmZqckx3uN1y1WpFkbROs.yoHLpmacY/I.iqmxHm', NOW(6), 0)
 ON DUPLICATE KEY UPDATE
   password_hash = VALUES(password_hash),
   password_changed_at = NOW(6),
@@ -53,7 +52,7 @@ VALUES (@demo_id, 'Demo User', 'vi', 'Asia/Ho_Chi_Minh')
 ON DUPLICATE KEY UPDATE display_name = VALUES(display_name);
 
 INSERT INTO user_credentials (user_id, password_hash, password_changed_at, must_reset_password)
-VALUES (@demo_id, '$2b$12$4E4BvnyPhgPNKBZ4U6Pff.O2PrYo55zH2dQ.1kwx/MwW0ZBB/IfDS', NOW(6), 0)
+VALUES (@demo_id, '$2b$12$QPOiV9hOGkSfG/KFgfOnPOgvQzj9AeMiNKflZ4vRXoDAS743scGEi', NOW(6), 0)
 ON DUPLICATE KEY UPDATE
   password_hash = VALUES(password_hash),
   password_changed_at = NOW(6),

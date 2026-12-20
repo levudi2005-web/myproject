@@ -1,5 +1,7 @@
 "use strict";
 
+const themeManager = typeof window !== "undefined" && window.USADTheme ? window.USADTheme : null;
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -93,6 +95,10 @@ function setFeedback(target, kind, message) {
 
 function applyTheme(theme) {
   const next = theme === "dark" ? "dark" : "light";
+  if (themeManager) {
+    themeManager.apply(next, { persist: true });
+    return;
+  }
   document.documentElement.dataset.theme = next;
   localStorage.setItem("usad_theme", next);
   $$("button[data-theme]").forEach((button) => {
@@ -1185,7 +1191,9 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-$$("button[data-theme]").forEach((button) => button.addEventListener("click", () => applyTheme(button.dataset.theme)));
+if (!themeManager) {
+  $$("button[data-theme]").forEach((button) => button.addEventListener("click", () => applyTheme(button.dataset.theme)));
+}
 $$(".admin-nav-item").forEach((button) => button.addEventListener("click", () => switchPanel(button.dataset.panel)));
 $$("[data-goto-panel]").forEach((button) => button.addEventListener("click", () => switchPanel(button.dataset.gotoPanel)));
 $("#user-search").addEventListener("input", (event) => {

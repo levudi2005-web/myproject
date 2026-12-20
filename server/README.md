@@ -172,10 +172,10 @@ USAD_HMAC_SECRET="$(openssl rand -hex 32)" USAD_OTP_DEV_MODE=1 node index.js
 
 ```sh
 cd /var/www/usad/myproject/server
-node scripts/create-account.js --username admin --email admin@usad.local \
+node scripts/create-account.js --username example_admin --email admin@example.com \
   --password '<STRONG_ADMIN_PASSWORD>' --role admin --display-name "Quản trị USaD"
-node scripts/create-account.js --username demo_user --email demo.user@usad.local \
-  --password '<STRONG_USER_PASSWORD>' --role user --granted-by admin
+node scripts/create-account.js --username example_user --email user@example.com \
+  --password '<STRONG_USER_PASSWORD>' --role user --granted-by example_admin
 ```
 
 Tài khoản được tạo ở trạng thái `active` (`email_verified_at` đã đặt) với đủ

@@ -2,6 +2,7 @@
 
 const languageButtons = document.querySelectorAll("[data-language]");
 const themeButtons = document.querySelectorAll("button[data-theme]");
+const themeManager = typeof window !== "undefined" && window.USADTheme ? window.USADTheme : null;
 const authViews = document.querySelectorAll("[data-auth-view]");
 const loginForm = document.querySelector("#login-form");
 const signupForm = document.querySelector("#signup-form");
@@ -49,10 +50,15 @@ async function tryApi(path, options) {
 }
 
 function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem("usad_theme", theme);
+  const nextTheme = theme === "dark" ? "dark" : "light";
+  if (themeManager) {
+    themeManager.apply(nextTheme, { persist: true });
+    return;
+  }
+  document.documentElement.dataset.theme = nextTheme;
+  localStorage.setItem("usad_theme", nextTheme);
   themeButtons.forEach((button) => {
-    const selected = button.dataset.theme === theme;
+    const selected = button.dataset.theme === nextTheme;
     button.classList.toggle("is-selected", selected);
     button.setAttribute("aria-pressed", String(selected));
   });
@@ -205,7 +211,9 @@ document.querySelectorAll("[data-auth-link]").forEach((link) => {
 
 window.addEventListener("popstate", () => setView(getView()));
 
-themeButtons.forEach((button) => button.addEventListener("click", () => setTheme(button.dataset.theme)));
+if (!themeManager) {
+  themeButtons.forEach((button) => button.addEventListener("click", () => setTheme(button.dataset.theme)));
+}
 languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language)));
 
 setTheme(localStorage.getItem("usad_theme") === "dark" ? "dark" : "light");

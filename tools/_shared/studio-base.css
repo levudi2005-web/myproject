@@ -1,57 +1,58 @@
 /* USaD shared studio tokens and shell (header + toolbar). No external assets. */
 :root {
   color-scheme: light;
-  --page-bg: #ffffff;
+  --page-bg: #f4f7ff;
   --surface: #ffffff;
-  --surface-2: #f5f7ff;
-  --surface-3: #e9f0ff;
-  --text: #101f68;
-  --muted: #596b9e;
+  --surface-2: #f7f9ff;
+  --surface-3: #eef4ff;
+  --text: #0c1b45;
+  --muted: #5b6f9e;
   --brand: #2877f5;
   --brand-contrast: #ffffff;
-  --line: #e4ebff;
+  --line: rgba(35, 78, 173, 0.12);
   --field-border: #bdcfee;
-  --danger: #cf222e;
-  --success: #1a7f37;
-  --warning: #b45309;
+  --danger: #dc2626;
+  --success: #0f9f6e;
+  --warning: #f59e0b;
   --canvas-bg: #f7f9fe;
   --canvas-dot: #dbe5f8;
   --node-bg: #ffffff;
   --node-border: #d7e2f8;
-  --node-text: #101f68;
-  --node-muted: #596b9e;
-  --selection-ring: rgba(40, 119, 245, .3);
+  --node-text: #0c1b45;
+  --node-muted: #5b6f9e;
+  --selection-ring: rgba(40, 119, 245, .22);
   --marquee-stroke: #2877f5;
   --marquee-fill: rgba(40, 119, 245, .1);
-  --shadow-lg: 0 18px 48px rgba(16, 31, 104, .2);
+  --shadow-lg: 0 34px 80px rgba(16, 41, 105, .16);
   --font-stack: "Barlow Semi Condensed", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono-stack: "JetBrains Mono", "Cascadia Mono", ui-monospace, Menlo, monospace;
 }
 
 :root[data-theme="dark"] {
-  --page-bg: #0f1420;
-  --surface: #161d2c;
-  --surface-2: #1c2536;
-  --surface-3: #243049;
-  --text: #e6ecf7;
-  --muted: #93a1bf;
+  color-scheme: dark;
+  --page-bg: #060c19;
+  --surface: #0e1a33;
+  --surface-2: #12203d;
+  --surface-3: #1a2b50;
+  --text: #edf4ff;
+  --muted: #91a4c9;
   --brand: #5b9bff;
   --brand-contrast: #08111f;
-  --line: #26314a;
-  --field-border: #3a4863;
-  --danger: #ff6b7a;
-  --success: #4cc38a;
-  --warning: #e3a44f;
-  --canvas-bg: #111827;
-  --canvas-dot: #2a3448;
-  --node-bg: #182133;
-  --node-border: #2b3852;
-  --node-text: #e6ecf7;
-  --node-muted: #93a1bf;
-  --selection-ring: rgba(91, 155, 255, .4);
+  --line: rgba(144, 177, 255, 0.15);
+  --field-border: rgba(144, 177, 255, 0.28);
+  --danger: #ff7b7b;
+  --success: #3ee0a3;
+  --warning: #ffb454;
+  --canvas-bg: #0a1328;
+  --canvas-dot: #223355;
+  --node-bg: #0e1a33;
+  --node-border: #2a3c63;
+  --node-text: #edf4ff;
+  --node-muted: #91a4c9;
+  --selection-ring: rgba(91, 155, 255, .28);
   --marquee-stroke: #5b9bff;
   --marquee-fill: rgba(91, 155, 255, .14);
-  --shadow-lg: 0 18px 48px rgba(0, 0, 0, .55);
+  --shadow-lg: 0 40px 90px rgba(0, 0, 0, .5);
 }
 
 * { box-sizing: border-box; }
