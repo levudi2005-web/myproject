@@ -8,12 +8,13 @@ Mọi dữ liệu dự án nằm trong IndexedDB/localStorage của trình duy�
 
 ## Tính năng chính
 
-- **30 hình vẽ trong 5 nhóm** (`general`, `flowchart`, `uml`, `network`, `bpmn`): hình chữ nhật, bo góc,
+- **44 hình vẽ trong 5 nhóm** (`general`, `flowchart`, `uml`, `network`, `bpmn`): hình chữ nhật, bo góc,
   tròn, thoi, lục giác, text, group frame, terminator, process, decision, data, document, database,
   actor, use case, class, component, interface, note, server, router, switch, firewall, cloud,
   BPMN start/end/task/gateway/intermediate event/subprocess.
-- **11 mẫu sơ đồ** (kèm trang trống): flowchart, decision tree, mind map, org chart, network,
-  use case, class diagram, BPMN, cloud architecture, roadmap; nhãn mẫu được bản địa hóa VI/EN,
+- **16 mẫu sơ đồ** (kèm trang trống): flowchart, decision tree, mind map, org chart, network,
+  use case, class diagram, BPMN, cloud architecture, roadmap, SWOT, sequence, fishbone, customer journey,
+  strategy pyramid; nhãn mẫu được bản địa hóa VI/EN,
   id và topology giữ ổn định khi đổi ngôn ngữ.
 - **Khung vẽ SVG tương tác**: grid + snap (mặc định 8 px), zoom 15%–300%, pan (Space + kéo hoặc chuột giữa,
   cuộn), fit toàn bộ / fit vùng chọn, minimap điều hướng, marquee chọn nhiều, kéo di chuyển,
@@ -100,6 +101,7 @@ tools/diagram-studio/
 │   ├── templates-part1.js   # Blank, flowchart, decision tree, mind map
 │   ├── templates-part2.js   # Org chart, network, use case, class diagram
 │   ├── templates-part3.js   # BPMN, cloud, roadmap
+│   ├── templates-part4.js   # SWOT, sequence, fishbone, journey, pyramid
 │   ├── inspector.js         # Nhãn, hình học, màu, cạnh, align/distribute, layer, grid/snap
 │   ├── dialogs.js           # Modal mẫu, dự án, nhập/xuất, trợ giúp, xác nhận, toast
 │   ├── export.js            # SVG/PNG/PDF/JSON/JSON.gz, parseDiagramText/Bytes
@@ -166,7 +168,7 @@ tools/diagram-studio/
 ## Sử dụng nhanh
 
 1. Mở `/tools/diagram-studio/` (đi từ thẻ **Diagram Studio** trên trang chủ hoặc từ workspace).
-2. Chọn **Mẫu sơ đồ** để bắt đầu từ 1 trong 11 mẫu, hoặc kéo/chọn hình trong palette bên trái.
+2. Chọn **Mẫu sơ đồ** để bắt đầu từ 1 trong 16 mẫu, hoặc kéo/chọn hình trong palette bên trái.
 3. Kéo hình để di chuyển, kéo 8 handle để resize, kéo từ chấm tròn ở 4 cạnh để nối sang hình khác;
    double-click / `Enter` / `F2` để sửa nhãn, dùng inspector bên phải để tinh chỉnh style và căn chỉnh.
 4. **Tự động bố trí** dùng dagre theo hướng đã chọn; **Xuất** để tải SVG/PNG/PDF/JSON/JSON.gz;
@@ -190,13 +192,13 @@ chỉ khai báo devDependencies (`fake-indexeddb`, `playwright`), không có dep
 ```sh
 cd tools/diagram-studio
 npm install        # chỉ cài devDependencies cho test
-npm test           # 60 unit tests: node --test tests/
+npm test           # 66 unit tests: node --test tests/
 ```
 
 Các file unit test: `model.test.js` (schema/sanitize/giới hạn), `store.test.js` (history/selection/clipboard),
 `geometry.test.js` (neo cạnh, nhãn, snap), `viewport.test.js` (zoom/fit/chuyển đổi), `layout.test.js`
 (dagre + fallback), `export.test.js` (SVG/JSON/envelope/gzip/lỗi), `storage.test.js` (`ProjectStorage`
-với fake-indexeddb + fallback), `templates.test.js` (11 mẫu, category/id ổn định, bản địa hóa),
+với fake-indexeddb + fallback), `templates.test.js` (16 mẫu, category/id ổn định, bản địa hóa),
 `i18n.test.js` (khóa VI/EN khớp nhau, `messageFrom`) và `i18n-licenses.test.js` (trang giấy phép,
 script vendor cục bộ, không script remote/node_modules lúc chạy).
 

@@ -30,9 +30,9 @@ Dự án nằm trong IndexedDB/localStorage của trình duyệt (database `usad
   grayscale, invert, hue, saturation, sepia; **trace ảnh bitmap** thành vector (ngưỡng, đảo màu,
   đơn giản hóa, thay thế).
 - **Layers**: chọn, đổi tên, ẩn/hiện, khóa/mở khóa, đổi thứ tự, nhân bản, xóa, tìm kiếm.
-- **Thư viện asset**: nhóm shapes/icons/arrows/decorations/symbols/user, yêu thích, chèn nhanh,
+- **Thư viện asset**: nhóm shapes/icons/arrows/decorations/symbols/ui/user, yêu thích, chèn nhanh,
   lưu vùng chọn thành asset.
-- **13 mẫu** dựng sẵn (`js/templates.js`).
+- **18 mẫu** dựng sẵn (`js/templates.js`), gồm áp phích, danh thiếp, vé sự kiện, hóa đơn, chứng nhận, màn hình ứng dụng và hero website.
 - **Snapping & hướng dẫn**: lưới, bắt đối tượng, đường gióng, thước ngang/dọc, zoom 15%–… ,
   fit all / fit artboard, toàn màn hình.
 - **Xuất tệp**: SVG (vector, chỉnh sửa tiếp), PNG, JPEG (chất lượng), PDF (một hoặc nhiều artboard),
@@ -58,7 +58,7 @@ vector-studio/
 │   ├── inspector.js        # inspector thuộc tính (fill/stroke/effects/text/image/path/artboard)
 │   ├── layers.js           # panel lớp
 │   ├── assets.js           # thư viện asset
-│   ├── templates.js        # 13 mẫu
+│   ├── templates.js        # 18 mẫu
 │   ├── export.js           # xuất SVG/PNG/JPEG/PDF/JSON/JSON.gz
 │   ├── image-tools.js      # crop, filter, trace bitmap
 │   ├── color.js            # xử lý & chuyển đổi màu
@@ -91,7 +91,7 @@ Cần một static server trỏ vào thư mục gốc repo (ví dụ `http://127
 `/tools/vector-studio/`.
 
 ```bash
-node --test tests/                # 17 unit tests (model, path, geometry)
+node --test tests/                # 18 unit tests (model, path, geometry)
 node tests/e2e/smoke.mjs          # boot sạch: 0 lỗi console/page/network
 node tests/e2e/vector-check.mjs   # 11 kiểm tra: rect, ellipse, union, undo/redo, pen, template, SVG export, reload
 node tests/e2e/vector-check2.mjs  # 10 kiểm tra: inspector, fill/gradient, text, layers, artboard, asset, undo

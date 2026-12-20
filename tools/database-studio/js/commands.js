@@ -1,7 +1,28 @@
 // Model mutation commands. Every command mutates a cloned model draft; the store
 // wraps them with history snapshots (undo/redo) and reconciliation.
 
-import { createColumn, createRelation, createTable, findTable, newId } from "./model.js";
+import {
+  createColumn,
+  createRelation,
+  createTable,
+  findTable,
+  isAssociationPositionKey,
+  newId
+} from "./model.js";
+
+function writePosition(model, id, x, y) {
+  const clean = { x: Math.round(Number(x) || 0), y: Math.round(Number(y) || 0) };
+  if (findTable(model, id)) {
+    model.positions[id] = clean;
+    return true;
+  }
+  if (isAssociationPositionKey(id)) {
+    if (!model.associationPositions) model.associationPositions = {};
+    model.associationPositions[id] = clean;
+    return true;
+  }
+  return false;
+}
 
 function uniqueName(existingNames, base) {
   const taken = new Set(existingNames.map((name) => name.toLowerCase()));
@@ -50,6 +71,7 @@ export function deleteTable(model, { tableId }) {
   model.tables = model.tables.filter((table) => table.id !== tableId);
   model.relations = model.relations.filter((relation) => relation.fromTable !== tableId && relation.toTable !== tableId);
   delete model.positions[tableId];
+  if (model.associationPositions) delete model.associationPositions[`assoc_t_${tableId}`];
 }
 
 export function renameTable(model, { tableId, name }) {
@@ -256,18 +278,18 @@ export function updateRelation(model, { relationId, changes = {} }) {
 
 export function deleteRelation(model, { relationId }) {
   model.relations = model.relations.filter((relation) => relation.id !== relationId);
+  if (model.associationPositions) delete model.associationPositions[`assoc_r_${relationId}`];
 }
 
 export function setPosition(model, { tableId, x, y }) {
-  if (!findTable(model, tableId)) return;
-  model.positions[tableId] = { x: Math.round(Number(x) || 0), y: Math.round(Number(y) || 0) };
+  writePosition(model, tableId, x, y);
 }
 
 export function setPositions(model, { positions }) {
   if (!positions || typeof positions !== "object") return;
-  for (const [tableId, position] of Object.entries(positions)) {
-    if (!findTable(model, tableId) || !position) continue;
-    model.positions[tableId] = { x: Math.round(Number(position.x) || 0), y: Math.round(Number(position.y) || 0) };
+  for (const [id, position] of Object.entries(positions)) {
+    if (!position) continue;
+    writePosition(model, id, position.x, position.y);
   }
 }
 
@@ -309,5 +331,6 @@ export function replaceModelContent(model, nextModel) {
   model.tables = nextModel.tables;
   model.relations = nextModel.relations;
   model.positions = nextModel.positions;
+  model.associationPositions = nextModel.associationPositions || {};
   model.meta = { ...model.meta, ...nextModel.meta };
 }

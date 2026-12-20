@@ -14,6 +14,7 @@ import {
 import { buildScene } from "../js/scene.js";
 import { sceneHasContent, sceneToSvgString } from "../js/scene-svg.js";
 import { buildTemplate } from "../js/templates.js";
+import { SHAPE_IDS } from "../js/shapes.js";
 
 function sampleModel() {
   const model = createModel({ meta: { name: "Sơ đồ <demo> & test" } });
@@ -109,4 +110,16 @@ test("gzip project exports round-trip through parseDiagramBytes", async () => {
 
   const plain = await parseDiagramBytes(new TextEncoder().encode(projectJsonText(model)));
   assert.equal(plain.nodes.length, model.nodes.length);
+});
+
+test("every registered shape renders into an exported SVG", () => {
+  const model = createModel({ meta: { name: "All shapes" } });
+  SHAPE_IDS.forEach((type, index) => {
+    addNode(model, { id: `n_${type}`, type, x: (index % 6) * 210, y: Math.floor(index / 6) * 150, label: type });
+  });
+  const { svg } = diagramSvgText(model, { background: "#ffffff", padding: 20 });
+  for (const type of SHAPE_IDS) assert.equal(svg.includes(`data-type="${type}"`) || svg.includes(type), true, type);
+  const scene = buildScene(model, { interactive: true, background: "transparent", padding: 20 });
+  assert.equal(sceneHasContent(scene), true);
+  assert.equal(sceneToSvgString(scene).includes("data-node-id"), true);
 });

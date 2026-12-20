@@ -13,6 +13,7 @@ import { buildChartOption, CHART_TYPES } from "./chart/options.js";
 import { createConfigPanel, createTablePanel } from "./panels.js";
 import { createDashboardView, chartTexts } from "./dashboard.js";
 import { getTemplateList, buildChartTemplate } from "./templates.js";
+import { getDatasetList, buildSampleDataset } from "./datasets.js";
 import {
   openImportDialog, openPasteDialog, openProjectsDialog, openExportDialog, openHelpDialog
 } from "./dialogs.js";
@@ -346,7 +347,32 @@ function renderTemplatesPane() {
     );
   }
   pad.appendChild(grid);
+  pad.appendChild(el("h3", { class: "inspector-subtitle", text: t("templates.datasetsTitle") }));
+  pad.appendChild(el("p", { class: "field-help", text: t("templates.datasetsHint") }));
+  const datasetGrid = el("div", { class: "template-grid", dataset: { testid: "dataset-grid" } });
+  for (const info of getDatasetList()) {
+    datasetGrid.appendChild(
+      el("button", {
+        type: "button",
+        class: "template-card",
+        title: t(info.nameKey),
+        dataset: { datasetId: info.id, testid: "dataset-card" },
+        on: { click: () => addDatasetById(info.id) }
+      }, [el("span", { class: "template-name", text: t(info.nameKey) })])
+    );
+  }
+  pad.appendChild(datasetGrid);
   host.appendChild(pad);
+}
+
+function addDatasetById(id) {
+  const table = buildSampleDataset(id);
+  if (!table) return;
+  const info = getDatasetList().find((item) => item.id === id);
+  store.addTable(table);
+  notify(t("msg.datasetAdded", { name: info ? t(info.nameKey) : table.name }), { kind: "success", timeout: 2400 });
+  setView("data");
+  renderDataPane();
 }
 
 function updateDashboardToolbar() {

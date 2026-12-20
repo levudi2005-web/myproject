@@ -36,7 +36,7 @@ tệp tĩnh từ chính website USaD). Dự án được lưu trong IndexedDB/lo
   phân cách; kéo di chuyển, kéo đổi kích thước, nhân bản, khóa, ẩn/hiện, xóa, cấu hình; KPI có
   delta phần trăm và sparkline; bộ lọc dashboard áp dụng cho mọi widget; nhiều dashboard
   (tạo/nhân bản/xóa).
-- **11 mẫu** (`js/templates.js`) dựng sẵn bảng + biểu đồ + dashboard.
+- **15 mẫu** (`js/templates.js`) dựng sẵn bảng + biểu đồ + dashboard, kèm **5 bộ dữ liệu mẫu** (`js/datasets.js`) có thể thêm vào dự án hiện tại.
 - **Xuất tệp** (`js/export.js`): biểu đồ PNG (1×–3×), SVG, PDF; dữ liệu CSV, XLSX, JSON;
   dashboard PNG, PDF; dự án JSON / JSON.gz.
 - **Dự án & lưu trữ** (`_shared/js/storage.js`, `projects.js`): tự lưu (debounce 800 ms), khôi phục
@@ -60,7 +60,8 @@ chart-studio/
 │   ├── dashboard-data.js   # tính KPI (giá trị, delta, sparkline)
 │   ├── dialogs.js          # dự án, nhập tệp, dán, xuất, mẫu, trợ giúp
 │   ├── dialogs-data.js     # làm sạch, biến đổi, thống kê, cấu hình widget
-│   ├── templates.js        # 11 mẫu
+│   ├── templates.js        # 15 mẫu
+│   ├── datasets.js         # 5 bộ dữ liệu mẫu
 │   ├── export.js           # xuất PNG/SVG/PDF/CSV/XLSX/JSON/JSON.gz
 │   ├── loader.js           # nạp lười thư viện từ _shared/vendor (không CDN)
 │   ├── chart/adapter.js    # nơi duy nhất chạm API ECharts
@@ -85,7 +86,7 @@ Cần một static server trỏ vào thư mục gốc repo (ví dụ `http://127
 `/tools/chart-studio/`.
 
 ```bash
-node --test tests/              # 22 unit tests (formula, stats, transform, model, options)
+node --test tests/              # 25 unit tests (formula, stats, transform, model, options, content)
 node tests/e2e/smoke.mjs        # 20 kiểm tra: boot, sửa bảng, stats, loại biểu đồ, dashboard, dialog, reload
 node tests/e2e/features.mjs     # 15 kiểm tra: dán CSV, sửa ô, làm sạch, group, 26 loại biểu đồ, xuất PNG/CSV, mẫu
 node tests/e2e/layout.mjs       # 11 kiểm tra: tràn ngang desktop/mobile, dark theme, modal mobile

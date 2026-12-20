@@ -18,6 +18,7 @@ import {
   sanitizeFilename
 } from "./export.js";
 import { generateSql } from "./generator/index.js";
+import { STARTER_SCHEMAS, findStarterSchema } from "./starter-schemas.js";
 
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 
@@ -673,6 +674,63 @@ export async function openExportDialog(store, { getCanvasResult } = {}) {
   } finally {
     currentRunner = null;
   }
+  return true;
+}
+
+export async function openStarterDialog(store) {
+  const grid = el("div", { class: "starter-grid", dataset: { testid: "starter-grid" } });
+  for (const starter of STARTER_SCHEMAS) {
+    grid.appendChild(
+      el(
+        "button",
+        {
+          type: "button",
+          class: "starter-card",
+          dataset: { starterId: starter.id, testid: "starter-card" },
+          on: { click: () => finishModal(grid, { id: starter.id }) }
+        },
+        [
+          el("strong", { text: t(starter.nameKey) }),
+          el("span", { class: "field-hint", text: t(starter.descKey) })
+        ]
+      )
+    );
+  }
+  const content = el("div", { class: "starter-dialog" }, [
+    el("p", { class: "field-help", text: t("dialog.starters.hint") }),
+    grid
+  ]);
+  const result = await openModal({
+    title: t("dialog.starters.title"),
+    size: "large",
+    content,
+    actions: [{ label: t("common.close"), value: null }]
+  });
+  if (!result || !result.id) return false;
+  const starter = findStarterSchema(result.id);
+  if (!starter) return false;
+  const parsed = await parseSql(starter.sql, { dialect: starter.dialect, existingModel: null });
+  const name = t(starter.nameKey);
+  await store.createProject({
+    name,
+    dialect: starter.dialect,
+    model: parsed.model,
+    sql: starter.sql,
+    sqlDirty: false,
+    activate: true
+  });
+  store.diagnostics = parsed.diagnostics || [];
+  store.parseStats = parsed.stats || null;
+  store.refreshIssues();
+  store.emit("parsed", { diagnostics: store.diagnostics, stats: store.parseStats });
+  store.emit("issues");
+  store.emit("status");
+  const failed = parsed.stats?.failed || 0;
+  notify(t("notify.starterApplied", { name }), {
+    kind: failed ? "warning" : "success",
+    timeout: 2800
+  });
+  if (failed) notify(t("notify.sqlApplyErrors", { count: failed }), { kind: "warning" });
   return true;
 }
 

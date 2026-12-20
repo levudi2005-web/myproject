@@ -368,6 +368,156 @@ function marketingTemplate() {
   ]);
 }
 
+function clinicTemplate() {
+  const table = makeTable(
+    "t_clinic",
+    "Clinic operations",
+    [["c_department", "Department", "category"], ["c_month", "Month", "category"], ["c_patients", "Patients", "integer"], ["c_revenue", "Revenue", "currency"], ["c_satisfaction", "Satisfaction", "decimal"]],
+    [
+      ["Cardiology", "Jan", 420, 82000, 4.6], ["Cardiology", "Feb", 445, 86500, 4.7], ["Cardiology", "Mar", 468, 91200, 4.7],
+      ["Pediatrics", "Jan", 510, 54000, 4.8], ["Pediatrics", "Feb", 532, 56800, 4.8], ["Pediatrics", "Mar", 548, 58900, 4.9],
+      ["Orthopedics", "Jan", 310, 74000, 4.4], ["Orthopedics", "Feb", 328, 78200, 4.5], ["Orthopedics", "Mar", 342, 81400, 4.5],
+      ["Dermatology", "Jan", 260, 41000, 4.6], ["Dermatology", "Feb", 274, 43200, 4.6], ["Dermatology", "Mar", 289, 45600, 4.7]
+    ]
+  );
+  const patients = makeChart("ch_clinic_patients", {
+    title: "Patients by department", type: "barStacked", tableId: table.id, aggregation: "sum",
+    mapping: { x: "c_department", y: [{ col: "c_patients", kind: "bar" }], series: "c_month", size: null },
+    options: { palette: "corporate", legend: { show: true, position: "bottom" }, series: { stack: true } }
+  });
+  const revenue = makeChart("ch_clinic_revenue", {
+    title: "Revenue share", type: "doughnut", tableId: table.id, aggregation: "sum",
+    mapping: { x: "c_department", y: [{ col: "c_revenue", kind: "bar" }], series: null, size: null },
+    options: { palette: "candy" }
+  });
+  const satisfaction = makeChart("ch_clinic_sat", {
+    title: "Satisfaction trend", type: "lineSmooth", tableId: table.id, aggregation: "avg",
+    mapping: { x: "c_month", y: [{ col: "c_satisfaction", kind: "line" }], series: null, size: null },
+    options: { palette: "ocean", series: { smooth: true, lineWidth: 2 } }
+  });
+  return makeProject("Clinic operations", [table], [patients, revenue, satisfaction], [
+    createWidget("kpi", { id: "kpi_clinic_patients", x: 0, y: 0, w: 4, h: 4, config: { title: "Total patients", tableId: table.id, columnId: "c_patients", aggregation: "sum" } }),
+    createWidget("kpi", { id: "kpi_clinic_revenue", x: 4, y: 0, w: 4, h: 4, config: { title: "Total revenue", tableId: table.id, columnId: "c_revenue", aggregation: "sum", prefix: "$" } }),
+    createWidget("kpi", { id: "kpi_clinic_sat", x: 8, y: 0, w: 4, h: 4, config: { title: "Average satisfaction", tableId: table.id, columnId: "c_satisfaction", aggregation: "avg", decimals: 2 } }),
+    createWidget("chart", { id: "w_clinic1", x: 0, y: 4, w: 8, h: 8, config: { chartId: patients.id } }),
+    createWidget("chart", { id: "w_clinic2", x: 8, y: 4, w: 4, h: 8, config: { chartId: revenue.id } }),
+    createWidget("chart", { id: "w_clinic3", x: 0, y: 12, w: 12, h: 6, config: { chartId: satisfaction.id } })
+  ]);
+}
+
+function energyTemplate() {
+  const table = makeTable(
+    "t_energy",
+    "Energy generation",
+    [["c_quarter", "Quarter", "category"], ["c_source", "Source", "category"], ["c_generation", "Generation (GWh)", "decimal"], ["c_capacity", "Capacity (GW)", "decimal"]],
+    [
+      ["Q1", "Solar", 420, 12.5], ["Q1", "Wind", 610, 18.2], ["Q1", "Hydro", 880, 22.4], ["Q1", "Gas", 1250, 26.0],
+      ["Q2", "Solar", 680, 13.1], ["Q2", "Wind", 540, 18.6], ["Q2", "Hydro", 940, 22.4], ["Q2", "Gas", 1180, 26.0],
+      ["Q3", "Solar", 810, 13.8], ["Q3", "Wind", 590, 19.0], ["Q3", "Hydro", 1020, 22.4], ["Q3", "Gas", 1120, 25.8],
+      ["Q4", "Solar", 510, 14.2], ["Q4", "Wind", 720, 19.8], ["Q4", "Hydro", 860, 22.4], ["Q4", "Gas", 1310, 25.8]
+    ]
+  );
+  const mix = makeChart("ch_energy_mix", {
+    title: "Generation mix by quarter", type: "areaStacked", tableId: table.id, aggregation: "sum",
+    mapping: { x: "c_quarter", y: [{ col: "c_generation", kind: "area" }], series: "c_source", size: null },
+    options: { palette: "forest", legend: { show: true, position: "bottom" }, series: { stack: true } }
+  });
+  const share = makeChart("ch_energy_share", {
+    title: "Source share", type: "sunburst", tableId: table.id, aggregation: "sum",
+    mapping: { x: "c_source", y: [{ col: "c_generation", kind: "bar" }], series: null, size: null },
+    options: { palette: "nature" }
+  });
+  const heat = makeChart("ch_energy_heat", {
+    title: "Quarter × source heatmap", type: "heatmap", tableId: table.id, aggregation: "sum",
+    mapping: { x: "c_quarter", y: [{ col: "c_generation", kind: "bar" }], series: "c_source", size: null },
+    options: { palette: "ocean" }
+  });
+  return makeProject("Energy mix overview", [table], [mix, share, heat], [
+    createWidget("kpi", { id: "kpi_energy_total", x: 0, y: 0, w: 4, h: 4, config: { title: "Total generation", tableId: table.id, columnId: "c_generation", aggregation: "sum", suffix: " GWh" } }),
+    createWidget("kpi", { id: "kpi_energy_cap", x: 4, y: 0, w: 4, h: 4, config: { title: "Average capacity", tableId: table.id, columnId: "c_capacity", aggregation: "avg", decimals: 1, suffix: " GW" } }),
+    createWidget("kpi", { id: "kpi_energy_max", x: 8, y: 0, w: 4, h: 4, config: { title: "Peak generation", tableId: table.id, columnId: "c_generation", aggregation: "max", suffix: " GWh" } }),
+    createWidget("chart", { id: "w_energy1", x: 0, y: 4, w: 8, h: 8, config: { chartId: mix.id } }),
+    createWidget("chart", { id: "w_energy2", x: 8, y: 4, w: 4, h: 8, config: { chartId: share.id } }),
+    createWidget("chart", { id: "w_energy3", x: 0, y: 12, w: 12, h: 7, config: { chartId: heat.id } })
+  ]);
+}
+
+function logisticsTemplate() {
+  const table = makeTable(
+    "t_logistics",
+    "Logistics performance",
+    [["c_carrier", "Carrier", "category"], ["c_region", "Region", "category"], ["c_month", "Month", "category"], ["c_shipments", "Shipments", "integer"], ["c_onTime", "On-time %", "percentage"], ["c_cost", "Cost", "currency"]],
+    [
+      ["SwiftLine", "North", "Jan", 1240, 96, 18200], ["SwiftLine", "North", "Feb", 1310, 97, 18900],
+      ["SwiftLine", "South", "Jan", 980, 94, 15400], ["SwiftLine", "South", "Feb", 1040, 95, 16100],
+      ["BlueRoute", "North", "Jan", 880, 92, 14800], ["BlueRoute", "North", "Feb", 940, 93, 15200],
+      ["BlueRoute", "South", "Jan", 1120, 91, 17600], ["BlueRoute", "South", "Feb", 1180, 93, 18100],
+      ["MetroExpress", "West", "Jan", 760, 98, 13500], ["MetroExpress", "West", "Feb", 820, 98, 14100],
+      ["MetroExpress", "East", "Jan", 690, 97, 12900], ["MetroExpress", "East", "Feb", 740, 98, 13300]
+    ]
+  );
+  const trend = makeChart("ch_log_trend", {
+    title: "Shipments by month", type: "line", tableId: table.id, aggregation: "sum",
+    mapping: { x: "c_month", y: [{ col: "c_shipments", kind: "line" }], series: "c_carrier", size: null },
+    options: { palette: "corporate", series: { lineWidth: 3, symbolSize: 7 } }
+  });
+  const cost = makeChart("ch_log_cost", {
+    title: "Cost by region", type: "barH", tableId: table.id, aggregation: "sum",
+    mapping: { x: "c_region", y: [{ col: "c_cost", kind: "bar" }], series: null, size: null },
+    options: { palette: "warm" }
+  });
+  const scatter = makeChart("ch_log_scatter", {
+    title: "On-time vs cost", type: "scatter", tableId: table.id, aggregation: "none",
+    mapping: { x: "c_onTime", y: [{ col: "c_cost", kind: "scatter" }], series: "c_carrier", size: null },
+    options: { palette: "neon" }
+  });
+  return makeProject("Logistics performance", [table], [trend, cost, scatter], [
+    createWidget("kpi", { id: "kpi_log_ship", x: 0, y: 0, w: 4, h: 4, config: { title: "Total shipments", tableId: table.id, columnId: "c_shipments", aggregation: "sum" } }),
+    createWidget("kpi", { id: "kpi_log_ontime", x: 4, y: 0, w: 4, h: 4, config: { title: "Average on-time", tableId: table.id, columnId: "c_onTime", aggregation: "avg", decimals: 1, suffix: "%" } }),
+    createWidget("kpi", { id: "kpi_log_cost", x: 8, y: 0, w: 4, h: 4, config: { title: "Total cost", tableId: table.id, columnId: "c_cost", aggregation: "sum", prefix: "$" } }),
+    createWidget("chart", { id: "w_log1", x: 0, y: 4, w: 8, h: 8, config: { chartId: trend.id } }),
+    createWidget("chart", { id: "w_log2", x: 8, y: 4, w: 4, h: 8, config: { chartId: cost.id } }),
+    createWidget("chart", { id: "w_log3", x: 0, y: 12, w: 12, h: 7, config: { chartId: scatter.id } })
+  ]);
+}
+
+function hrTemplate() {
+  const table = makeTable(
+    "t_hr",
+    "People metrics",
+    [["c_team", "Team", "category"], ["c_quarter", "Quarter", "category"], ["c_headcount", "Headcount", "integer"], ["c_hires", "New hires", "integer"], ["c_attrition", "Attrition %", "percentage"]],
+    [
+      ["Engineering", "Q1", 84, 12, 4.8], ["Engineering", "Q2", 92, 14, 5.2], ["Engineering", "Q3", 99, 11, 4.6],
+      ["Design", "Q1", 24, 4, 4.2], ["Design", "Q2", 26, 3, 3.8], ["Design", "Q3", 28, 5, 3.5],
+      ["Sales", "Q1", 58, 9, 9.1], ["Sales", "Q2", 61, 7, 8.4], ["Sales", "Q3", 66, 10, 7.9],
+      ["Support", "Q1", 42, 6, 7.6], ["Support", "Q2", 45, 5, 7.1], ["Support", "Q3", 47, 6, 6.8]
+    ]
+  );
+  const headcount = makeChart("ch_hr_head", {
+    title: "Headcount by team", type: "bar", tableId: table.id, aggregation: "sum",
+    mapping: { x: "c_team", y: [{ col: "c_headcount", kind: "bar" }], series: "c_quarter", size: null },
+    options: { palette: "candy", legend: { show: true, position: "bottom" } }
+  });
+  const attrition = makeChart("ch_hr_attr", {
+    title: "Attrition by quarter", type: "lineSmooth", tableId: table.id, aggregation: "avg",
+    mapping: { x: "c_quarter", y: [{ col: "c_attrition", kind: "line" }], series: null, size: null },
+    options: { palette: "sunset", series: { smooth: true, lineWidth: 3 } }
+  });
+  const hires = makeChart("ch_hr_hires", {
+    title: "New hires by team", type: "pie", tableId: table.id, aggregation: "sum",
+    mapping: { x: "c_team", y: [{ col: "c_hires", kind: "bar" }], series: null, size: null },
+    options: { palette: "usad" }
+  });
+  return makeProject("People & HR dashboard", [table], [headcount, attrition, hires], [
+    createWidget("kpi", { id: "kpi_hr_head", x: 0, y: 0, w: 4, h: 4, config: { title: "Total headcount", tableId: table.id, columnId: "c_headcount", aggregation: "sum" } }),
+    createWidget("kpi", { id: "kpi_hr_hires", x: 4, y: 0, w: 4, h: 4, config: { title: "Total hires", tableId: table.id, columnId: "c_hires", aggregation: "sum" } }),
+    createWidget("kpi", { id: "kpi_hr_attr", x: 8, y: 0, w: 4, h: 4, config: { title: "Average attrition", tableId: table.id, columnId: "c_attrition", aggregation: "avg", decimals: 1, suffix: "%" } }),
+    createWidget("chart", { id: "w_hr1", x: 0, y: 4, w: 8, h: 8, config: { chartId: headcount.id } }),
+    createWidget("chart", { id: "w_hr2", x: 8, y: 4, w: 4, h: 8, config: { chartId: hires.id } }),
+    createWidget("chart", { id: "w_hr3", x: 0, y: 12, w: 12, h: 6, config: { chartId: attrition.id } })
+  ]);
+}
+
 const TEMPLATES = [
   { id: "salesDashboard", nameKey: "template.salesDashboard", build: salesTemplate },
   { id: "revenueAnalysis", nameKey: "template.revenueAnalysis", build: revenueTemplate },
@@ -379,7 +529,11 @@ const TEMPLATES = [
   { id: "expenseDashboard", nameKey: "template.expenseDashboard", build: expenseTemplate },
   { id: "inventoryOverview", nameKey: "template.inventoryOverview", build: inventoryTemplate },
   { id: "projectProgress", nameKey: "template.projectProgress", build: projectTemplate },
-  { id: "marketingAnalytics", nameKey: "template.marketingAnalytics", build: marketingTemplate }
+  { id: "marketingAnalytics", nameKey: "template.marketingAnalytics", build: marketingTemplate },
+  { id: "clinicDashboard", nameKey: "template.clinicDashboard", build: clinicTemplate },
+  { id: "energyOverview", nameKey: "template.energyOverview", build: energyTemplate },
+  { id: "logisticsDashboard", nameKey: "template.logisticsDashboard", build: logisticsTemplate },
+  { id: "hrDashboard", nameKey: "template.hrDashboard", build: hrTemplate }
 ];
 
 export function getTemplateList() {

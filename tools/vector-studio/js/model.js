@@ -273,6 +273,75 @@ export function sanitizeObject(raw, depth = 0) {
   return finishObjectSanitize(out, raw, type, depth);
 }
 
+const TEXT_STYLE_NUMBER_KEYS = {
+  strokeWidth: [0, 500],
+  fontSize: [1, 2000],
+  charSpacing: [-1000, 5000],
+  lineHeight: [0.5, 5],
+  deltaY: [-1000, 1000]
+};
+
+function sanitizeCharStyle(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const out = {};
+  if (raw.fill !== undefined) out.fill = sanitizePaint(raw.fill, null);
+  if (raw.stroke !== undefined) out.stroke = sanitizePaint(raw.stroke, null);
+  if (raw.textBackgroundColor !== undefined && raw.textBackgroundColor !== null) {
+    out.textBackgroundColor = sanitizeColor(raw.textBackgroundColor, "transparent");
+  }
+  if (typeof raw.fontFamily === "string" && FONT_FAMILY_RE.test(raw.fontFamily)) {
+    out.fontFamily = raw.fontFamily;
+  }
+  if (raw.fontWeight === "bold") out.fontWeight = 700;
+  else if (raw.fontWeight === "normal") out.fontWeight = 400;
+  else if (Number.isFinite(Number(raw.fontWeight))) {
+    out.fontWeight = clamp(Number(raw.fontWeight), 100, 900);
+  }
+  if (["italic", "oblique", "normal"].includes(raw.fontStyle)) out.fontStyle = raw.fontStyle;
+  if (typeof raw.textDecoration === "string" && raw.textDecoration.length <= 40) {
+    out.textDecoration = raw.textDecoration;
+  }
+  for (const key of ["overline", "underline", "linethrough"]) {
+    if (raw[key] !== undefined) out[key] = Boolean(raw[key]);
+  }
+  for (const [key, [min, max]] of Object.entries(TEXT_STYLE_NUMBER_KEYS)) {
+    if (raw[key] !== undefined && Number.isFinite(Number(raw[key]))) {
+      out[key] = clamp(Number(raw[key]), min, max);
+    }
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+function sanitizeTextStyles(raw) {
+  if (Array.isArray(raw)) {
+    const out = [];
+    for (const entry of raw.slice(0, 2000)) {
+      if (!entry || typeof entry !== "object") continue;
+      const start = Math.max(0, Math.floor(Number(entry.start)));
+      const end = Math.max(0, Math.floor(Number(entry.end)));
+      const style = sanitizeCharStyle(entry.style);
+      if (!style || !Number.isFinite(start) || !Number.isFinite(end) || end <= start) continue;
+      out.push({ start, end, style });
+    }
+    return out;
+  }
+  if (raw && typeof raw === "object") {
+    const out = {};
+    for (const [line, chars] of Object.entries(raw).slice(0, 500)) {
+      if (!/^\d+$/.test(line) || !chars || typeof chars !== "object") continue;
+      const lineStyles = {};
+      for (const [index, styleRaw] of Object.entries(chars).slice(0, 2000)) {
+        if (!/^\d+$/.test(index)) continue;
+        const style = sanitizeCharStyle(styleRaw);
+        if (style) lineStyles[index] = style;
+      }
+      if (Object.keys(lineStyles).length) out[line] = lineStyles;
+    }
+    return out;
+  }
+  return {};
+}
+
 function finishObjectSanitize(out, raw, type, depth) {
   if (type === "line") {
     if (out.x1 === undefined) out.x1 = 0;
@@ -294,6 +363,8 @@ function finishObjectSanitize(out, raw, type, depth) {
     if (raw.linethrough !== undefined) out.linethrough = Boolean(raw.linethrough);
     if (raw.overline !== undefined) out.overline = Boolean(raw.overline);
     if (out.fill === null || out.fill === undefined) out.fill = "#101f68";
+    // Fabric's Textbox serializer requires a styles object; never emit undefined.
+    out.styles = sanitizeTextStyles(raw.styles);
   }
   if (type === "image") {
     if (typeof raw.src !== "string" || raw.src.length > 12 * 1024 * 1024 || !DATA_IMAGE_RE.test(raw.src)) return null;

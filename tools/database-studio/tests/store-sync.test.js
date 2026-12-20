@@ -111,6 +111,55 @@ test("selection is sanitized when the selected object is deleted", () => {
   assert.equal(store.selection.columns.length, 0);
 });
 
+test("association diamond positions join drag transactions and survive undo/redo", () => {
+  const store = newStore();
+  const users = store.commit("history.addTable", (draft) => commands.addTable(draft, { name: "users" })).result;
+  const orders = store.commit("history.addTable", (draft) => commands.addTable(draft, { name: "orders" })).result;
+  const relation = store.commit(
+    "history.addRelation",
+    (draft) =>
+      commands.addRelation(draft, {
+        fromTableId: orders.tableId,
+        toTableId: users.tableId,
+        createColumns: true
+      })
+  ).result;
+  const assocId = `assoc_r_${relation.relationId}`;
+  const beforeOrdersX = store.model.positions[orders.tableId].x;
+  store.beginDrag();
+  store.updateDragPositions({
+    [orders.tableId]: { x: 260, y: 180 },
+    [assocId]: { x: 140, y: 96 }
+  });
+  assert.equal(store.endDrag(), true);
+  assert.deepEqual(store.model.positions[orders.tableId], { x: 260, y: 180 });
+  assert.deepEqual(store.model.associationPositions[assocId], { x: 140, y: 96 });
+  assert.deepEqual(store.getPositions()[assocId], { x: 140, y: 96 });
+  store.undo();
+  assert.equal(store.model.relationshipPositions?.[assocId], undefined);
+  assert.equal(store.model.associationPositions[assocId], undefined);
+  assert.equal(store.model.positions[orders.tableId].x, beforeOrdersX);
+  store.redo();
+  assert.deepEqual(store.model.associationPositions[assocId], { x: 140, y: 96 });
+  assert.deepEqual(store.model.positions[orders.tableId], { x: 260, y: 180 });
+});
+
+test("setPositions routes association ids and ignores unknown ids", () => {
+  const store = newStore();
+  const created = store.commit("history.addTable", (draft) => commands.addTable(draft, { name: "users" })).result;
+  store.commit("history.setPositions", (draft) =>
+    commands.setPositions(draft, {
+      positions: {
+        [created.tableId]: { x: 10, y: 20 },
+        "assoc_t_t_missing": { x: 30, y: 40 },
+        "ghost_id": { x: 50, y: 60 }
+      }
+    })
+  );
+  assert.deepEqual(store.model.positions[created.tableId], { x: 10, y: 20 });
+  assert.equal(store.model.positions.ghost_id, undefined);
+});
+
 test("drag transactions coalesce positions into one undoable history entry", () => {
   const store = newStore();
   const created = store.commit("history.addTable", (draft) => commands.addTable(draft, { name: "users" })).result;

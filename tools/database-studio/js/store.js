@@ -5,6 +5,7 @@ import {
   DIALECTS,
   cloneModel,
   createModel,
+  isAssociationPositionKey,
   reconcileModel,
   newId
 } from "./model.js";
@@ -38,7 +39,6 @@ export class AppStore {
     this.saveError = "";
     this.saveTimer = null;
     this.dragBefore = null;
-    this.associationPositions = {};
     this.storageInfo = { backend: "memory", indexPath: false, fallbackReason: "" };
     this.listeners = new Map();
     this.commandErrorHandler = null;
@@ -107,7 +107,6 @@ export class AppStore {
     this.selection = EMPTY_SELECTION();
     this.diagnostics = [];
     this.parseStats = null;
-    this.associationPositions = {};
     this.saveState = "saved";
     this.saveError = "";
     if (!this.sql.trim() && this.model.tables.length) {
@@ -520,10 +519,7 @@ export class AppStore {
   }
 
   getPositions() {
-    if (this.view === "mcd" || this.view === "chen") {
-      return { ...this.model.positions, ...this.associationPositions };
-    }
-    return this.model.positions;
+    return { ...this.model.positions, ...(this.model.associationPositions || {}) };
   }
 
   getHighlightFor(tableId) {
@@ -553,14 +549,14 @@ export class AppStore {
     if (!viewModel.nodes.length) return { empty: true };
     const result = await computeLayout(viewModel, { direction: this.model.meta.layoutDirection || "RIGHT" });
     const positions = result.positions || {};
-    const tablePositions = {};
+    const committedPositions = {};
     for (const node of viewModel.nodes) {
       const position = positions[node.id];
       if (!position) continue;
-      if (node.tableId) tablePositions[node.tableId] = position;
-      else if (node.kind === "association") this.associationPositions[node.id] = position;
+      if (node.tableId) committedPositions[node.tableId] = position;
+      else if (node.kind === "association") committedPositions[node.id] = position;
     }
-    this.commit("history.autoLayout", (draft) => commands.setPositions(draft, { positions: tablePositions }), {
+    this.commit("history.autoLayout", (draft) => commands.setPositions(draft, { positions: committedPositions }), {
       regenerateSql: false,
       reason: "layout"
     });
@@ -573,9 +569,15 @@ export class AppStore {
 
   updateDragPositions(positions) {
     if (!positions) return;
-    for (const [tableId, position] of Object.entries(positions)) {
+    for (const [id, position] of Object.entries(positions)) {
       if (!position) continue;
-      this.model.positions[tableId] = { x: Math.round(position.x), y: Math.round(position.y) };
+      const clean = { x: Math.round(Number(position.x) || 0), y: Math.round(Number(position.y) || 0) };
+      if (isAssociationPositionKey(id)) {
+        if (!this.model.associationPositions) this.model.associationPositions = {};
+        this.model.associationPositions[id] = clean;
+      } else {
+        this.model.positions[id] = clean;
+      }
     }
   }
 
@@ -584,7 +586,12 @@ export class AppStore {
     const before = this.dragBefore;
     this.dragBefore = null;
     const after = cloneModel(this.model);
-    if (JSON.stringify(before.positions) === JSON.stringify(after.positions)) return false;
+    if (
+      JSON.stringify(before.positions) === JSON.stringify(after.positions) &&
+      JSON.stringify(before.associationPositions || {}) === JSON.stringify(after.associationPositions || {})
+    ) {
+      return false;
+    }
     this.history.record({ labelKey: "history.moveTables", before, after, mergeKey: "move" });
     this.emit("history");
     this.emit("model", { reason: "move", positionsOnly: true });

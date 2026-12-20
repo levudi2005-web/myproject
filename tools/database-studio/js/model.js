@@ -131,6 +131,7 @@ export function createModel(input = {}) {
     tables: Array.isArray(input.tables) ? input.tables.map(createTable) : [],
     relations: Array.isArray(input.relations) ? input.relations.map(createRelation) : [],
     positions: normalizePositions(input.positions),
+    associationPositions: normalizePositions(input.associationPositions),
     meta: {
       name: String(input.meta?.name ?? ""),
       view: VIEWS.includes(input.meta?.view) ? input.meta.view : "erd",
@@ -195,6 +196,19 @@ export function reconcileModel(model) {
     if (!tableById.has(id)) delete model.positions[id];
   }
 
+  if (!model.associationPositions || typeof model.associationPositions !== "object") {
+    model.associationPositions = {};
+  }
+  model.associationPositions = normalizePositions(model.associationPositions);
+  const relationIds = new Set(model.relations.map((relation) => relation.id));
+  for (const id of Object.keys(model.associationPositions)) {
+    const junctionMatch = /^assoc_t_(.+)$/.exec(id);
+    const relationMatch = /^assoc_r_(.+)$/.exec(id);
+    if (junctionMatch && tableById.has(junctionMatch[1])) continue;
+    if (relationMatch && relationIds.has(relationMatch[1])) continue;
+    delete model.associationPositions[id];
+  }
+
   for (const relation of model.relations) {
     const fromTable = tableById.get(relation.fromTable);
     const uniqueSet = isUniqueColumnSet(fromTable, relation.fromColumns);
@@ -237,6 +251,13 @@ export function cloneModel(model) {
     }
   }
   return JSON.parse(JSON.stringify(model));
+}
+
+// Association nodes in conceptual (MCD/Chen) views have synthetic ids such as
+// assoc_r_<relationId> and assoc_t_<tableId>; their positions live outside the
+// table position map but travel with the model for undo/redo/persistence.
+export function isAssociationPositionKey(id) {
+  return typeof id === "string" && /^assoc_[rt]_/.test(id);
 }
 
 export function findTable(model, tableId) {

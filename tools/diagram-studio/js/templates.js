@@ -2,9 +2,10 @@ import { blankTemplate, pick } from "./templates-core.js";
 import { partOne } from "./templates-part1.js";
 import { partTwo } from "./templates-part2.js";
 import { partThree } from "./templates-part3.js";
+import { partFour } from "./templates-part4.js";
 
 export function getTemplates(lang = "vi") {
-  return [blankTemplate(), ...partOne(lang), ...partTwo(lang), ...partThree(lang)];
+  return [blankTemplate(), ...partOne(lang), ...partTwo(lang), ...partThree(lang), ...partFour(lang)];
 }
 
 export function findTemplate(id, lang = "vi") {
@@ -34,5 +35,10 @@ export const TEMPLATE_IDS = [
   "classDiagram",
   "bpmn",
   "cloud",
-  "roadmap"
+  "roadmap",
+  "swot",
+  "sequence",
+  "fishbone",
+  "journey",
+  "pyramid"
 ];

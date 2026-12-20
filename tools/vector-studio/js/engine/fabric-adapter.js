@@ -66,10 +66,27 @@ export function applyLockState(obj, locked) {
   obj.hasControls = !isLocked;
 }
 
+const TEXT_TYPES = new Set(["textbox", "i-text", "text"]);
+
+// Fabric 5.3 Textbox.toObject() calls stylesToArray(this.styles, text) which
+// crashes when styles is undefined. Older saved scenes and programmatic text
+// creation could omit the key, so normalise it before serialization/enliven.
+export function ensureTextStylesDeep(obj) {
+  if (!obj) return obj;
+  if (TEXT_TYPES.has(obj.type) && (!obj.styles || typeof obj.styles !== "object")) {
+    obj.set("styles", {});
+  }
+  if (obj.type === "group" && typeof obj.getObjects === "function") {
+    for (const child of obj.getObjects()) ensureTextStylesDeep(child);
+  }
+  return obj;
+}
+
 export function ensureObjectMeta(obj, raw = {}) {
   if (!obj.id) obj.id = typeof raw.id === "string" && raw.id ? raw.id : uid("obj");
   if (!obj.name) obj.name = raw.name || defaultShapeName(obj.type);
   obj.locked = Boolean(raw.locked ?? obj.locked);
+  ensureTextStylesDeep(obj);
   applyLockState(obj, obj.locked);
   return obj;
 }
@@ -123,7 +140,10 @@ export async function enlivenObjects(rawObjects) {
 
 export function snapshotCanvas(canvas) {
   const objects = canvas.getObjects().filter((obj) => !obj.excludeFromExport);
-  for (const obj of objects) ensureMetaDeep(obj);
+  for (const obj of objects) {
+    ensureTextStylesDeep(obj);
+    ensureMetaDeep(obj);
+  }
   const serialized = canvas.toObject(OBJECT_EXTRA_PROPS)?.objects || [];
   return JSON.parse(JSON.stringify(serialized.filter((obj) => obj && !obj.excludeFromExport)));
 }

@@ -326,7 +326,7 @@ export class CanvasController {
     for (const element of elements) {
       const nodeId = element.getAttribute("data-node-id");
       const node = this.result.viewModel.nodes.find((item) => item.id === nodeId);
-      if (!node || !node.tableId) continue;
+      if (!node) continue;
       interactLib(element).draggable({
         inertia: false,
         autoScroll: false,
@@ -358,15 +358,28 @@ export class CanvasController {
       return;
     }
     const selection = this.callbacks.getSelection ? this.callbacks.getSelection() : { tableIds: [] };
-    let tableIds =
-      selection.tableIds && selection.tableIds.includes(node.tableId) ? selection.tableIds.slice() : [node.tableId];
-    tableIds = tableIds.filter((id) => this.nodeForTable(id));
-    if (!tableIds.includes(node.tableId)) tableIds.push(node.tableId);
-
-    const entries = tableIds.map((tableId) => {
-      const found = this.nodeForTable(tableId);
-      return found ? { tableId, nodeId: found.nodeId, startX: found.rect.x, startY: found.rect.y } : null;
-    }).filter(Boolean);
+    let entries = [];
+    if (node.tableId) {
+      let tableIds =
+        selection.tableIds && selection.tableIds.includes(node.tableId) ? selection.tableIds.slice() : [node.tableId];
+      tableIds = tableIds.filter((id) => this.nodeForTable(id));
+      if (!tableIds.includes(node.tableId)) tableIds.push(node.tableId);
+      entries = tableIds
+        .map((tableId) => {
+          const found = this.nodeForTable(tableId);
+          return found
+            ? { tableId, key: tableId, nodeId: found.nodeId, startX: found.rect.x, startY: found.rect.y }
+            : null;
+        })
+        .filter(Boolean);
+    } else {
+      // Relation association diamonds (assoc_r_*) have no backing table; key
+      // their position by node id so they stay independently draggable.
+      const rect = this.result.nodeRects.get(node.id);
+      if (rect) {
+        entries = [{ tableId: null, key: node.id, nodeId: node.id, startX: rect.x, startY: rect.y }];
+      }
+    }
     if (!entries.length) {
       event.interaction.stop();
       return;
@@ -374,8 +387,12 @@ export class CanvasController {
     this.suppressClickUntil = Date.now() + 250;
     this.dragState = { entries, dx: 0, dy: 0, frame: 0 };
     const positions = {};
-    for (const entry of entries) positions[entry.tableId] = { x: entry.startX, y: entry.startY };
-    this.callbacks.onDragStart?.({ tableIds: entries.map((entry) => entry.tableId), positions });
+    for (const entry of entries) positions[entry.key] = { x: entry.startX, y: entry.startY };
+    this.callbacks.onDragStart?.({
+      tableIds: entries.map((entry) => entry.tableId).filter(Boolean),
+      nodeIds: entries.map((entry) => entry.nodeId),
+      positions
+    });
   }
 
   handleDragMove(event) {
@@ -403,10 +420,14 @@ export class CanvasController {
       const y = Math.round(entry.startY + dy);
       moveNodeElement(this.result, entry.nodeId, x, y);
       movedNodeIds.add(entry.nodeId);
-      positions[entry.tableId] = { x, y };
+      positions[entry.key] = { x, y };
     }
     rerouteEdges(this.result, movedNodeIds);
-    this.callbacks.onDragMove?.({ tableIds: state.entries.map((entry) => entry.tableId), positions });
+    this.callbacks.onDragMove?.({
+      tableIds: state.entries.map((entry) => entry.tableId).filter(Boolean),
+      nodeIds: state.entries.map((entry) => entry.nodeId),
+      positions
+    });
   }
 
   handleDragEnd() {
@@ -423,9 +444,13 @@ export class CanvasController {
     const dy = state.dy / k;
     const positions = {};
     for (const entry of state.entries) {
-      positions[entry.tableId] = { x: Math.round(entry.startX + dx), y: Math.round(entry.startY + dy) };
+      positions[entry.key] = { x: Math.round(entry.startX + dx), y: Math.round(entry.startY + dy) };
     }
-    this.callbacks.onDragEnd?.({ tableIds: state.entries.map((entry) => entry.tableId), positions });
+    this.callbacks.onDragEnd?.({
+      tableIds: state.entries.map((entry) => entry.tableId).filter(Boolean),
+      nodeIds: state.entries.map((entry) => entry.nodeId),
+      positions
+    });
   }
 
   startMarquee(event) {

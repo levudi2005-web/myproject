@@ -1559,6 +1559,81 @@
 }
 
 /* Responsive --------------------------------------------------------------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.gallery-card:hover,
+.gallery-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+  box-shadow: 0 18px 38px color-mix(in srgb, var(--brand) 16%, transparent);
+}
+
+.gallery-media {
+  display: block;
+  aspect-ratio: 360 / 230;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--brand-soft) 70%, var(--surface));
+}
+
+.gallery-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-card:hover .gallery-media img {
+  transform: scale(1.06);
+}
+
+.gallery-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 20px;
+}
+
+.gallery-tag {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.gallery-copy strong {
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.gallery-copy small {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
 @media (max-width: 1080px) {
   .hero-inner { gap: 28px; }
   .float-card-a { left: -8px; }
@@ -1641,6 +1716,14 @@
   .cta-actions { width: 100%; }
   .cta-actions .primary-button,
   .cta-actions .secondary-button { flex: 1 1 auto; }
+}
+
+@media (max-width: 960px) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .gallery-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {

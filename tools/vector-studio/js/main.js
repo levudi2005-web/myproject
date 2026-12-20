@@ -36,7 +36,8 @@ const TOOL_GLYPH = {
 };
 const CATEGORY_KEYS = {
   shapes: "assets.catShapes", icons: "assets.catIcons", arrows: "assets.catArrows",
-  symbols: "assets.catSymbols", decorations: "assets.catDecorations", user: "assets.catUser"
+  symbols: "assets.catSymbols", decorations: "assets.catDecorations", ui: "assets.catUi",
+  user: "assets.catUser"
 };
 
 let store = null;

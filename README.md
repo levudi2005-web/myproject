@@ -72,7 +72,7 @@ Header phải luôn cố định ở đầu màn hình trên tất cả trang, k
 - Chuyển đổi tiếng Việt/tiếng Anh và giao diện sáng/tối.
 - Footer trên trang chủ và đăng nhập liên kết tới các trang giới thiệu, chính sách, thông báo và hỗ trợ. Các trang thông tin có chung giao diện, ngôn ngữ và chủ đề; không có footer.
 - Nội dung pháp lý, kênh liên hệ (`support@usad.io.vn`) và thông tin vận hành đã được cập nhật theo hướng sản phẩm thương mại; nên rà soát lại với tư vấn pháp lý trước khi phát hành chính thức.
-- Trang chủ giới thiệu Database Studio, Diagram Studio, Vector Studio và Chart Studio; nút bắt đầu mở `/workspace.html` (chuyển tới đăng nhập nếu chưa có phiên), thẻ Database Studio mở trực tiếp `/tools/database-studio/`, thẻ Diagram Studio mở trực tiếp `/tools/diagram-studio/`, hai thẻ còn lại mở workspace.
+- Trang chủ giới thiệu Database Studio, Diagram Studio, Vector Studio và Chart Studio; nút bắt đầu mở `/workspace.html` (chuyển tới đăng nhập nếu chưa có phiên), thẻ Database Studio mở trực tiếp `/tools/database-studio/`, thẻ Diagram Studio mở trực tiếp `/tools/diagram-studio/`, hai thẻ còn lại mở workspace. Khu vực **Thư viện** (`#gallery`) trưng bày 4 minh họa SVG gốc cho sơ đồ, dashboard, ấn phẩm vector và lược đồ dữ liệu với hiệu ứng hover/reveal, có bản địa hóa VI/EN.
 - Nhập tên đăng nhập, nhập mật khẩu và hiện/ẩn mật khẩu.
 - Nút đăng nhập gửi `POST /api/auth/login`; thành công sẽ tạo phiên trong `auth_sessions` và cookie `usad_session` (hoặc 30 ngày khi chọn “Ghi nhớ tôi”), đồng thời khởi động Docker workspace 100 MB của tài khoản và chuyển thẳng tới `/workspace.html` (hoặc tham số `next` an toàn).
 - Tài khoản có vai trò `admin`/`super_admin` bị từ chối tại `POST /api/auth/login` (`403 admin_portal_required`); trang `/auth.html` không có biểu mẫu hay liên kết đăng nhập quản trị. Admin đăng nhập tại cổng riêng `/admin/` qua `POST /api/admin/login`.
@@ -94,6 +94,7 @@ Database Studio là công cụ thiết kế cơ sở dữ liệu chạy hoàn to
 
 - Nhập SQL DDL cho 6 DBMS (PostgreSQL, MariaDB, MySQL, Oracle Database, Microsoft SQL Server, SQLite),
   tự nhận diện DBMS (hỏi xác nhận khi không chắc chắn), báo lỗi/cảnh báo theo câu lệnh và số dòng.
+- Thư viện 5 schema mẫu (thương mại điện tử, blog/CMS, trường học, nhân sự, phòng khám) nạp thành dự án mới chỉ với một cú nhấp.
 - Sơ đồ SVG tương tác (zoom/pan, kéo bảng, chọn nhiều, kéo cột để tạo khóa ngoại, menu ngữ cảnh, undo/redo),
   tự động bố trí bằng ELK, 5 chế độ xem ERD/MCD/MLD/MPD/Chen, inspector sửa bảng/cột/quan hệ.
 - Đồng bộ hai chiều SQL ↔ sơ đồ trên một canonical model, sinh SQL riêng cho từng DBMS kèm cảnh báo chuyển đổi,
@@ -107,7 +108,7 @@ Database Studio là công cụ thiết kế cơ sở dữ liệu chạy hoàn to
 ```sh
 cd tools/database-studio
 npm install        # devDependencies: fake-indexeddb, playwright (chỉ dùng cho test)
-npm test           # 63 unit tests (node --test tests/)
+npm test           # 67 unit tests (node --test tests/)
 ```
 
 E2E Playwright nằm trong `tools/database-studio/tests/e2e/` (xem README tại đó; cần `npx playwright install chromium`).
@@ -119,8 +120,9 @@ Diagram Studio là công cụ vẽ sơ đồ chạy hoàn toàn trong trình duy
 và phục vụ tại `https://usad.duckdns.org/tools/diagram-studio/` (không cần đăng nhập, không có backend
 riêng, không upload sơ đồ hay tệp lên máy chủ). Trang chủ và workspace đều liên kết trực tiếp tới Studio.
 
-- 30 hình trong 5 nhóm (general, flowchart, UML, network, BPMN) và 11 mẫu sơ đồ (flowchart, decision tree,
-  mind map, org chart, network, use case, class diagram, BPMN, cloud, roadmap, blank) có nhãn VI/EN.
+- 44 hình trong 5 nhóm (general, flowchart, UML, network, BPMN) và 16 mẫu sơ đồ (flowchart, decision tree,
+  mind map, org chart, network, use case, class diagram, BPMN, cloud, roadmap, SWOT, sequence, fishbone,
+  customer journey, strategy pyramid, blank) có nhãn VI/EN.
 - Khung vẽ SVG tương tác: grid/snap, zoom 15%–300%, pan, marquee, kéo/resize, nối cạnh bằng handle,
   nhãn nhiều dòng, sửa nhãn trực tiếp, menu chuột phải, minimap, undo/redo 100 bước.
 - Inspector thuộc tính, align/distribute, layer, tự động bố trí bằng dagre (4 hướng, fallback tất định).
@@ -133,7 +135,7 @@ riêng, không upload sơ đồ hay tệp lên máy chủ). Trang chủ và work
 ```sh
 cd tools/diagram-studio
 npm install        # devDependencies: fake-indexeddb, playwright (chỉ dùng cho test)
-npm test           # 60 unit tests (node --test tests/)
+npm test           # 66 unit tests (node --test tests/)
 ```
 
 E2E Playwright nằm trong `tools/diagram-studio/tests/e2e/` (xem README Studio; đặt `DIAGRAM_URL` khi chạy local,

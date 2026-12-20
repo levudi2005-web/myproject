@@ -104,8 +104,8 @@ Entry: `tools/vector-studio/index.html` (format `usad.vector/v1`, storage DB `us
 | `js/artboard-layer.js` | multi-artboard rendering, presets (1024, 1280×720, 720×1280, logo, icon, social), bleed |
 | `js/inspector.js` | transform, fill (solid / linear / radial + palettes + gradient stops), stroke (width, dash, cap, join), effects (shadow), opacity, corner radius, text, image (crop, blur, brightness, contrast, grayscale, invert, hue, saturation, sepia), bitmap trace, mask, path editing, artboard/document settings |
 | `js/layers.js` | layer list: select, rename, reorder, show/hide, lock/unlock, duplicate, delete, search |
-| `js/assets.js` | asset library (shapes/icons/arrows/decorations/symbols/user), favourites, insert, save selection |
-| `js/templates.js` | 13 built-in templates (`getTemplateList`, `instantiateTemplate`) |
+| `js/assets.js` | asset library (shapes/icons/arrows/decorations/symbols/ui/user), favourites, insert, save selection |
+| `js/templates.js` | 18 built-in templates (`getTemplateList`, `instantiateTemplate`) |
 | `js/export.js` | SVG, PNG, JPEG, PDF (incl. multi-artboard), project JSON / JSON.gz |
 | `js/image-tools.js`, `js/color.js` | image crop/filter/trace helpers, colour parsing & conversion |
 | `js/dialogs.js` | projects, import (SVG/image, sanitized), export, templates, artboards, trace, help |
@@ -119,7 +119,7 @@ Entry: `tools/vector-studio/index.html` (format `usad.vector/v1`, storage DB `us
 - Boolean geometry: union / difference / intersection / exclude — undo/redo covered.
 - Arrange (front/forward/backward/back), group/ungroup, duplicate/delete, flip H/V, rotate ±90°,
   align (left/H-center/right/top/V-middle/bottom) and distribute (H/V).
-- Layers panel, assets library, 13 templates, multi-artboard + presets + bleed + safe area.
+- Layers panel, assets library (incl. UI kit), 18 templates, 4 shadow presets, multi-artboard + presets + bleed + safe area.
 - Path editing: smooth/corner anchors, delete anchor, simplify, reverse, close, convert.
 - Text: font family/size/weight/italic, align, line-height, letter-spacing, colour.
 - Export: SVG, PNG, JPEG (quality), PDF (single/multi-artboard), JSON, JSON.gz; import SVG (sanitized) & images.
@@ -146,7 +146,7 @@ Entry: `tools/chart-studio/index.html` (format `usad.chart/v1`, storage DB `usad
 | `js/chart/options.js`, `adapter.js` | 31 chart types → ECharts option builder (themes, palette, legend, tooltip, axes, labels, stacking, combo, placeholders); the only place touching ECharts |
 | `js/panels.js` | right inspector: chart config (type, table, aggregation, mappings with drag zones, filters, palette, legend, tooltip, axes, series, background, title) + table config (name, columns, type, visibility, freeze, filters, sort) |
 | `js/dashboard.js`, `dashboard-data.js` | 12-column grid, widget drag/resize, widget chrome actions (configure, duplicate, lock, hide, delete), KPI computation with delta + sparkline, filter & divider widgets, table widget |
-| `js/templates.js` | 11 built-in chart/dashboard templates |
+| `js/templates.js`, `js/datasets.js` | 15 built-in chart/dashboard templates + 5 ready-made sample datasets |
 | `js/export.js` | chart PNG (1×–3×), chart SVG, chart PDF, data CSV/XLSX/JSON, dashboard PNG/PDF, project JSON/JSON.gz |
 | `js/dialogs.js`, `dialogs-data.js` | projects, import file, paste, clean, transform (group/pivot/unpivot/join/formula), stats, widget config, export, templates, help |
 | `js/i18n*.js` | studio dictionaries + shared common keys |

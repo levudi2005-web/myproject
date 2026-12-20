@@ -34,6 +34,22 @@ test("sanitizeObject rejects scripts, bad images and strips unknown props", () =
   const text = sanitizeObject({ type: "textbox", text: "Hello", fontSize: 24, fontWeight: 700 });
   assert.equal(text.text, "Hello");
   assert.equal(text.fill, "#101f68");
+  assert.deepEqual(text.styles, {}, "textboxes always carry a Fabric styles map");
+});
+
+test("sanitizeObject preserves safe rich-text styles and rejects unsafe keys", () => {
+  const perChar = sanitizeObject({
+    type: "textbox",
+    text: "Hi",
+    styles: { 0: { 0: { fontWeight: 700, fontStyle: "italic", fill: "#123456", onclick: "alert(1)" }, 1: { fontWeight: "evil" } } }
+  });
+  assert.deepEqual(perChar.styles, { 0: { 0: { fontWeight: 700, fontStyle: "italic", fill: "#123456" } } });
+  const ranges = sanitizeObject({
+    type: "textbox",
+    text: "Hello",
+    styles: [{ start: 0, end: 3, style: { fontSize: 28, overline: true, onclick: "x" } }, { start: 4, end: 2, style: { fontSize: 20 } }]
+  });
+  assert.deepEqual(ranges.styles, [{ start: 0, end: 3, style: { fontSize: 28, overline: true } }]);
 });
 
 test("sanitizeObject handles gradients, shadows, filters, groups and paths", () => {

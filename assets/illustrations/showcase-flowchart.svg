@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" role="img" aria-label="Minh họa sơ đồ quy trình với các khối xử lý, điều kiện và mũi tên">
+  <defs>
+    <filter id="sfShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1d4ed8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect x="10" y="12" width="340" height="206" rx="26" fill="#eef5ff"/>
+  <circle cx="304" cy="42" r="40" fill="#dbeafe" opacity=".8"/>
+  <circle cx="40" cy="194" r="34" fill="#e0e8ff" opacity=".9"/>
+  <g filter="url(#sfShadow)">
+    <rect x="38" y="40" width="122" height="44" rx="22" fill="#2877f5"/>
+    <circle cx="62" cy="62" r="10" fill="#bfe0ff"/>
+    <path d="M76 58h66M76 68h46" stroke="#eaf4ff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#sfShadow)">
+    <rect x="208" y="34" width="114" height="52" rx="14" fill="#ffffff"/>
+    <rect x="220" y="46" width="52" height="12" rx="6" fill="#cfe4ff"/>
+    <path d="M220 68h80M220 78h58" stroke="#e4ecfb" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#sfShadow)">
+    <path d="M180 120 228 156 180 192 132 156Z" fill="#fff7e6" stroke="#f59e0b" stroke-width="3"/>
+    <path d="M166 156l10 10 20-22" fill="none" stroke="#0fb98e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g filter="url(#sfShadow)">
+    <rect x="254" y="128" width="76" height="54" rx="14" fill="#ecfbf6"/>
+    <circle cx="274" cy="148" r="8" fill="#8ff2d7"/>
+    <path d="M288 144h26M288 156h18M262 170h56" stroke="#b9eadb" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g fill="none" stroke="#2877f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M154 84 V98 Q154 108 164 108 H176 V118"/>
+    <path d="M180 100 V84 H208"/>
+    <path d="M228 156 H254"/>
+  </g>
+  <g fill="#2877f5">
+    <path d="m171 118-7-2 3 8z"/>
+    <path d="m203 84-4 4 2 6z"/>
+    <path d="m249 156-5-4v8z"/>
+  </g>
+  <g fill="#ffc142">
+    <circle cx="88" cy="150" r="8"/><path d="M112 168l10-16 10 16z" fill="#12c99c"/>
+  </g>
+</svg>

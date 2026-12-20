@@ -18,7 +18,8 @@ import {
   openExportDialog,
   openHelpDialog,
   openImportDialog,
-  openProjectManager
+  openProjectManager,
+  openStarterDialog
 } from "./dialogs.js";
 import {
   clear,
@@ -448,6 +449,7 @@ function openCanvasContextMenu(clientX, clientY, target) {
       { label: t("toolbar.autoLayout"), action: () => runAutoLayout() },
       { label: t("toolbar.fit"), action: () => controller?.fitToContent() },
       { separator: true },
+      { label: t("toolbar.starters"), action: () => openStarterDialog(store) },
       { label: t("toolbar.import"), action: () => openImportDialog(store) },
       { label: t("toolbar.export"), action: () => openExportDialog(store, { getCanvasResult: () => canvasResult }) }
     );
@@ -591,6 +593,7 @@ function wireStaticEvents() {
   $("btn-new-table").addEventListener("click", () => tableEditor.addTableAction(store));
   $("btn-empty-add-table").addEventListener("click", () => tableEditor.addTableAction(store));
   $("btn-empty-import").addEventListener("click", () => openImportDialog(store));
+  $("btn-empty-starters").addEventListener("click", () => openStarterDialog(store));
   $("btn-add-relation").addEventListener("click", () => relationEditor.openAddRelationDialog(store));
   $("btn-auto-layout").addEventListener("click", () => runAutoLayout());
   $("layout-direction").addEventListener("change", (event) => store.setDirection(event.target.value));
@@ -630,6 +633,7 @@ function wireStaticEvents() {
     if (result?.action === "import") await openImportDialog(store, { initialTab: "project" });
   });
   $("btn-import").addEventListener("click", () => openImportDialog(store));
+  $("btn-starters").addEventListener("click", () => openStarterDialog(store));
   $("btn-export").addEventListener("click", () => openExportDialog(store, { getCanvasResult: () => canvasResult }));
   $("btn-issues").addEventListener("click", () => {
     const main = $("studio-main");

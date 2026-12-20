@@ -138,7 +138,8 @@ export function createShape(fabric, kind, options = {}) {
         stroke: null,
         strokeWidth: 0,
         opacity: 1,
-        textAlign: "left"
+        textAlign: "left",
+        styles: {}
       });
       break;
     }

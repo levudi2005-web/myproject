@@ -499,7 +499,44 @@ export function createInspector({ container, store, controller, commands }) {
       applyShadow(shadowBox.checked ? makeShadow() : null, null);
       inspector.refresh();
     });
-    const children = [el("label", { class: "checkbox-field" }, [shadowBox, el("span", { text: t("inspector.shadow") })])];
+    const presets = [
+      { key: "soft", labelKey: "inspector.shadowSoft", color: "#c7d2fe", blur: 18, offsetX: 0, offsetY: 8 },
+      { key: "elevated", labelKey: "inspector.shadowElevated", color: "#94a3b8", blur: 28, offsetX: 0, offsetY: 14 },
+      { key: "bold", labelKey: "inspector.shadowBold", color: "#101f68", blur: 0, offsetX: 8, offsetY: 8 },
+      { key: "neon", labelKey: "inspector.shadowNeon", color: "#2877f5", blur: 30, offsetX: 0, offsetY: 0 }
+    ];
+    const presetRow = el(
+      "div",
+      { class: "inline-row", dataset: { testid: "shadow-presets" } },
+      presets.map((preset) =>
+        el("button", {
+          type: "button",
+          class: "button button-small button-ghost",
+          text: t(preset.labelKey),
+          dataset: { testid: `shadow-preset-${preset.key}` },
+          on: {
+            click: () => {
+              shadowState.color = preset.color;
+              shadowState.blur = preset.blur;
+              shadowState.offsetX = preset.offsetX;
+              shadowState.offsetY = preset.offsetY;
+              applyShadow(makeShadow(), `shadow-preset-${preset.key}`);
+              inspector.refresh();
+            }
+          }
+        })
+      )
+    );
+    const children = [
+      el("label", { class: "checkbox-field" }, [shadowBox, el("span", { text: t("inspector.shadow") })]),
+      (() => {
+        const wrap = el("div", { class: "field" }, [
+          el("span", { class: "field-label", text: t("inspector.shadowPresets") }),
+          presetRow
+        ]);
+        return wrap;
+      })()
+    ];
     if (shadow) {
       children.push(
         colorField("inspector.shadowColor", shadowState.color, (value) => { shadowState.color = value; applyShadow(makeShadow()); }, "shadow-color"),

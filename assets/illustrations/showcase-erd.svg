@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" role="img" aria-label="Minh họa lược đồ quan hệ với các bảng, khóa chính và khóa ngoại">
+  <defs>
+    <filter id="seShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0b8f70" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect x="10" y="12" width="340" height="206" rx="26" fill="#ecfbf6"/>
+  <circle cx="306" cy="42" r="40" fill="#d3f7ec" opacity=".8"/>
+  <circle cx="40" cy="194" r="34" fill="#d9f8ef" opacity=".9"/>
+  <g filter="url(#seShadow)">
+    <rect x="28" y="36" width="116" height="74" rx="12" fill="#ffffff"/>
+    <rect x="28" y="36" width="116" height="24" rx="12" fill="#2877f5"/>
+    <rect x="28" y="50" width="116" height="10" fill="#2877f5"/>
+    <circle cx="40" cy="48" r="4" fill="#bfe0ff"/>
+    <path d="M46 48h54" stroke="#eaf4ff" stroke-width="4" stroke-linecap="round"/>
+    <g stroke="#dfe9fb" stroke-width="4" stroke-linecap="round"><path d="M42 74h78"/><path d="M42 88h58"/></g>
+    <circle cx="36" cy="74" r="3.5" fill="#ffc142"/><circle cx="36" cy="88" r="3.5" fill="#ffc142"/>
+  </g>
+  <g filter="url(#seShadow)">
+    <rect x="214" y="36" width="118" height="74" rx="12" fill="#ffffff"/>
+    <rect x="214" y="36" width="118" height="24" rx="12" fill="#12c99c"/>
+    <rect x="214" y="50" width="118" height="10" fill="#12c99c"/>
+    <circle cx="226" cy="48" r="4" fill="#d6fff3"/>
+    <path d="M232 48h50" stroke="#effffb" stroke-width="4" stroke-linecap="round"/>
+    <g stroke="#d9f5ee" stroke-width="4" stroke-linecap="round"><path d="M228 74h82"/><path d="M228 88h62"/></g>
+    <circle cx="222" cy="74" r="3.5" fill="#ffc142"/><circle cx="222" cy="88" r="3.5" fill="#2877f5"/>
+  </g>
+  <g filter="url(#seShadow)">
+    <rect x="132" y="140" width="124" height="68" rx="12" fill="#ffffff"/>
+    <rect x="132" y="140" width="124" height="22" rx="12" fill="#7c5cff"/>
+    <rect x="132" y="152" width="124" height="10" fill="#7c5cff"/>
+    <path d="M146 178h84M146 192h54" stroke="#eae6ff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="138" cy="178" r="3.5" fill="#ffc142"/><circle cx="138" cy="192" r="3.5" fill="#ffc142"/>
+  </g>
+  <g fill="none" stroke="#2877f5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M144 68h26q12 0 12 12v20M186 104v12q0 12 12 12h22"/>
+    <path d="M214 68h-24"/>
+  </g>
+  <g fill="#2877f5">
+    <circle cx="144" cy="68" r="4"/><circle cx="214" cy="68" r="4"/>
+    <path d="m220 124 8 0-4 8z"/>
+  </g>
+  <path d="M256 140v-18q0-12-12-12h-18" fill="none" stroke="#12c99c" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <circle cx="256" cy="140" r="4" fill="#12c99c"/>
+</svg>
