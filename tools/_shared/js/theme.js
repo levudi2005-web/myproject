@@ -1,0 +1,60 @@
+// Light/Dark theme handling shared by all USaD studios (localStorage usad_theme).
+
+const listeners = new Set();
+let current = "light";
+
+export function getTheme() {
+  return current;
+}
+
+export function applyTheme(theme, { persist = true } = {}) {
+  current = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = current;
+  if (persist) {
+    try {
+      localStorage.setItem("usad_theme", current);
+    } catch {
+      /* storage may be unavailable */
+    }
+  }
+  document.querySelectorAll("button[data-theme]").forEach((button) => {
+    const selected = button.getAttribute("data-theme") === current;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  for (const listener of listeners) {
+    try {
+      listener(current);
+    } catch {
+      /* listeners must never break theming */
+    }
+  }
+}
+
+export function toggleTheme() {
+  applyTheme(current === "dark" ? "light" : "dark");
+}
+
+export function initTheme() {
+  let saved = "light";
+  try {
+    saved = localStorage.getItem("usad_theme") === "dark" ? "dark" : "light";
+  } catch {
+    saved = "light";
+  }
+  applyTheme(saved, { persist: false });
+  document.querySelectorAll("button[data-theme]").forEach((button) => {
+    if (button.dataset.themeBound === "1") return;
+    button.dataset.themeBound = "1";
+    button.addEventListener("click", () => applyTheme(button.getAttribute("data-theme")));
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === "usad_theme" && event.newValue) applyTheme(event.newValue, { persist: false });
+  });
+  return current;
+}
+
+export function onThemeChange(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}

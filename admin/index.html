@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Cổng quản trị USaD dành riêng cho tài khoản quản trị.">
+  <title>Quản trị USaD</title>
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="stylesheet" href="../css/usad.css?v=3">
+  <link rel="stylesheet" href="../css/dashboard.css?v=4">
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body class="dash-page admin-page">
+  <header class="dash-header admin-header">
+    <a class="dash-brand" href="../index.html" aria-label="USaD"><img src="../logo and words.png?v=26" alt="USaD"></a>
+    <span class="badge admin-portal-badge">Cổng quản trị</span>
+    <div class="dash-controls">
+      <div class="admin-bell-wrap" id="admin-bell-wrap" hidden>
+        <button class="admin-icon-button" id="admin-bell" type="button" aria-label="Cảnh báo quản trị" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8.5 12a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span class="admin-bell-count" id="admin-bell-count" hidden>0</span>
+        </button>
+        <div class="admin-bell-popover" id="admin-bell-popover" hidden>
+          <div class="admin-bell-head"><strong>Trung tâm cảnh báo</strong><span id="admin-bell-summary">—</span></div>
+          <div class="admin-bell-list" id="admin-bell-list"></div>
+        </div>
+      </div>
+      <button class="ghost-button mini-button" id="admin-refresh" type="button" hidden>Làm mới</button>
+      <button class="ghost-button mini-button" id="admin-logout" type="button" hidden>Đăng xuất</button>
+      <div class="dash-switch" role="group" aria-label="Chế độ màu">
+        <button class="is-selected" type="button" data-theme="light" aria-label="Chế độ sáng" aria-pressed="true">☀</button>
+        <button type="button" data-theme="dark" aria-label="Chế độ tối" aria-pressed="false">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="admin-login-view" class="dash-shell admin-login-shell">
+    <div class="admin-login-grid">
+      <section class="admin-login-intro">
+        <p class="u-eyebrow">USaD Control Center</p>
+        <h1>Trung tâm điều hành<br><span class="u-gradient-text">USaD</span></h1>
+        <p class="dash-lead">Theo dõi hạ tầng VPS, kho 20 GB, người dùng trực tuyến, phiên đăng nhập, cảnh báo bảo mật và audit chain bất biến trong một màn hình.</p>
+        <ul class="admin-login-points">
+          <li><span>01</span> Xác thực 3 lớp: mật khẩu + CSC 4 số + MMD 6 số</li>
+          <li><span>02</span> Giám sát CPU, RAM, ổ đĩa VPS và Docker</li>
+          <li><span>03</span> Audit chain SHA-256 append-only, không thể xóa sửa</li>
+          <li><span>04</span> Cảnh báo vàng khi một tài khoản đăng nhập nhiều nơi</li>
+        </ul>
+        <div class="admin-login-note">Tài khoản <code>admin</code> / <code>super_admin</code> chỉ dùng tại cổng này, không đăng nhập tại trang người dùng và không dùng Docker workspace.</div>
+      </section>
+
+      <section class="login-card admin-login-card">
+        <p class="dash-eyebrow">Quản trị hệ thống</p>
+        <h2>Đăng nhập quản trị</h2>
+        <p class="dash-muted small">Không hiển thị mật khẩu mặc định. Mọi giá trị nhập đều được gửi qua HTTPS.</p>
+        <form id="admin-login-form" novalidate>
+          <div class="field">
+            <label for="admin-identifier">Tên đăng nhập hoặc email</label>
+            <input id="admin-identifier" name="identifier" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+          </div>
+          <div class="field">
+            <label for="admin-password">Mật khẩu</label>
+            <div class="admin-password-wrap">
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+              <button class="admin-eye-button" id="admin-password-toggle" type="button" aria-label="Hiện mật khẩu" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.8"></path><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"></circle><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="admin-card-fields">
+            <div class="field"><label for="admin-csc-code">Mã CSC (4 số)</label><input id="admin-csc-code" name="cscCode" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+            <div class="field"><label for="admin-mmd-code">Mã MMD (6 số)</label><input id="admin-mmd-code" name="mmdCode" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••"></div>
+          </div>
+          <div class="field" id="admin-mfa-field" hidden>
+            <label for="admin-mfa-code">Mã xác thực MFA (6 chữ số)</label>
+            <input id="admin-mfa-code" name="mfaCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+          </div>
+          <button class="primary-button" id="admin-login-button" type="submit">Đăng nhập quản trị</button>
+          <p class="form-feedback" id="admin-login-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <main id="admin-dashboard" class="admin-shell" hidden>
+    <aside class="admin-sidebar" aria-label="Điều hướng quản trị">
+      <div class="admin-side-profile">
+        <span class="admin-avatar">AD</span>
+        <div><strong id="admin-display">…</strong><small id="admin-role-label">Quản trị viên</small></div>
+      </div>
+      <nav class="admin-nav" id="admin-nav">
+        <button class="admin-nav-item is-active" type="button" data-panel="overview"><span class="admin-nav-ico">▦</span><span>Tổng quan</span></button>
+        <button class="admin-nav-item" type="button" data-panel="users"><span class="admin-nav-ico">◉</span><span>Người dùng</span><em id="nav-users-count">0</em></button>
+        <button class="admin-nav-item" type="button" data-panel="monitoring"><span class="admin-nav-ico">◔</span><span>Giám sát hạ tầng</span></button>
+        <button class="admin-nav-item" type="button" data-panel="security"><span class="admin-nav-ico">⛨</span><span>Bảo mật &amp; Audit</span></button>
+        <button class="admin-nav-item" type="button" data-panel="notifications"><span class="admin-nav-ico">✉</span><span>Gửi thông báo</span></button>
+        <button class="admin-nav-item" type="button" data-panel="insights"><span class="admin-nav-ico">◔</span><span>Luồng &amp; Thống kê</span></button>
+      </nav>
+      <div class="admin-side-foot"><span class="u-pill"><span class="u-dot"></span>Auto refresh 45s</span><small id="admin-last-refresh">Chưa đồng bộ</small></div>
+    </aside>
+
+    <div class="admin-main">
+      <section class="admin-panel" data-panel-view="overview">
+        <div class="admin-panel-head">
+          <div><p class="dash-eyebrow">Trung tâm điều hành</p><h1>Tổng quan hệ thống</h1><p class="dash-muted">Theo dõi tài nguyên VPS, người dùng trực tuyến, kho 20 GB và cảnh báo theo thời gian thực.</p></div>
+        </div>
+        <div class="admin-alerts" id="admin-alerts-banner" hidden></div>
+        <div class="admin-kpi-grid" aria-label="Chỉ số hệ thống">
+          <article class="admin-kpi"><span class="admin-kpi-icon blue">👥</span><div><small>Tổng tài khoản</small><strong id="stat-total-users">0</strong><span id="stat-active-users">0 đang hoạt động</span></div></article>
+          <article class="admin-kpi"><span class="admin-kpi-icon green">●</span><div><small>Đang trực tuyến</small><strong id="stat-online-users">0</strong><span id="stat-warning-users">0 cảnh báo</span></div></article>
+          <article class="admin-kpi"><span class="admin-kpi-icon violet">▣</span><div><small>Workspace chạy</small><strong id="stat-workspaces-running">0</strong><span id="stat-workspaces-provisioned">0 đã cấp</span></div></article>
+          <article class="admin-kpi"><span class="admin-kpi-icon amber">◔</span><div><small>Dung lượng người dùng</small><strong id="stat-total-used">0 MB</strong><span id="stat-quota-per-user">100 MB / tài khoản</span></div></article>
+          <article class="admin-kpi"><span class="admin-kpi-icon red">CPU</span><div><small>CPU VPS</small><strong id="stat-cpu">0%</strong><span id="stat-cpu-sub">—</span></div></article>
+          <article class="admin-kpi"><span class="admin-kpi-icon teal">RAM</span><div><small>RAM VPS</small><strong id="stat-memory">0%</strong><span id="stat-memory-sub">—</span></div></article>
+        </div>
+        <div class="admin-grid-2">
+          <article class="dash-card admin-card">
+            <div class="card-heading"><h2>Tài nguyên VPS</h2><span class="badge" id="host-status-badge">—</span></div>
+            <div class="admin-meter-list">
+              <div class="admin-meter"><div><span>CPU <b id="cpu-usage-value">0%</b></span><small id="cpu-cores">—</small></div><div class="quota-bar"><span id="cpu-usage-bar" style="width:0%"></span></div></div>
+              <div class="admin-meter"><div><span>RAM <b id="memory-usage-value">0%</b></span><small id="memory-detail">—</small></div><div class="quota-bar"><span id="memory-usage-bar" style="width:0%"></span></div></div>
+              <div class="admin-meter"><div><span>Ổ đĩa VPS <b id="disk-usage-value">0%</b></span><small id="disk-detail">—</small></div><div class="quota-bar"><span id="disk-usage-bar" style="width:0%"></span></div></div>
+              <div class="admin-meter"><div><span>Phân vùng workspace <b id="workspace-disk-value">0%</b></span><small id="workspace-disk-detail">—</small></div><div class="quota-bar"><span id="workspace-disk-bar" style="width:0%"></span></div></div>
+              <div class="admin-meter"><div><span>Kho Docker <b id="docker-disk-value">0%</b></span><small id="docker-disk-detail">—</small></div><div class="quota-bar"><span id="docker-disk-bar" style="width:0%"></span></div></div>
+            </div>
+            <p class="admin-threshold-note">Ngưỡng cảnh báo: <strong>80%</strong> · Nguy hiểm: <strong>90%</strong></p>
+          </article>
+          <article class="dash-card admin-card">
+            <div class="card-heading"><h2>Kho lưu trữ 20 GB</h2><span class="badge" id="storage-pool-badge">—</span></div>
+            <div class="admin-storage-figure">
+              <div class="admin-donut" id="storage-donut" style="--pct:0"><span id="storage-donut-label">0%</span></div>
+              <div class="admin-storage-copy">
+                <p class="dash-muted small">Tổng hạn mức dùng chung cho toàn bộ người dùng</p>
+                <dl class="dash-kv">
+                  <div><dt>Tổng kho</dt><dd id="runtime-pool-total">—</dd></div>
+                  <div><dt>Đã cấp phát</dt><dd id="runtime-pool-usage">—</dd></div>
+                  <div><dt>Thực dùng</dt><dd id="runtime-pool-real">—</dd></div>
+                  <div><dt>Docker runtime</dt><dd id="runtime-available">—</dd></div>
+                  <div><dt>Image workspace</dt><dd><code id="runtime-image">—</code></dd></div>
+                  <div><dt>Giới hạn / tài khoản</dt><dd id="runtime-quota">—</dd></div>
+                  <div><dt>RAM container</dt><dd id="runtime-memory">—</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="admin-grid-2">
+          <article class="dash-card admin-card">
+            <div class="card-heading"><h2>Hoạt động đăng nhập 24 giờ</h2><span class="dash-muted small" id="login-24h-summary">—</span></div>
+            <div class="admin-chart" id="activity-chart" role="img" aria-label="Biểu đồ đăng nhập thành công và thất bại theo giờ"></div>
+          </article>
+          <article class="dash-card admin-card">
+            <div class="card-heading"><h2>Người dùng nổi bật</h2><button class="ghost-button mini-button" type="button" data-goto-panel="users">Xem tất cả</button></div>
+            <div class="admin-mini-users" id="overview-users-list"></div>
+          </article>
+        </div>
+      </section>
+      <section class="admin-panel" data-panel-view="users" hidden>
+        <div class="admin-panel-head">
+          <div><p class="dash-eyebrow">Quản lý tài khoản</p><h1>Người dùng &amp; phiên làm việc</h1><p class="dash-muted">Chỉ hiển thị tên hiển thị, username và email đã che. Bấm “Chi tiết” để xem IP, vị trí, trình duyệt, thời gian dùng và xử lý tài khoản.</p></div>
+          <div class="admin-panel-tools"><input class="text-input" id="user-search" type="search" placeholder="Tìm theo tên hoặc username…" aria-label="Tìm người dùng"><button class="ghost-button mini-button" id="refresh-users" type="button">Làm mới</button></div>
+        </div>
+        <div class="admin-alerts admin-alerts-inline" id="admin-user-warnings" hidden></div>
+        <p class="form-feedback" id="admin-users-feedback" role="status" aria-live="polite"></p>
+        <article class="dash-card admin-card">
+          <div class="table-wrap">
+            <table class="data-table admin-user-table">
+              <thead><tr><th>ID</th><th>Người dùng</th><th>Trạng thái</th><th>Phiên gần nhất</th><th>Dung lượng</th><th>Đang dùng</th><th>Thao tác</th></tr></thead>
+              <tbody id="admin-users-body"></tbody>
+            </table>
+          </div>
+        </article>
+        <div class="admin-grid-2">
+          <article class="dash-card admin-card">
+            <h2>Tạo tài khoản người dùng</h2>
+            <p class="dash-muted small">Username 3–32 ký tự (chữ, số, dấu chấm, gạch dưới, gạch ngang). Mật khẩu tối thiểu 12 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt.</p>
+            <form id="create-user-form" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="new-username">Tên đăng nhập</label><input id="new-username" type="text" maxlength="32" autocomplete="off" required></div>
+                <div class="field"><label for="new-display-name">Tên hiển thị</label><input id="new-display-name" type="text" maxlength="120" autocomplete="off"></div>
+                <div class="field"><label for="new-email">Email</label><input id="new-email" type="email" maxlength="254" autocomplete="off" required></div>
+                <div class="field"><label for="new-password">Mật khẩu</label><input id="new-password" type="text" maxlength="200" autocomplete="off" required></div>
+              </div>
+              <div class="inline-form" style="margin-top:12px"><button class="ghost-button mini-button" id="generate-password" type="button">Tạo mật khẩu mạnh</button><button class="primary-button" id="create-user-button" type="submit">Tạo tài khoản + workspace 100 MB</button></div>
+              <p class="form-feedback" id="create-user-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+          <article class="dash-card admin-card">
+            <h2>Đặt lại mật khẩu người dùng</h2>
+            <p class="dash-muted small">Thao tác này thu hồi toàn bộ phiên đăng nhập hiện có của người dùng.</p>
+            <form id="reset-password-form" class="inline-form" novalidate>
+              <select id="reset-user-select" aria-label="Chọn người dùng"></select>
+              <input id="reset-password-input" type="text" maxlength="200" autocomplete="off" placeholder="Mật khẩu mới (≥ 12 ký tự, đủ loại ký tự)" required>
+              <button class="ghost-button" type="submit">Đặt lại mật khẩu</button>
+            </form>
+            <p class="form-feedback" id="reset-password-feedback" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
+      <section class="admin-panel" data-panel-view="monitoring" hidden>
+        <div class="admin-panel-head">
+          <div><p class="dash-eyebrow">Hạ tầng &amp; vận hành</p><h1>Giám sát website</h1><p class="dash-muted">CPU, RAM, ổ đĩa VPS, phân vùng workspace, kho Docker, lưu lượng đăng nhập và chức năng đang được sử dụng.</p></div>
+        </div>
+        <div class="admin-monitor-strip" id="monitor-strip"></div>
+        <div class="admin-grid-2">
+          <article class="dash-card admin-card">
+            <div class="card-heading"><h2>Biểu đồ hoạt động 24 giờ</h2><span class="dash-muted small" id="monitor-login-summary">—</span></div>
+            <div class="admin-chart" id="monitoring-activity-chart" role="img" aria-label="Biểu đồ hoạt động đăng nhập"></div>
+          </article>
+          <article class="dash-card admin-card">
+            <div class="card-heading"><h2>Thống kê chức năng</h2><span class="u-pill"><span class="u-dot"></span>Theo heartbeat</span></div>
+            <div id="feature-stats" class="admin-feature-stats"></div>
+          </article>
+        </div>
+        <article class="dash-card admin-card">
+          <div class="card-heading"><h2>Đăng nhập gần đây</h2><button class="ghost-button mini-button" id="refresh-monitoring" type="button">Làm mới</button></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Thời gian</th><th>Tài khoản / định danh</th><th>Kết quả</th><th>IP</th><th>Vị trí</th><th>Trình duyệt</th></tr></thead>
+              <tbody id="recent-logins-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+      <section class="admin-panel" data-panel-view="security" hidden>
+        <div class="admin-panel-head">
+          <div><p class="dash-eyebrow">An toàn thông tin</p><h1>Bảo mật &amp; Audit</h1><p class="dash-muted">Thẻ bảo mật CSC/MMD, MFA, chuỗi hash bất biến, cảnh báo tấn công và lịch sử sự kiện bảo mật.</p></div>
+          <button class="ghost-button mini-button" id="refresh-security" type="button">Làm mới</button>
+        </div>
+        <div class="admin-alerts admin-alerts-inline" id="security-alerts" hidden></div>
+        <div class="admin-grid-2">
+          <article class="dash-card admin-card admin-card-accent">
+            <div class="card-heading"><h2>Thẻ bảo mật quản trị</h2><span class="badge" id="card-status-badge">—</span></div>
+            <p class="dash-muted small">Mỗi thẻ gồm mã thẻ, <strong>CSC 4 số</strong> và <strong>MMD 6 số</strong>. Khi thẻ đang hoạt động, đăng nhập quản trị bắt buộc nhập mật khẩu + CSC + MMD.</p>
+            <dl class="dash-kv" id="card-status"></dl>
+            <div class="inline-form" style="margin-top:12px"><button class="primary-button mini-button" id="card-issue-button" type="button">Phát hành / xoay thẻ bảo mật</button></div>
+            <div class="admin-card-result" id="card-result" hidden></div>
+            <p class="form-feedback" id="card-feedback" role="status" aria-live="polite"></p>
+          </article>
+          <article class="dash-card admin-card">
+            <div class="card-heading"><h2>Xác thực đa yếu tố (MFA)</h2><span class="badge" id="mfa-status">—</span></div>
+            <p class="dash-muted small">MFA TOTP 6 chữ số (tùy chọn bổ sung). Khóa bí mật được mã hóa AES-256-GCM khi lưu trong cơ sở dữ liệu.</p>
+            <div class="inline-form" id="mfa-enroll-actions"><button class="ghost-button mini-button" id="mfa-enroll-button" type="button">Thiết lập MFA</button></div>
+            <div id="mfa-enroll-panel" hidden>
+              <p class="dash-muted small">1. Thêm khóa dưới đây vào ứng dụng xác thực (Google Authenticator, Authy, 1Password…).</p>
+              <p>Khóa bí mật: <code id="mfa-secret">—</code></p>
+              <p class="dash-muted small">URI: <code id="mfa-otpauth">—</code></p>
+              <div class="inline-form"><input id="mfa-confirm-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Mã 6 chữ số" aria-label="Mã xác nhận MFA"><button class="primary-button" id="mfa-confirm-button" type="button">Xác nhận &amp; bật MFA</button></div>
+            </div>
+            <div id="mfa-disable-panel" hidden>
+              <p class="dash-muted small">Tắt MFA cần mã TOTP hiện tại (mã đã dùng để đăng nhập sẽ bị từ chối cho đến bước thời gian kế tiếp).</p>
+              <div class="inline-form"><input id="mfa-disable-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Mã 6 chữ số" aria-label="Mã xác thực để tắt MFA"><button class="ghost-button" id="mfa-disable-button" type="button">Tắt MFA</button></div>
+            </div>
+            <p class="form-feedback" id="mfa-feedback" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+        <div class="admin-grid-2">
+          <article class="dash-card admin-card">
+            <div class="card-heading"><h2>Trung tâm bảo mật</h2><span class="badge" id="security-chain-badge">—</span></div>
+            <dl class="dash-kv">
+              <div><dt>Chuỗi audit</dt><dd id="security-chain-status">—</dd></div>
+              <div><dt>Chi tiết chuỗi</dt><dd id="security-chain-detail">—</dd></div>
+              <div><dt>Đăng nhập 24 giờ</dt><dd id="security-login-stats">—</dd></div>
+              <div><dt>Dò mật khẩu 15 phút</dt><dd id="security-failed-15m">—</dd></div>
+              <div><dt>Chế độ OTP dev</dt><dd id="security-otp-mode">—</dd></div>
+              <div><dt>Cập nhật lúc</dt><dd id="security-generated">—</dd></div>
+            </dl>
+            <p class="form-feedback" id="security-feedback" role="status" aria-live="polite"></p>
+          </article>
+          <article class="dash-card admin-card">
+            <div class="card-heading"><h2>Sự kiện bảo mật gần đây</h2></div>
+            <div class="admin-event-list" id="security-events-body"></div>
+          </article>
+        </div>
+        <article class="dash-card admin-card">
+          <div class="card-heading"><h2>Luồng kiểm toán bất biến (audit log)</h2><button class="ghost-button mini-button" id="refresh-audit" type="button">Làm mới</button></div>
+          <p class="dash-muted small">Mỗi bản ghi mới được nối tiếp chuỗi SHA-256 và lưu trong bảng chỉ cho phép thêm. Trigger cơ sở dữ liệu từ chối mọi lệnh UPDATE/DELETE trên <code>audit_logs</code>.</p>
+          <p class="form-feedback" id="audit-feedback" role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table class="data-table"><thead><tr><th>ID</th><th>Thời gian</th><th>Người thực hiện</th><th>Hành động</th><th>Đối tượng</th><th>IP</th><th>Metadata</th><th>Hash</th></tr></thead><tbody id="admin-audit-body"></tbody></table>
+          </div>
+        </article>
+      </section>
+      <section class="admin-panel" data-panel-view="notifications" hidden>
+        <div class="admin-panel-head">
+          <div><p class="dash-eyebrow">Truyền thông nội bộ</p><h1>Gửi thông báo cho người dùng</h1><p class="dash-muted">Thông báo sẽ xuất hiện ở chuông thông báo và hộp thư trong workspace của người dùng.</p></div>
+        </div>
+        <div class="admin-grid-2">
+          <article class="dash-card admin-card">
+            <h2>Soạn thông báo mới</h2>
+            <form id="admin-notification-form" class="form-stack" novalidate>
+              <div class="field"><label for="admin-notif-title">Tiêu đề</label><input id="admin-notif-title" type="text" maxlength="200" placeholder="VD: Bảo trì hệ thống lúc 23:00" required></div>
+              <div class="field"><label for="admin-notif-body">Nội dung</label><textarea id="admin-notif-body" rows="6" maxlength="5000" placeholder="Nội dung thông báo tới người dùng…" required></textarea></div>
+              <div class="form-grid">
+                <div class="field"><label for="admin-notif-audience">Gửi tới</label><select id="admin-notif-audience"><option value="all">Tất cả người dùng đang hoạt động</option><option value="user">Một người dùng cụ thể</option></select></div>
+                <div class="field"><label for="admin-notif-user">Người nhận</label><select id="admin-notif-user" disabled></select></div>
+              </div>
+              <div class="inline-form"><button class="primary-button" id="admin-notif-send" type="submit">Gửi thông báo</button></div>
+              <p class="form-feedback" id="admin-notif-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+          <article class="dash-card admin-card">
+            <div class="card-heading"><h2>Lịch sử thông báo đã gửi</h2><span class="badge" id="admin-notif-count">0</span></div>
+            <div class="admin-announcement-list" id="admin-notifications-list"></div>
+          </article>
+        </div>
+      </section>
+      <section class="admin-panel" data-panel-view="insights" hidden>
+        <div class="admin-panel-head">
+          <div><p class="dash-eyebrow">Phân tích sản phẩm</p><h1>Luồng hoạt động &amp; thống kê</h1><p class="dash-muted">Bản đồ luồng từ đăng nhập → workspace → 4 Studio → lưu trữ, kèm thống kê tính năng, hành động audit và kết quả đăng nhập.</p></div>
+        </div>
+        <article class="dash-card admin-card">
+          <div class="card-heading"><h2>Luồng hoạt động của website</h2><span class="u-pill"><span class="u-dot"></span>7 điểm chạm</span></div>
+          <div class="admin-flow-map" id="flow-map"></div>
+        </article>
+        <div class="admin-grid-3">
+          <article class="dash-card admin-card"><h2>Chức năng được dùng</h2><div class="admin-feature-stats" id="insight-feature-stats"></div></article>
+          <article class="dash-card admin-card"><h2>Hành động audit (30 ngày)</h2><div class="admin-rank-list" id="audit-action-stats"></div></article>
+          <article class="dash-card admin-card"><h2>Kết quả đăng nhập (7 ngày)</h2><div class="admin-rank-list" id="login-outcome-stats"></div><h2 style="margin-top:18px">Sự kiện bảo mật (7 ngày)</h2><div class="admin-rank-list" id="security-event-stats"></div></article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="admin-modal-root"></div>
+  <script src="admin.js?v=4" defer></script>
+</body>
+</html>

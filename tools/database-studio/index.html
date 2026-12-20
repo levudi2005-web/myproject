@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="USaD Database Studio — browser-based SQL parser, diagram editor and SQL generator.">
+  <title data-i18n="app.title">USaD Database Studio</title>
+  <link rel="icon" type="image/png" href="../../logo.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div class="studio-shell" id="studio-shell">
+    <header class="studio-header">
+      <a class="brand" href="../../index.html" aria-label="USaD" data-i18n-aria="app.backHome">
+        <img class="brand-lockup" src="../../logo and words.png?v=26" alt="USaD">
+      </a>
+      <div class="header-title-group">
+        <span class="app-title" data-i18n="app.title">USaD Database Studio</span>
+        <span class="project-chip" id="project-name" data-testid="project-name"></span>
+      </div>
+      <div class="panel-tools" data-i18n-aria="app.theme">
+        <div class="language-switch" role="group" data-i18n-aria="app.language">
+          <button class="language-button is-selected" id="language-vi" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="language-button" id="language-en" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="theme-switch" role="group" data-i18n-aria="app.theme">
+          <button class="theme-button is-selected" id="theme-light" type="button" data-theme="light" data-i18n-aria="app.themeLight" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            <span data-i18n="app.themeLight">Sáng</span>
+          </button>
+          <button class="theme-button" id="theme-dark" type="button" data-theme="dark" data-i18n-aria="app.themeDark" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"></path></svg>
+            <span data-i18n="app.themeDark">Tối</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="studio-toolbar" id="studio-toolbar" role="toolbar" data-i18n-aria="toolbar.view">
+      <div class="toolbar-group">
+        <button id="btn-new-table" class="tool-button" type="button" data-icon="table" data-testid="new-table">
+          <span data-i18n="toolbar.newTable">Thêm bảng</span>
+        </button>
+        <button id="btn-add-relation" class="tool-button" type="button" data-icon="relationAdd" data-testid="add-relation">
+          <span data-i18n="toolbar.addRelation">Thêm quan hệ</span>
+        </button>
+        <button id="btn-auto-layout" class="tool-button" type="button" data-icon="layout" data-testid="auto-layout">
+          <span data-i18n="toolbar.autoLayout">Tự động bố trí</span>
+        </button>
+        <select id="layout-direction" class="select-input select-small" data-i18n-title="toolbar.direction" data-testid="layout-direction"></select>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-undo" class="tool-button tool-icon-button" type="button" data-icon="undo" data-i18n-title="toolbar.undo" data-i18n-aria="toolbar.undo" data-testid="undo"></button>
+        <button id="btn-redo" class="tool-button tool-icon-button" type="button" data-icon="redo" data-i18n-title="toolbar.redo" data-i18n-aria="toolbar.redo" data-testid="redo"></button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <select id="view-select" class="select-input select-small" data-i18n-title="toolbar.view" data-testid="view-select"></select>
+        <select id="notation-select" class="select-input select-small" data-i18n-title="toolbar.notation" data-testid="notation-select"></select>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-zoom-out" class="tool-button tool-icon-button" type="button" data-icon="zoomOut" data-i18n-title="toolbar.zoomOut" data-i18n-aria="toolbar.zoomOut" data-testid="zoom-out"></button>
+        <button id="btn-zoom-in" class="tool-button tool-icon-button" type="button" data-icon="zoomIn" data-i18n-title="toolbar.zoomIn" data-i18n-aria="toolbar.zoomIn" data-testid="zoom-in"></button>
+        <button id="btn-fit" class="tool-button tool-icon-button" type="button" data-icon="fit" data-i18n-title="toolbar.fit" data-i18n-aria="toolbar.fit" data-testid="fit-screen"></button>
+        <button id="btn-zoom-selection" class="tool-button tool-icon-button" type="button" data-icon="fit" data-i18n-title="toolbar.zoomSelection" data-i18n-aria="toolbar.zoomSelection"></button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-toggle-sidebar" class="tool-button tool-icon-button is-active" type="button" data-icon="sidebar" data-i18n-title="toolbar.toggleSidebar" data-i18n-aria="toolbar.toggleSidebar" aria-pressed="true" data-testid="toggle-sidebar"></button>
+        <button id="btn-toggle-sql" class="tool-button tool-icon-button is-active" type="button" data-icon="sql" data-i18n-title="toolbar.toggleSql" data-i18n-aria="toolbar.toggleSql" aria-pressed="true" data-testid="toggle-sql"></button>
+        <button id="btn-toggle-inspector" class="tool-button tool-icon-button is-active" type="button" data-icon="inspector" data-i18n-title="toolbar.toggleInspector" data-i18n-aria="toolbar.toggleInspector" aria-pressed="true" data-testid="toggle-inspector"></button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-projects" class="tool-button" type="button" data-icon="projects" data-testid="open-projects"><span data-i18n="toolbar.projects">Dự án</span></button>
+        <button id="btn-import" class="tool-button" type="button" data-icon="importFile" data-testid="open-import"><span data-i18n="toolbar.import">Nhập</span></button>
+        <button id="btn-export" class="tool-button" type="button" data-icon="exportFile" data-testid="open-export"><span data-i18n="toolbar.export">Xuất</span></button>
+        <button id="btn-issues" class="tool-button" type="button" data-icon="check" data-testid="open-issues">
+          <span data-i18n="toolbar.issues">Kiểm tra</span>
+          <span class="count-chip" id="issues-badge" data-testid="issues-badge"></span>
+        </button>
+        <button id="btn-help" class="tool-button tool-icon-button" type="button" data-icon="help" data-i18n-title="toolbar.help" data-i18n-aria="toolbar.help" data-testid="open-help"></button>
+      </div>
+    </div>
+
+    <div class="studio-main" id="studio-main" data-mobile-tab="canvas">
+      <aside class="panel sidebar-panel" id="sidebar" data-i18n-aria="sidebar.title">
+        <header class="panel-header">
+          <h2 data-i18n="sidebar.title">Đối tượng</h2>
+        </header>
+        <div class="sidebar-search">
+          <input id="sidebar-search" class="text-input" type="search" data-i18n-placeholder="sidebar.search" data-testid="sidebar-search">
+        </div>
+        <div class="sidebar-scroll">
+          <section class="sidebar-section">
+            <h3 data-i18n="sidebar.tables">Bảng</h3>
+            <div id="table-list" class="object-list" data-testid="table-list"></div>
+          </section>
+          <section class="sidebar-section">
+            <h3 data-i18n="sidebar.relations">Quan hệ</h3>
+            <div id="relation-list" class="object-list" data-testid="relation-list"></div>
+          </section>
+          <section class="sidebar-section" id="issues-section">
+            <h3><span data-i18n="sidebar.issues">Kiểm tra</span> <span class="count-chip" id="issues-count"></span></h3>
+            <div id="issues-list" class="issues-list" data-testid="issues-list"></div>
+          </section>
+        </div>
+      </aside>
+      <div class="splitter" id="splitter-sidebar" role="separator" aria-orientation="vertical" data-i18n-title="toolbar.resize"></div>
+
+      <section class="panel sql-panel" id="sql-panel" data-i18n-aria="sql.title">
+        <header class="panel-header sql-header">
+          <h2 data-i18n="sql.title">Trình soạn SQL</h2>
+          <div class="sql-controls">
+            <select id="sql-dialect" class="select-input select-small" data-i18n-title="sql.dialect" data-testid="sql-dialect"></select>
+            <button id="btn-auto-detect" class="button button-ghost button-small" type="button" data-icon="detect" data-testid="auto-detect"><span data-i18n="toolbar.autoDetect">Tự nhận diện</span></button>
+            <button id="btn-format" class="button button-ghost button-small" type="button" data-icon="format" data-testid="format-sql"><span data-i18n="toolbar.format">Định dạng</span></button>
+            <button id="btn-regenerate" class="button button-ghost button-small" type="button" data-testid="regenerate-sql"><span data-i18n="toolbar.regenerate">Sinh lại</span></button>
+            <button id="btn-apply-sql" class="button button-primary button-small" type="button" data-icon="play" data-testid="apply-sql"><span data-i18n="toolbar.applySql">Áp dụng</span></button>
+          </div>
+        </header>
+        <div class="sql-sync" id="sql-sync" data-testid="sql-sync"></div>
+        <div class="sql-editor-wrap">
+          <div class="sql-gutter" id="sql-gutter" aria-hidden="true"></div>
+          <textarea id="sql-editor" class="sql-textarea" spellcheck="false" data-i18n-placeholder="sql.placeholder" data-testid="sql-editor"></textarea>
+        </div>
+        <footer class="sql-footer"><span id="sql-status" class="sql-status" data-testid="sql-status"></span></footer>
+      </section>
+      <div class="splitter" id="splitter-sql" role="separator" aria-orientation="vertical" data-i18n-title="toolbar.resize"></div>
+
+      <main class="canvas-area" id="canvas-area">
+        <svg id="diagram-svg" class="diagram-svg" data-testid="diagram-svg" role="img" data-i18n-aria="mobile.canvas"></svg>
+        <div class="empty-state" id="canvas-empty" hidden data-testid="canvas-empty">
+          <h2 data-i18n="canvas.emptyTitle">Sơ đồ còn trống</h2>
+          <p data-i18n="canvas.emptyHint"></p>
+          <div class="empty-actions">
+            <button id="btn-empty-add-table" class="button button-primary" type="button" data-icon="table"><span data-i18n="toolbar.newTable">Thêm bảng</span></button>
+            <button id="btn-empty-import" class="button button-ghost" type="button" data-icon="importFile"><span data-i18n="toolbar.import">Nhập</span></button>
+          </div>
+        </div>
+        <div class="canvas-hints">
+          <span data-i18n="canvas.panHint"></span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="canvas.marqueeHint"></span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="canvas.connectHint"></span>
+        </div>
+      </main>
+      <div class="splitter" id="splitter-inspector" role="separator" aria-orientation="vertical" data-i18n-title="toolbar.resize"></div>
+
+      <aside class="panel inspector-panel" id="inspector-panel" data-i18n-aria="inspector.title">
+        <header class="panel-header">
+          <h2 data-i18n="inspector.title">Thuộc tính</h2>
+        </header>
+        <div class="inspector-body" id="inspector-body" data-testid="inspector-body"></div>
+      </aside>
+    </div>
+
+    <nav class="mobile-tabs" id="mobile-tabs">
+      <button type="button" class="mobile-tab is-active" data-mobile-tab="canvas" data-icon="layout" data-testid="mobile-tab-canvas"><span data-i18n="mobile.canvas">Sơ đồ</span></button>
+      <button type="button" class="mobile-tab" data-mobile-tab="sql" data-icon="sql" data-testid="mobile-tab-sql"><span data-i18n="mobile.sql">SQL</span></button>
+      <button type="button" class="mobile-tab" data-mobile-tab="objects" data-icon="sidebar" data-testid="mobile-tab-objects"><span data-i18n="mobile.objects">Đối tượng</span></button>
+      <button type="button" class="mobile-tab" data-mobile-tab="inspector" data-icon="inspector" data-testid="mobile-tab-inspector"><span data-i18n="mobile.inspector">Thuộc tính</span></button>
+    </nav>
+
+    <footer class="studio-status" id="status-bar">
+      <span id="status-project" data-testid="status-project"></span>
+      <span id="status-counts" data-testid="status-counts"></span>
+      <span id="status-issues" data-testid="status-issues"></span>
+      <span id="status-zoom" data-testid="status-zoom"></span>
+      <span id="status-save" data-testid="status-save"></span>
+      <span id="status-backend" data-testid="status-backend"></span>
+    </footer>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script src="vendor/d3/d3.min.js"></script>
+  <script src="vendor/interactjs/interact.min.js"></script>
+  <script src="vendor/sql-formatter/sql-formatter.min.js"></script>
+  <script src="vendor/jspdf/jspdf.umd.min.js"></script>
+  <script src="vendor/svg2pdf/svg2pdf.umd.min.js"></script>
+  <script src="../../js/presence.js?v=1" data-feature="database" defer></script>
+  <script type="module" src="js/main.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chính sách bảo mật USaD: dữ liệu tài khoản, OTP, OAuth, workspace, cookie và quyền của người dùng.">
+  <title data-vi="Chính sách bảo mật" data-en="Privacy policy">Chính sách bảo mật</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="css/info.css?v=6">
+</head>
+<body data-dismiss-on-outside-click>
+  <div class="info-shell">
+    <header class="info-header">
+      <a class="info-brand" href="index.html" aria-label="USaD"><img src="logo and words.png?v=26" alt="USaD"></a>
+      <nav class="info-nav" aria-label="Điều hướng">
+        <a href="index.html"><span class="lang-vi">Trang chủ</span><span class="lang-en">Home</span></a>
+        <a href="index.html#tools"><span class="lang-vi">Các công cụ</span><span class="lang-en">Tools</span></a>
+      </nav>
+      <div class="info-controls">
+        <div class="info-language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
+          <button class="info-language-button is-selected" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="info-language-button" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="info-theme-switch" role="group" aria-label="Chế độ màu">
+          <button class="info-theme-button is-selected" type="button" data-theme="light" aria-label="Bật chế độ sáng" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lang-vi">Sáng</span><span class="lang-en">Light</span></button>
+          <button class="info-theme-button" type="button" data-theme="dark" aria-label="Bật chế độ tối" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"/></svg><span class="lang-vi">Tối</span><span class="lang-en">Dark</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="info-content">
+      <p class="info-eyebrow"><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></p>
+      <h1><span class="lang-vi">Chính sách bảo mật</span><span class="lang-en">Privacy policy</span></h1>
+      <p class="info-lead"><span class="lang-vi">Chính sách này giải thích cách USaD thu thập, sử dụng và bảo vệ dữ liệu khi bạn sử dụng website, tài khoản và các Studio.</span><span class="lang-en">This policy explains how USaD collects, uses and protects data when you use the website, your account and the Studios.</span></p>
+      <aside class="info-notice">
+        <strong><span class="lang-vi">Cam kết cốt lõi</span><span class="lang-en">Core commitment</span></strong>
+        <p><span class="lang-vi">USaD chỉ lưu dữ liệu cần thiết để vận hành tài khoản, workspace và bảo mật hệ thống. Chúng tôi không bán dữ liệu cá nhân và không lưu mật khẩu dạng văn bản thuần.</span><span class="lang-en">USaD stores only the data required to operate accounts, workspaces and system security. We do not sell personal data and never store plaintext passwords.</span></p>
+      </aside>
+      <section class="info-section">
+        <h2><span class="lang-vi">Dữ liệu chúng tôi xử lý</span><span class="lang-en">Data we process</span></h2>
+        <ul>
+          <li><span class="lang-vi">Tài khoản: tên đăng nhập, email, tên hiển thị, hàm băm bcrypt của mật khẩu (không lưu mật khẩu gốc), vai trò và trạng thái tài khoản.</span><span class="lang-en">Account: username, email, display name, bcrypt password hash (plaintext passwords are never stored), roles and account status.</span></li>
+          <li><span class="lang-vi">Đăng nhập xã hội: khi bạn chọn Google, Facebook hoặc X, USaD nhận định danh công khai (provider subject), tên hiển thị và email nếu nhà cung cấp trả về. Token truy cập của nhà cung cấp chỉ dùng trong phiên đăng nhập và không được lưu vào cơ sở dữ liệu.</span><span class="lang-en">Social sign-in: when you choose Google, Facebook or X, USaD receives the public provider subject, display name and email if the provider returns it. Provider access tokens are used only during sign-in and are not stored in the database.</span></li>
+          <li><span class="lang-vi">Bảo mật: nhật ký đăng nhập (thời gian, IP, trình duyệt, kết quả), nhật ký kiểm toán chuỗi hash SHA-256 và khóa MFA của tài khoản quản trị (mã hóa AES-256-GCM).</span><span class="lang-en">Security: login events (time, IP, browser, outcome), a SHA-256 hash-chained audit log and MFA secrets for admin accounts (encrypted with AES-256-GCM).</span></li>
+          <li><span class="lang-vi">Workspace: tệp bạn tải lên, tên thư mục, kích thước và thời điểm cập nhật, lưu trong container Docker riêng trên máy chủ.</span><span class="lang-en">Workspace: files you upload, folder names, sizes and modification times, stored in your private Docker container on the server.</span></li>
+          <li><span class="lang-vi">Tùy chọn trình duyệt: ngôn ngữ và chủ đề sáng/tối được lưu trong localStorage; không chứa mật khẩu hay nội dung dự án.</span><span class="lang-en">Browser preferences: language and light/dark theme in localStorage; no passwords or project content are stored there.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">Mục đích, quyền truy cập và lưu trữ</span><span class="lang-en">Purposes, access, and retention</span></h2>
+        <p><span class="lang-vi">Dữ liệu được dùng để xác thực, cung cấp workspace và Studio, ngăn lạm dụng, điều tra sự cố và đáp ứng nghĩa vụ pháp lý. Chỉ quản trị viên được phân quyền mới truy cập dữ liệu quản trị; mọi thao tác quản trị đều được ghi vào audit log. Tài khoản bị khóa hoặc xóa sẽ được xử lý theo yêu cầu; nhật ký bảo mật có thể được giữ lại lâu hơn để đảm bảo tính toàn vẹn của chuỗi kiểm toán.</span><span class="lang-en">Data is used for authentication, delivering the workspace and Studios, abuse prevention, incident investigation and legal compliance. Only authorised administrators can access administrative data; every administrative action is written to the audit log. Locked or deleted accounts are handled on request; security logs may be retained longer to preserve audit-chain integrity.</span></p>
+        <p><span class="lang-vi">Bạn có thể yêu cầu truy cập, chỉnh sửa hoặc xóa dữ liệu tài khoản bằng cách gửi email từ địa chỉ đã đăng ký.</span><span class="lang-en">You can request access, correction or deletion of account data by emailing from your registered address.</span></p>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">Liên hệ về quyền riêng tư</span><span class="lang-en">Privacy contact</span></h2>
+        <p><span class="lang-vi">Mọi yêu cầu liên quan đến quyền riêng tư vui lòng gửi tới <a href="mailto:support@usad.io.vn">support@usad.io.vn</a>. Chúng tôi sẽ xác minh danh tính trước khi thực hiện thay đổi.</span><span class="lang-en">Send privacy requests to <a href="mailto:support@usad.io.vn">support@usad.io.vn</a>. We verify identity before making changes.</span></p>
+      </section>
+    </main>
+  </div>
+  <script src="js/info.js?v=3" defer></script>
+</body>
+</html>

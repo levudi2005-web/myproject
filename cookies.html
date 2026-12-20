@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chính sách Cookie USaD: cookie phiên đăng nhập, OAuth state, ghi nhớ thiết bị và lưu trữ localStorage.">
+  <title data-vi="Chính sách Cookie" data-en="Cookie policy">Chính sách Cookie</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="css/info.css?v=6">
+</head>
+<body data-dismiss-on-outside-click>
+  <div class="info-shell">
+    <header class="info-header">
+      <a class="info-brand" href="index.html" aria-label="USaD"><img src="logo and words.png?v=26" alt="USaD"></a>
+      <nav class="info-nav" aria-label="Điều hướng">
+        <a href="index.html"><span class="lang-vi">Trang chủ</span><span class="lang-en">Home</span></a>
+        <a href="index.html#tools"><span class="lang-vi">Các công cụ</span><span class="lang-en">Tools</span></a>
+      </nav>
+      <div class="info-controls">
+        <div class="info-language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
+          <button class="info-language-button is-selected" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="info-language-button" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="info-theme-switch" role="group" aria-label="Chế độ màu">
+          <button class="info-theme-button is-selected" type="button" data-theme="light" aria-label="Bật chế độ sáng" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lang-vi">Sáng</span><span class="lang-en">Light</span></button>
+          <button class="info-theme-button" type="button" data-theme="dark" aria-label="Bật chế độ tối" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"/></svg><span class="lang-vi">Tối</span><span class="lang-en">Dark</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="info-content">
+      <p class="info-eyebrow"><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></p>
+      <h1><span class="lang-vi">Chính sách Cookie</span><span class="lang-en">Cookie policy</span></h1>
+      <p class="info-lead"><span class="lang-vi">Chính sách này liệt kê các cookie thiết yếu và dữ liệu lưu trong trình duyệt mà USaD sử dụng để vận hành đăng nhập, bảo mật và ghi nhớ tùy chọn giao diện.</span><span class="lang-en">This policy lists the essential cookies and browser storage USaD uses to operate sign-in, security and interface preferences.</span></p>
+      <aside class="info-notice">
+        <strong><span class="lang-vi">Không có cookie quảng cáo</span><span class="lang-en">No advertising cookies</span></strong>
+        <p><span class="lang-vi">USaD không đặt cookie theo dõi của bên thứ ba và không dùng cookie cho quảng cáo. Các cookie dưới đây là cookie thiết yếu để xác thực và bảo vệ phiên.</span><span class="lang-en">USaD does not set third-party tracking cookies and uses no advertising cookies. The cookies below are essential for authentication and session security.</span></p>
+      </aside>
+      <section class="info-section">
+        <h2><span class="lang-vi">Cookie do máy chủ thiết lập</span><span class="lang-en">Cookies set by the server</span></h2>
+        <ul>
+          <li><span class="lang-vi"><code>usad_session</code> — phiên đăng nhập người dùng (HttpOnly, Secure, SameSite=Lax; 12 giờ, hoặc 30 ngày khi chọn “Ghi nhớ tôi”). Xóa khi đăng xuất hoặc đặt lại mật khẩu.</span><span class="lang-en"><code>usad_session</code> — user sign-in session (HttpOnly, Secure, SameSite=Lax; 12 hours, or 30 days with “Remember me”). Cleared on sign-out or password reset.</span></li>
+          <li><span class="lang-vi"><code>usad_device</code> — chỉ đặt khi chọn “Ghi nhớ tôi”; máy chủ chỉ lưu băm của mã thiết bị trong bảng <code>remembered_devices</code>.</span><span class="lang-en"><code>usad_device</code> — set only with “Remember me”; the server stores only the device token hash in <code>remembered_devices</code>.</span></li>
+          <li><span class="lang-vi"><code>usad_oauth_state</code> — cookie tạm 10 phút (HttpOnly, Path=/api/auth/oauth) bảo vệ luồng đăng nhập Google/Facebook/X trước CSRF và lưu PKCE verifier; bị xóa ngay sau callback.</span><span class="lang-en"><code>usad_oauth_state</code> — a 10-minute temporary cookie (HttpOnly, Path=/api/auth/oauth) that protects Google/Facebook/X sign-in against CSRF and holds the PKCE verifier; cleared right after the callback.</span></li>
+          <li><span class="lang-vi"><code>usad_admin_session</code> — phiên cổng quản trị riêng (HttpOnly, Secure, SameSite=Strict, Path=/api/admin, 4 giờ).</span><span class="lang-en"><code>usad_admin_session</code> — separate admin portal session (HttpOnly, Secure, SameSite=Strict, Path=/api/admin, 4 hours).</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">Lưu trữ localStorage</span><span class="lang-en">localStorage</span></h2>
+        <ul>
+          <li><span class="lang-vi"><code>usad_language</code> — ngôn ngữ hiển thị (vi/en).</span><span class="lang-en"><code>usad_language</code> — display language (vi/en).</span></li>
+          <li><span class="lang-vi"><code>usad_theme</code> — chủ đề sáng/tối.</span><span class="lang-en"><code>usad_theme</code> — light/dark theme.</span></li>
+          <li><span class="lang-vi">Dự án trong các Studio được lưu cục bộ bằng IndexedDB/localStorage của trình duyệt, không gửi lên máy chủ.</span><span class="lang-en">Studio projects are stored locally in the browser via IndexedDB/localStorage and are not uploaded to the server.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">Quản lý tùy chọn</span><span class="lang-en">Managing preferences</span></h2>
+        <p><span class="lang-vi">Bạn có thể xóa dữ liệu website trong cài đặt trình duyệt để xóa localStorage; thao tác này sẽ đăng xuất bạn khỏi phiên hiện tại. Vì cookie xác thực là thiết yếu, tắt cookie sẽ khiến đăng nhập và workspace không hoạt động.</span><span class="lang-en">You can clear site data in your browser settings to remove localStorage; this will sign you out of the current session. Because authentication cookies are essential, blocking cookies will prevent sign-in and workspace access.</span></p>
+      </section>
+    </main>
+  </div>
+  <script src="js/info.js?v=3" defer></script>
+</body>
+</html>

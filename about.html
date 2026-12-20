@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Giới thiệu USaD — nền tảng thiết kế đa năng với bốn Studio, workspace 20 GB, bảo mật MFA và audit chain cho đội ngũ chuyên nghiệp.">
+  <title data-vi="Giới thiệu USaD" data-en="About USaD">Giới thiệu USaD</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="css/info.css?v=6">
+</head>
+<body data-dismiss-on-outside-click>
+  <div class="info-shell">
+    <header class="info-header">
+      <a class="info-brand" href="index.html" aria-label="USaD">
+        <img src="logo and words.png?v=26" alt="USaD">
+      </a>
+      <nav class="info-nav" aria-label="Điều hướng">
+        <a href="index.html"><span class="lang-vi">Trang chủ</span><span class="lang-en">Home</span></a>
+        <a href="index.html#tools"><span class="lang-vi">Các công cụ</span><span class="lang-en">Tools</span></a>
+      </nav>
+      <div class="info-controls">
+        <div class="info-language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
+          <button class="info-language-button is-selected" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="info-language-button" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="info-theme-switch" role="group" aria-label="Chế độ màu">
+          <button class="info-theme-button is-selected" type="button" data-theme="light" aria-label="Bật chế độ sáng" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lang-vi">Sáng</span><span class="lang-en">Light</span></button>
+          <button class="info-theme-button" type="button" data-theme="dark" aria-label="Bật chế độ tối" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"/></svg><span class="lang-vi">Tối</span><span class="lang-en">Dark</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="info-content">
+      <p class="info-eyebrow"><span class="lang-vi">Tổng quan</span><span class="lang-en">Overview</span></p>
+      <h1><span class="lang-vi">Giới thiệu USaD</span><span class="lang-en">About USaD</span></h1>
+      <p class="info-lead"><span class="lang-vi">USaD giới thiệu các công cụ thiết kế và trực quan hóa thông tin qua một giao diện web gọn gàng.</span><span class="lang-en">USaD presents design and information-visualization tools through a simple web interface.</span></p>
+      <aside class="info-notice">
+        <strong><span class="lang-vi">Nền tảng hoàn chỉnh</span><span class="lang-en">A complete platform</span></strong>
+        <p><span class="lang-vi">USaD vận hành backend xác thực Node.js + MariaDB tại <code>/api/...</code>, không gian làm việc tại <code>/workspace.html</code> với Docker workspace riêng và hạn mức 100 MB nằm trong kho dùng chung 20 GB, cổng quản trị tách biệt có MFA và audit chain SHA-256, cùng bốn Studio chạy trực tiếp trên trình duyệt: Database Studio, Diagram Studio, Vector Studio và Chart Studio. Hệ thống hỗ trợ đăng nhập Google, Facebook và X qua OAuth 2.0 / OpenID Connect ngay khi quản trị viên cấu hình client ID và secret.</span><span class="lang-en">USaD runs a Node.js + MariaDB authentication backend at <code>/api/...</code>, a workspace at <code>/workspace.html</code> with an isolated Docker workspace and a 100 MB quota inside the shared 20 GB pool, a separate admin portal with MFA and a SHA-256 audit chain, plus four browser-based Studios: Database Studio, Diagram Studio, Vector Studio and Chart Studio. Google, Facebook and X sign-in over OAuth 2.0 / OpenID Connect is ready as soon as an administrator configures the client ID and secret.</span></p>
+      </aside>
+      <section class="info-section">
+        <h2><span class="lang-vi">Các công cụ được giới thiệu</span><span class="lang-en">Tools presented</span></h2>
+        <ul>
+          <li><span class="lang-vi">Database Studio — MCD, MLD, MPD và ERD.</span><span class="lang-en">Database Studio — MCD, MLD, MPD, and ERD.</span></li>
+          <li><span class="lang-vi">Diagram Studio — UML, Flowchart và BPMN.</span><span class="lang-en">Diagram Studio — UML, Flowchart, and BPMN.</span></li>
+          <li><span class="lang-vi">Vector Studio — Logo, SVG và shapes.</span><span class="lang-en">Vector Studio — logos, SVG, and shapes.</span></li>
+          <li><span class="lang-vi">Chart Studio — biểu đồ và trực quan hóa dữ liệu.</span><span class="lang-en">Chart Studio — charts and data visualization.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">Thông tin vận hành</span><span class="lang-en">Operational information</span></h2>
+        <p><span class="lang-vi">Dịch vụ được vận hành bởi đội ngũ USaD trên hạ tầng máy chủ riêng tại <code>usad.duckdns.org</code>. Mọi kết nối được mã hóa HTTPS; dữ liệu tài khoản và tệp workspace được lưu trên máy chủ của hệ thống. Yêu cầu hỗ trợ, hợp tác hoặc xử lý dữ liệu vui lòng gửi tới <a href="mailto:support@usad.io.vn">support@usad.io.vn</a>.</span><span class="lang-en">The service is operated by the USaD team on its own server infrastructure at <code>usad.duckdns.org</code>. All traffic is encrypted with HTTPS; account data and workspace files are stored on system servers. For support, partnerships or data requests, contact <a href="mailto:support@usad.io.vn">support@usad.io.vn</a>.</span></p>
+      </section>
+    </main>
+  </div>
+  <script src="js/info.js?v=3" defer></script>
+</body>
+</html>

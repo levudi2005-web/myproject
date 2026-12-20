@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="USaD Vector Studio — browser-based vector graphics editor with artboards, pen tool, boolean geometry, layers, assets and templates.">
+  <title data-i18n="app.title">USaD Vector Studio</title>
+  <link rel="icon" type="image/png" href="../../logo.png">
+  <link rel="stylesheet" href="../_shared/studio-base.css?v=1">
+  <link rel="stylesheet" href="../_shared/studio-layout.css?v=1">
+  <link rel="stylesheet" href="../_shared/studio-widgets.css?v=1">
+  <link rel="stylesheet" href="../_shared/studio-overlays.css?v=1">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div class="studio-shell" id="studio-shell">
+    <header class="studio-header">
+      <a class="brand" href="../../index.html" aria-label="USaD" data-i18n-aria="app.backHome">
+        <img class="brand-lockup" src="../../logo and words.png?v=26" alt="USaD">
+      </a>
+      <div class="header-title-group">
+        <span class="app-title" data-i18n="app.title">USaD Vector Studio</span>
+        <span class="project-chip" id="project-name" data-testid="project-name"></span>
+      </div>
+      <div class="panel-tools">
+        <div class="language-switch" role="group" data-i18n-aria="app.language">
+          <button class="language-button is-selected" id="language-vi" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="language-button" id="language-en" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="theme-switch" role="group" data-i18n-aria="app.theme">
+          <button class="theme-button is-selected" id="theme-light" type="button" data-theme="light" data-i18n-aria="app.themeLight" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            <span data-i18n="app.themeLight">Sáng</span>
+          </button>
+          <button class="theme-button" id="theme-dark" type="button" data-theme="dark" data-i18n-aria="app.themeDark" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"></path></svg>
+            <span data-i18n="app.themeDark">Tối</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="studio-toolbar" id="studio-toolbar" role="toolbar" data-i18n-aria="panel.tools">
+      <div class="toolbar-group">
+        <button id="btn-projects" class="tool-button" type="button" data-icon="projects" data-testid="open-projects"><span data-i18n="toolbar.projects">Dự án</span></button>
+        <button id="btn-import" class="tool-button" type="button" data-icon="importFile" data-testid="open-import"><span data-i18n="toolbar.import">Nhập</span></button>
+        <button id="btn-export" class="tool-button" type="button" data-icon="exportFile" data-testid="open-export"><span data-i18n="toolbar.export">Xuất</span></button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-undo" class="tool-button tool-icon-button" type="button" data-icon="undo" data-i18n-title="toolbar.undo" data-i18n-aria="toolbar.undo" data-testid="undo"></button>
+        <button id="btn-redo" class="tool-button tool-icon-button" type="button" data-icon="redo" data-i18n-title="toolbar.redo" data-i18n-aria="toolbar.redo" data-testid="redo"></button>
+        <button id="btn-duplicate" class="tool-button tool-icon-button" type="button" data-icon="duplicate" data-i18n-title="toolbar.duplicate" data-i18n-aria="toolbar.duplicate" data-testid="duplicate"></button>
+        <button id="btn-delete" class="tool-button tool-icon-button" type="button" data-icon="trash" data-i18n-title="toolbar.delete" data-i18n-aria="toolbar.delete" data-testid="delete"></button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-group" class="tool-button tool-icon-button" type="button" data-icon="group" data-i18n-title="toolbar.group" data-i18n-aria="toolbar.group" data-testid="group"></button>
+        <button id="btn-ungroup" class="tool-button tool-icon-button" type="button" data-icon="ungroup" data-i18n-title="toolbar.ungroup" data-i18n-aria="toolbar.ungroup" data-testid="ungroup"></button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-union" class="tool-button" type="button" data-testid="boolean-union"><span data-i18n="toolbar.union">Hợp</span></button>
+        <button id="btn-difference" class="tool-button" type="button" data-testid="boolean-difference"><span data-i18n="toolbar.difference">Trừ</span></button>
+        <button id="btn-intersection" class="tool-button" type="button" data-testid="boolean-intersection"><span data-i18n="toolbar.intersection">Giao</span></button>
+        <button id="btn-exclude" class="tool-button" type="button" data-testid="boolean-exclude"><span data-i18n="toolbar.exclude">Loại trừ</span></button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-zoom-out" class="tool-button tool-icon-button" type="button" data-icon="zoomOut" data-i18n-title="toolbar.zoomOut" data-i18n-aria="toolbar.zoomOut" data-testid="zoom-out"></button>
+        <button id="btn-zoom-in" class="tool-button tool-icon-button" type="button" data-icon="zoomIn" data-i18n-title="toolbar.zoomIn" data-i18n-aria="toolbar.zoomIn" data-testid="zoom-in"></button>
+        <button id="btn-zoom-reset" class="tool-button" type="button" data-i18n-title="toolbar.zoomReset" data-i18n-aria="toolbar.zoomReset" data-testid="zoom-reset"><span data-i18n="toolbar.zoomReset">100%</span></button>
+        <button id="btn-fit" class="tool-button tool-icon-button" type="button" data-icon="fit" data-i18n-title="toolbar.fit" data-i18n-aria="toolbar.fit" data-testid="fit-all"></button>
+        <button id="btn-fit-artboard" class="tool-button tool-icon-button" type="button" data-icon="fullscreen" data-i18n-title="toolbar.fitArtboard" data-i18n-aria="toolbar.fitArtboard" data-testid="fit-artboard"></button>
+        <button id="btn-fullscreen" class="tool-button tool-icon-button" type="button" data-icon="fit" data-i18n-title="toolbar.fullscreen" data-i18n-aria="toolbar.fullscreen" data-testid="fullscreen"></button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-toggle-grid" class="tool-button tool-icon-button is-active" type="button" data-icon="grid" data-i18n-title="toolbar.toggleGrid" data-i18n-aria="toolbar.toggleGrid" aria-pressed="true" data-testid="toggle-grid"></button>
+        <button id="btn-toggle-rulers" class="tool-button tool-icon-button is-active" type="button" data-i18n-title="toolbar.toggleRulers" data-i18n-aria="toolbar.toggleRulers" aria-pressed="true" data-testid="toggle-rulers"><span>▭</span></button>
+        <button id="btn-toggle-guides" class="tool-button tool-icon-button is-active" type="button" data-i18n-title="toolbar.toggleGuides" data-i18n-aria="toolbar.toggleGuides" aria-pressed="true" data-testid="toggle-guides"><span>⌗</span></button>
+        <button id="btn-toggle-sidebar" class="tool-button tool-icon-button is-active" type="button" data-icon="sidebar" data-i18n-title="toolbar.toggleSidebar" data-i18n-aria="toolbar.toggleSidebar" aria-pressed="true" data-testid="toggle-sidebar"></button>
+        <button id="btn-toggle-inspector" class="tool-button tool-icon-button is-active" type="button" data-icon="inspector" data-i18n-title="toolbar.toggleInspector" data-i18n-aria="toolbar.toggleInspector" aria-pressed="true" data-testid="toggle-inspector"></button>
+        <button id="btn-artboards" class="tool-button" type="button" data-icon="layout" data-testid="open-artboards"><span data-i18n="toolbar.artboards">Artboard</span></button>
+        <button id="btn-help" class="tool-button tool-icon-button" type="button" data-icon="help" data-i18n-title="toolbar.help" data-i18n-aria="toolbar.help" data-testid="open-help"></button>
+      </div>
+    </div>
+
+    <div class="studio-main" id="studio-main">
+      <aside class="panel sidebar-panel" id="sidebar" data-i18n-aria="panel.tools">
+        <header class="panel-header panel-tabs" role="tablist">
+          <button class="panel-tab is-active" type="button" role="tab" data-left-tab="tools" aria-selected="true" data-i18n="panel.tools">Công cụ</button>
+          <button class="panel-tab" type="button" role="tab" data-left-tab="assets" aria-selected="false" data-i18n="panel.assets">Tài nguyên</button>
+          <button class="panel-tab" type="button" role="tab" data-left-tab="templates" aria-selected="false" data-i18n="panel.templates">Mẫu</button>
+        </header>
+        <div class="panel-body flush" id="left-panel-body">
+          <div class="tab-pane" id="pane-tools" data-testid="tools-pane"></div>
+          <div class="tab-pane" id="pane-assets" hidden>
+            <div class="pane-pad">
+              <input type="search" id="assets-search" class="text-input" data-i18n-placeholder="search.assets" data-testid="assets-search">
+              <div class="inline-row pane-actions">
+                <button id="assets-fav-toggle" class="button button-small button-ghost" type="button" data-i18n-title="assets.favoritesOnly" data-testid="assets-favorites">★</button>
+                <button id="assets-save-selection" class="button button-small" type="button" data-i18n="assets.saveSelection" data-testid="assets-save-selection"></button>
+              </div>
+              <div class="asset-cats" id="asset-categories" role="group"></div>
+            </div>
+            <div class="asset-grid" id="asset-grid" data-testid="asset-grid"></div>
+            <p class="sidebar-hint" data-i18n="assets.insertHint"></p>
+          </div>
+          <div class="tab-pane" id="pane-templates" hidden>
+            <p class="pane-hint" data-i18n="templates.hint"></p>
+            <div class="template-grid" id="template-grid" data-testid="template-grid"></div>
+          </div>
+        </div>
+      </aside>
+      <div class="splitter" id="splitter-sidebar" role="separator" aria-orientation="vertical" data-i18n-title="toolbar.toggleSidebar"></div>
+
+      <main class="canvas-area" id="canvas-area" data-testid="canvas-area">
+        <canvas id="artboard-canvas" class="artboard-canvas" aria-hidden="true"></canvas>
+        <canvas id="canvas-fabric" class="canvas-fabric"></canvas>
+        <canvas id="guide-canvas" class="guide-canvas" aria-hidden="true"></canvas>
+        <svg id="anchor-overlay" class="anchor-overlay" data-testid="anchor-overlay" aria-hidden="true"></svg>
+        <canvas id="ruler-top" class="ruler ruler-top" aria-hidden="true"></canvas>
+        <canvas id="ruler-left" class="ruler ruler-left" aria-hidden="true"></canvas>
+        <div id="anchor-toolbar" class="anchor-toolbar" hidden>
+          <button id="anchor-smooth" class="button button-small" type="button" data-i18n="inspector.pathSmooth">Làm mượt điểm</button>
+          <button id="anchor-corner" class="button button-small" type="button" data-i18n="inspector.pathCorner">Chuyển điểm góc</button>
+          <button id="anchor-delete" class="button button-small is-danger" type="button" data-i18n="inspector.pathDeleteAnchor">Xóa điểm neo</button>
+        </div>
+        <div class="canvas-hints">
+          <span data-i18n="tools.rect">Chữ nhật</span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="tools.pen">Bút vẽ</span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="tools.direct">Chỉnh điểm</span>
+        </div>
+        <div class="empty-state" id="canvas-empty" hidden data-testid="canvas-empty">
+          <h2 data-i18n="app.title">USaD Vector Studio</h2>
+          <p data-i18n="inspector.emptyHint"></p>
+          <div class="empty-actions">
+            <button id="btn-empty-templates" class="button button-ghost" type="button" data-icon="layout" data-testid="empty-templates"><span data-i18n="panel.templates">Mẫu</span></button>
+            <button id="btn-empty-import" class="button button-ghost" type="button" data-icon="importFile" data-testid="empty-import"><span data-i18n="toolbar.import">Nhập</span></button>
+          </div>
+        </div>
+      </main>
+      <div class="splitter" id="splitter-inspector" role="separator" aria-orientation="vertical" data-i18n-title="toolbar.toggleInspector"></div>
+
+      <aside class="panel inspector-panel" id="inspector-panel" data-i18n-aria="panel.inspector">
+        <header class="panel-header panel-tabs" role="tablist">
+          <button class="panel-tab is-active" type="button" role="tab" data-right-tab="inspector" aria-selected="true" data-i18n="panel.inspector">Thuộc tính</button>
+          <button class="panel-tab" type="button" role="tab" data-right-tab="layers" aria-selected="false" data-i18n="panel.layers">Lớp</button>
+        </header>
+        <div class="panel-body flush">
+          <div class="tab-pane" id="pane-inspector">
+            <div id="inspector-body" data-testid="inspector-body"></div>
+          </div>
+          <div class="tab-pane" id="pane-layers" hidden>
+            <div class="pane-pad">
+              <input type="search" id="layers-search" class="text-input" data-i18n-placeholder="search.layers" data-testid="layers-search">
+              <div class="inline-row pane-actions">
+                <button id="btn-layer-up" class="button button-small button-ghost" type="button" data-i18n-title="layers.moveUp" data-testid="layer-up">↑</button>
+                <button id="btn-layer-down" class="button button-small button-ghost" type="button" data-i18n-title="layers.moveDown" data-testid="layer-down">↓</button>
+                <button id="btn-layer-duplicate" class="button button-small button-ghost" type="button" data-i18n-title="layers.duplicate" data-testid="layer-duplicate">⧉</button>
+                <button id="btn-layer-delete" class="button button-small button-ghost is-danger" type="button" data-i18n-title="layers.delete" data-testid="layer-delete">✕</button>
+              </div>
+            </div>
+            <div id="layers-list" class="layers-list" data-testid="layers-list"></div>
+            <p class="sidebar-hint" data-i18n="layers.hint"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="studio-status" id="status-bar">
+      <span id="status-project" data-testid="status-project"></span>
+      <span id="status-counts" data-testid="status-counts"></span>
+      <span id="status-artboard" data-testid="status-artboard"></span>
+      <span id="status-zoom" data-testid="status-zoom"></span>
+      <span class="status-spacer"></span>
+      <span id="status-save" class="status-save" data-testid="status-save"></span>
+      <span id="status-backend" data-testid="status-backend"></span>
+    </footer>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script src="../../js/presence.js?v=1" data-feature="vector" defer></script>
+  <script type="module" src="js/main.js?v=2"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="USaD Diagram Studio — browser-based diagram editor for flowcharts, UML, network diagrams and BPMN.">
+  <title data-i18n="app.title">USaD Diagram Studio</title>
+  <link rel="icon" type="image/png" href="../../logo.png">
+  <link rel="stylesheet" href="../_shared/studio-base.css?v=1">
+  <link rel="stylesheet" href="../_shared/studio-layout.css?v=1">
+  <link rel="stylesheet" href="../_shared/studio-widgets.css?v=1">
+  <link rel="stylesheet" href="../_shared/studio-overlays.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <div class="studio-shell" id="studio-shell">
+    <header class="studio-header">
+      <a class="brand" href="../../index.html" aria-label="USaD" data-i18n-aria="app.backHome">
+        <img class="brand-lockup" src="../../logo and words.png?v=26" alt="USaD">
+      </a>
+      <div class="header-title-group">
+        <span class="app-title" data-i18n="app.title">USaD Diagram Studio</span>
+        <span class="project-chip" id="project-name" data-testid="project-name"></span>
+      </div>
+      <div class="panel-tools">
+        <div class="language-switch" role="group" data-i18n-aria="app.language">
+          <button class="language-button is-selected" id="language-vi" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="language-button" id="language-en" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="theme-switch" role="group" data-i18n-aria="app.theme">
+          <button class="theme-button is-selected" id="theme-light" type="button" data-theme="light" data-i18n-aria="app.themeLight" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            <span data-i18n="app.themeLight">Sáng</span>
+          </button>
+          <button class="theme-button" id="theme-dark" type="button" data-theme="dark" data-i18n-aria="app.themeDark" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"></path></svg>
+            <span data-i18n="app.themeDark">Tối</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="studio-toolbar" id="studio-toolbar" role="toolbar" data-i18n-aria="sidebar.title">
+      <div class="toolbar-group">
+        <button id="btn-templates" class="tool-button" type="button" data-icon="diagram" data-testid="open-templates">
+          <span data-i18n="toolbar.templates">Mẫu sơ đồ</span>
+        </button>
+        <button id="btn-auto-layout" class="tool-button" type="button" data-icon="layout" data-testid="auto-layout">
+          <span data-i18n="toolbar.autoLayout">Tự động bố trí</span>
+        </button>
+        <select id="layout-direction" class="select-input select-small" data-i18n-title="toolbar.direction" data-i18n-aria="toolbar.direction" data-testid="layout-direction"></select>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-undo" class="tool-button tool-icon-button" type="button" data-icon="undo" data-i18n-title="toolbar.undo" data-i18n-aria="toolbar.undo" data-testid="undo"></button>
+        <button id="btn-redo" class="tool-button tool-icon-button" type="button" data-icon="redo" data-i18n-title="toolbar.redo" data-i18n-aria="toolbar.redo" data-testid="redo"></button>
+        <button id="btn-duplicate" class="tool-button tool-icon-button" type="button" data-icon="duplicate" data-i18n-title="toolbar.duplicate" data-i18n-aria="toolbar.duplicate" data-testid="duplicate-selection"></button>
+        <button id="btn-delete" class="tool-button tool-icon-button" type="button" data-icon="trash" data-i18n-title="toolbar.delete" data-i18n-aria="toolbar.delete" data-testid="delete-selection"></button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-zoom-out" class="tool-button tool-icon-button" type="button" data-icon="zoomOut" data-i18n-title="toolbar.zoomOut" data-i18n-aria="toolbar.zoomOut" data-testid="zoom-out"></button>
+        <button id="btn-zoom-in" class="tool-button tool-icon-button" type="button" data-icon="zoomIn" data-i18n-title="toolbar.zoomIn" data-i18n-aria="toolbar.zoomIn" data-testid="zoom-in"></button>
+        <button id="btn-zoom-reset" class="tool-button tool-icon-button" type="button" data-icon="refresh" data-i18n-title="toolbar.zoomReset" data-i18n-aria="toolbar.zoomReset" data-testid="zoom-reset"></button>
+        <button id="btn-fit" class="tool-button tool-icon-button" type="button" data-icon="fit" data-i18n-title="toolbar.fit" data-i18n-aria="toolbar.fit" data-testid="fit-screen"></button>
+        <button id="btn-fit-selection" class="tool-button tool-icon-button" type="button" data-icon="fullscreen" data-i18n-title="toolbar.fitSelection" data-i18n-aria="toolbar.fitSelection" data-testid="fit-selection"></button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-toggle-grid" class="tool-button tool-icon-button is-active" type="button" data-icon="grid" data-i18n-title="toolbar.toggleGrid" data-i18n-aria="toolbar.toggleGrid" aria-pressed="true" data-testid="toggle-grid"></button>
+        <button id="btn-toggle-minimap" class="tool-button tool-icon-button is-active" type="button" data-icon="vector" data-i18n-title="toolbar.toggleMinimap" data-i18n-aria="toolbar.toggleMinimap" aria-pressed="true" data-testid="toggle-minimap"></button>
+        <button id="btn-toggle-sidebar" class="tool-button tool-icon-button is-active" type="button" data-icon="sidebar" data-i18n-title="toolbar.toggleSidebar" data-i18n-aria="toolbar.toggleSidebar" aria-pressed="true" data-testid="toggle-sidebar"></button>
+        <button id="btn-toggle-inspector" class="tool-button tool-icon-button is-active" type="button" data-icon="inspector" data-i18n-title="toolbar.toggleInspector" data-i18n-aria="toolbar.toggleInspector" aria-pressed="true" data-testid="toggle-inspector"></button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btn-projects" class="tool-button" type="button" data-icon="projects" data-testid="open-projects"><span data-i18n="toolbar.projects">Dự án</span></button>
+        <button id="btn-import" class="tool-button" type="button" data-icon="importFile" data-testid="open-import"><span data-i18n="toolbar.import">Nhập</span></button>
+        <button id="btn-export" class="tool-button" type="button" data-icon="exportFile" data-testid="open-export"><span data-i18n="toolbar.export">Xuất</span></button>
+        <button id="btn-help" class="tool-button tool-icon-button" type="button" data-icon="help" data-i18n-title="toolbar.help" data-i18n-aria="toolbar.help" data-testid="open-help"></button>
+      </div>
+    </div>
+    <div class="studio-main" id="studio-main">
+      <aside class="panel sidebar-panel" id="sidebar" data-i18n-aria="sidebar.title">
+        <header class="panel-header">
+          <h2 data-i18n="sidebar.title">Hình</h2>
+        </header>
+        <div class="sidebar-scroll" id="shape-palette" data-testid="shape-palette"></div>
+        <p class="sidebar-hint" data-i18n="sidebar.hint"></p>
+      </aside>
+      <div class="splitter" id="splitter-sidebar" role="separator" aria-orientation="vertical" data-i18n-title="toolbar.resize"></div>
+
+      <main class="canvas-area" id="canvas-area">
+        <svg id="canvas-svg" class="canvas-svg" data-testid="canvas-svg" role="application" tabindex="0" data-i18n-aria="canvas.overview"></svg>
+        <div class="empty-state" id="canvas-empty" hidden data-testid="canvas-empty">
+          <h2 data-i18n="canvas.emptyTitle">Sơ đồ còn trống</h2>
+          <p data-i18n="canvas.emptyHint"></p>
+          <div class="empty-actions">
+            <button id="btn-empty-add" class="button button-primary" type="button" data-icon="plus" data-testid="empty-add"><span data-i18n="canvas.emptyAdd">Thêm hình</span></button>
+            <button id="btn-empty-templates" class="button button-ghost" type="button" data-icon="diagram" data-testid="empty-templates"><span data-i18n="toolbar.templates">Mẫu sơ đồ</span></button>
+            <button id="btn-empty-import" class="button button-ghost" type="button" data-icon="importFile" data-testid="empty-import"><span data-i18n="toolbar.import">Nhập</span></button>
+          </div>
+        </div>
+        <div class="minimap" id="minimap" data-testid="minimap">
+          <svg id="minimap-svg" class="minimap-svg" data-i18n-aria="canvas.overview"></svg>
+        </div>
+        <div class="canvas-hints">
+          <span data-i18n="canvas.panHint"></span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="canvas.marqueeHint"></span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="canvas.connectHint"></span>
+        </div>
+      </main>
+      <div class="splitter" id="splitter-inspector" role="separator" aria-orientation="vertical" data-i18n-title="toolbar.resize"></div>
+
+      <aside class="panel inspector-panel" id="inspector-panel" data-i18n-aria="inspector.title">
+        <header class="panel-header">
+          <h2 data-i18n="inspector.title">Thuộc tính</h2>
+        </header>
+        <div class="panel-body" id="inspector-body" data-testid="inspector-body"></div>
+      </aside>
+    </div>
+
+    <footer class="studio-status" id="status-bar">
+      <span id="status-project" data-testid="status-project"></span>
+      <span id="status-counts" data-testid="status-counts"></span>
+      <span id="status-zoom" data-testid="status-zoom"></span>
+      <span class="status-spacer"></span>
+      <span id="status-save" class="status-save" data-testid="status-save"></span>
+      <span id="status-backend" data-testid="status-backend"></span>
+    </footer>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script src="../_shared/vendor/dagre/dagre.min.js"></script>
+  <script src="../_shared/vendor/jspdf/jspdf.umd.min.js"></script>
+  <script src="../_shared/vendor/svg2pdf/svg2pdf.umd.min.js"></script>
+  <script src="../../js/presence.js?v=1" data-feature="diagram" defer></script>
+  <script type="module" src="js/main.js?v=2"></script>
+</body>
+</html>

@@ -3,47 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đăng nhập hoặc tạo tài khoản USaD — không gian làm việc thiết kế đa năng, bảo mật và đồng bộ.">
+  <meta name="theme-color" content="#2877f5">
   <title>Đăng nhập | USaD</title>
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="css/style.css?v=37">
+  <link rel="stylesheet" href="css/usad.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/footer.css?v=4">
 </head>
-<body>
-  <main class="login-page">
-    <header class="brand-header" aria-label="Thương hiệu USaD">
-      <a href="index.html" aria-label="Về trang giới thiệu USaD">
-        <img class="brand-lockup" src="logo and words.png?v=26" alt="USaD">
-      </a>
-    </header>
-
-    <section class="form-panel" aria-label="Đăng nhập USaD">
-      <div class="panel-tools">
+<body class="auth-page">
+  <header class="auth-topbar">
+    <a class="brand" href="index.html" aria-label="USaD - Trang chủ">
+      <img class="brand-lockup" src="logo and words.png?v=26" alt="USaD" width="156" height="44">
+    </a>
+    <div class="auth-topbar-actions">
+      <div class="panel-tools" aria-label="Tùy chọn giao diện">
         <div class="language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
-          <button class="language-button is-selected" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
-          <button class="language-button" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+          <button class="language-button is-selected" id="language-vi" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="language-button" id="language-en" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
         </div>
         <div class="theme-switch" role="group" aria-label="Chế độ màu">
-          <button class="theme-button is-selected" type="button" data-theme="light" aria-label="Bật chế độ sáng" aria-pressed="true">
+          <button class="theme-button is-selected" id="theme-light" type="button" data-theme="light" aria-label="Bật chế độ sáng" aria-pressed="true">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
             <span>Sáng</span>
           </button>
-          <button class="theme-button" type="button" data-theme="dark" aria-label="Bật chế độ tối" aria-pressed="false">
+          <button class="theme-button" id="theme-dark" type="button" data-theme="dark" aria-label="Bật chế độ tối" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"></path></svg>
             <span>Tối</span>
           </button>
         </div>
       </div>
+      <a class="topbar-link" href="index.html">
+        <span aria-hidden="true">←</span>
+        <span data-vi="Trang chủ" data-en="Home">Trang chủ</span>
+      </a>
+    </div>
+  </header>
 
+  <main class="login-page">
+    <section class="auth-visual" aria-labelledby="auth-visual-title">
+      <canvas class="auth-canvas" data-effects="auth" aria-hidden="true"></canvas>
+      <div class="auth-visual-inner">
+        <span class="auth-badge"><span class="u-dot"></span>USaD Workspace</span>
+        <h2 id="auth-visual-title">Thiết kế. Mô hình hóa.<br><span class="u-gradient-text">Trực quan hóa.</span></h2>
+        <p>Bốn Studio chuyên nghiệp, một không gian làm việc an toàn và đồng bộ — sẵn sàng cho mọi ý tưởng của bạn.</p>
+        <ul class="auth-points">
+          <li><span aria-hidden="true">✓</span>Database Studio, Diagram Studio, Vector Studio, Chart Studio</li>
+          <li><span aria-hidden="true">✓</span>Workspace Docker riêng, hạn mức rõ ràng, kho 20 GB</li>
+          <li><span aria-hidden="true">✓</span>Phiên HttpOnly, OTP email, rate limit và audit chain</li>
+        </ul>
+        <div class="auth-metrics" aria-hidden="true">
+          <div><b>4</b><span>Studio</span></div>
+          <div><b>20 GB</b><span>Kho dùng chung</span></div>
+          <div><b>24/7</b><span>Lưu vết bảo mật</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-panel" aria-label="Cổng xác thực USaD">
       <article class="login-card">
         <section class="auth-view" id="login-view" data-auth-view="login" aria-labelledby="login-title">
           <header class="login-heading">
+            <p class="auth-eyebrow">Chào mừng trở lại</p>
             <h2 id="login-title" tabindex="-1">Đăng nhập vào USaD</h2>
+            <p class="auth-subtitle">Tiếp tục công việc của bạn trong không gian an toàn.</p>
           </header>
 
           <form class="login-form" id="login-form" method="post" novalidate>
             <div class="field" id="username-field">
               <label for="username">Tên đăng nhập hoặc email</label>
               <div class="input-wrap" data-filled="false">
-                <input id="username" name="username" type="text" autocomplete="username" required>
+                <input id="username" name="username" type="text" autocomplete="username" placeholder="you@example.com" required>
               </div>
             </div>
 
@@ -53,7 +83,7 @@
                 <a class="static-link" href="#forgot-password" data-auth-link="forgot-password">Quên mật khẩu?</a>
               </div>
               <div class="input-wrap" data-filled="false">
-                <input id="password" name="password" type="password" autocomplete="current-password" required>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••••••" required>
                 <button class="password-toggle" type="button" aria-label="Hiện mật khẩu" aria-pressed="false">
                   <svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"></circle><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
                 </button>
@@ -81,19 +111,23 @@
 
           <div class="separator"><span>Hoặc tiếp tục với</span></div>
           <div class="social-buttons" role="group" aria-label="Phương thức đăng nhập">
-            <button class="social-button" type="button" data-social="Facebook" aria-label="Đăng nhập bằng Facebook">
+            <button class="social-button" type="button" data-social="Facebook" data-provider="facebook" aria-label="Đăng nhập bằng Facebook">
               <svg class="social-mark facebook-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2V10H7.5v3h2.7v8z"></path></svg>
               <span>Facebook</span>
+              <i class="social-dot" aria-hidden="true"></i>
             </button>
-            <button class="social-button" type="button" data-social="Google" aria-label="Đăng nhập bằng Google">
+            <button class="social-button" type="button" data-social="Google" data-provider="google" aria-label="Đăng nhập bằng Google">
               <svg class="social-mark google-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.8 3-4.4 3-7.3z"></path><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"></path><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.2 1.1 4.6L6.4 14z"></path><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.8 9.8 0 0 0 12 2a10 10 0 0 0-8.9 5.4l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z"></path></svg>
               <span>Google</span>
+              <i class="social-dot" aria-hidden="true"></i>
             </button>
-            <button class="social-button" type="button" data-social="X" aria-label="Đăng nhập bằng X">
+            <button class="social-button" type="button" data-social="X" data-provider="x" aria-label="Đăng nhập bằng X">
               <svg class="social-mark x-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.5 22H3.3l7.5-8.6L3 2h6.3l4.3 5.7L18.9 2Zm-1.1 18h1.7L8.2 3.9H6.4L17.8 20Z"></path></svg>
               <span>X</span>
+              <i class="social-dot" aria-hidden="true"></i>
             </button>
           </div>
+          <p class="oauth-note">Đăng nhập xã hội dùng OAuth 2.0 + PKCE. Bằng cách tiếp tục, bạn đồng ý với <a href="terms.html" target="_blank" rel="noopener">Điều khoản</a> và <a href="privacy.html" target="_blank" rel="noopener">Chính sách bảo mật</a>.</p>
 
           <p class="signup-prompt">
             <span>Chưa có tài khoản?</span>
@@ -101,65 +135,102 @@
           </p>
         </section>
 
+
         <section class="auth-view" id="signup-view" data-auth-view="signup" aria-labelledby="signup-title" hidden>
           <header class="login-heading">
+            <p class="auth-eyebrow">Bắt đầu miễn phí</p>
             <h2 id="signup-title" tabindex="-1">Tạo tài khoản</h2>
+            <p class="auth-subtitle">Nhận workspace riêng và mở khóa cả 4 Studio ngay khi xác thực email.</p>
           </header>
+          <div class="signup-steps" aria-label="Tiến trình đăng ký">
+            <span class="recovery-step is-active" data-signup-step-indicator="details">1</span>
+            <span class="recovery-line"></span>
+            <span class="recovery-step" data-signup-step-indicator="otp">2</span>
+          </div>
 
           <form class="login-form" id="signup-form" method="post" novalidate>
             <div class="field" id="signup-username-field">
               <label for="signup-username">Tên đăng nhập</label>
-              <div class="input-wrap" data-filled="false"><input id="signup-username" type="text" autocomplete="username" required></div>
+              <div class="input-wrap" data-filled="false"><input id="signup-username" name="username" type="text" minlength="3" maxlength="32" pattern="[A-Za-z0-9_.-]+" autocomplete="username" placeholder="vd: minh.nguyen" aria-describedby="signup-username-hint" required></div>
+              <p class="field-hint" id="signup-username-hint">3–32 ký tự: chữ, số, dấu chấm (.), gạch dưới (_), gạch ngang (-). Không dùng khoảng trắng hay ký tự đặc biệt.</p>
             </div>
             <div class="field" id="signup-email-field">
               <label for="signup-email">Email</label>
-              <div class="input-wrap" data-filled="false"><input id="signup-email" type="email" autocomplete="email" required></div>
+              <div class="input-wrap" data-filled="false"><input id="signup-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" aria-describedby="signup-email-hint" required></div>
+              <p class="field-hint" id="signup-email-hint">Dùng email thật để nhận mã OTP xác thực. Mỗi email chỉ dùng cho một tài khoản.</p>
             </div>
             <div class="field" id="signup-password-field">
               <label for="signup-password">Mật khẩu</label>
               <div class="input-wrap" data-filled="false">
-                <input id="signup-password" type="password" autocomplete="new-password" required>
+                <input id="signup-password" name="password" type="password" minlength="12" autocomplete="new-password" placeholder="Ít nhất 12 ký tự, đủ loại ký tự" aria-describedby="signup-password-hint" required>
                 <button class="password-toggle" type="button" data-password-target="signup-password" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"></circle><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
               </div>
+              <p class="field-hint" id="signup-password-hint">Tối thiểu 12 ký tự, gồm chữ hoa (A–Z), chữ thường (a–z), số (0–9) và ký tự đặc biệt (!@#$%^&amp;*-_=+).</p>
             </div>
             <div class="field" id="signup-confirm-field">
               <label for="signup-confirm">Xác nhận mật khẩu</label>
               <div class="input-wrap" data-filled="false">
-                <input id="signup-confirm" type="password" autocomplete="new-password" required>
+                <input id="signup-confirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
                 <button class="password-toggle" type="button" data-password-target="signup-confirm" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"></circle><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
               </div>
+              <p class="field-hint" id="signup-confirm-hint">Nhập lại đúng mật khẩu ở trên để tránh sai sót.</p>
             </div>
             <label class="consent-row">
               <input id="signup-consent" type="checkbox" required>
               <span class="checkmark" aria-hidden="true"></span>
-              <span><span>Tôi đã đọc và đồng ý với </span><a href="about.html#privacy" target="_blank" rel="noopener">Chính sách dữ liệu</a><span> và </span><a href="about.html" target="_blank" rel="noopener">Điều khoản sử dụng</a>.</span>
+              <span><span>Tôi đã đọc và đồng ý với </span><a href="privacy.html" target="_blank" rel="noopener">Chính sách dữ liệu</a><span> và </span><a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a>.</span>
             </label>
             <button class="submit-button auth-submit" type="submit" id="signup-button">Tạo tài khoản</button>
-            <p class="form-feedback" id="signup-feedback" data-message="none" data-kind="info" role="status" aria-live="polite"></p>
           </form>
+
+
+          <form class="login-form recovery-form" id="signup-otp-form" novalidate hidden>
+            <div class="field">
+              <label for="signup-otp">Mã OTP xác thực email 6 số</label>
+              <div class="otp-inputs" id="signup-otp">
+                <input class="signup-otp-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Số OTP đăng ký 1">
+                <input class="signup-otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số OTP đăng ký 2">
+                <input class="signup-otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số OTP đăng ký 3">
+                <input class="signup-otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số OTP đăng ký 4">
+                <input class="signup-otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số OTP đăng ký 5">
+                <input class="signup-otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Số OTP đăng ký 6">
+              </div>
+            </div>
+            <button class="submit-button auth-submit" type="submit">Xác thực và đăng ký</button>
+            <button class="resend-button" id="signup-resend-otp" type="button">Gửi lại mã OTP</button>
+          </form>
+
+          <p class="form-feedback" id="signup-feedback" data-message="none" data-kind="info" role="status" aria-live="polite"></p>
 
           <div class="separator"><span>Hoặc đăng ký với</span></div>
           <div class="social-buttons" role="group" aria-label="Phương thức đăng ký">
-            <button class="social-button" type="button" data-social="Facebook" aria-label="Đăng ký bằng Facebook">
+            <button class="social-button" type="button" data-social="Facebook" data-provider="facebook" aria-label="Đăng ký bằng Facebook">
               <svg class="social-mark facebook-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2V10H7.5v3h2.7v8z"></path></svg>
               <span>Facebook</span>
+              <i class="social-dot" aria-hidden="true"></i>
             </button>
-            <button class="social-button" type="button" data-social="Google" aria-label="Đăng ký bằng Google">
+            <button class="social-button" type="button" data-social="Google" data-provider="google" aria-label="Đăng ký bằng Google">
               <svg class="social-mark google-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.8 3-4.4 3-7.3z"></path><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"></path><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.2 1.1 4.6L6.4 14z"></path><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.8 9.8 0 0 0 12 2a10 10 0 0 0-8.9 5.4l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z"></path></svg>
               <span>Google</span>
+              <i class="social-dot" aria-hidden="true"></i>
             </button>
-            <button class="social-button" type="button" data-social="X" aria-label="Đăng ký bằng X">
+            <button class="social-button" type="button" data-social="X" data-provider="x" aria-label="Đăng ký bằng X">
               <svg class="social-mark x-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.5 22H3.3l7.5-8.6L3 2h6.3l4.3 5.7L18.9 2Zm-1.1 18h1.7L8.2 3.9H6.4L17.8 20Z"></path></svg>
               <span>X</span>
+              <i class="social-dot" aria-hidden="true"></i>
             </button>
           </div>
+          <p class="oauth-note">Khi tiếp tục với mạng xã hội, bạn đồng ý để USaD tạo tài khoản bằng định danh công khai do nhà cung cấp trả về.</p>
 
           <p class="signup-prompt"><span>Đã có tài khoản?</span><a class="static-link" href="#" data-auth-link="login">Đăng nhập</a></p>
         </section>
 
+
         <section class="auth-view" id="forgot-view" data-auth-view="forgot-password" aria-labelledby="forgot-title" hidden>
           <header class="login-heading">
+            <p class="auth-eyebrow">Khôi phục truy cập</p>
             <h2 id="forgot-title" tabindex="-1">Khôi phục mật khẩu</h2>
+            <p class="auth-subtitle">Xác minh email bằng OTP để đặt lại mật khẩu an toàn.</p>
           </header>
           <div class="recovery-steps" aria-label="Tiến trình khôi phục">
             <span class="recovery-step is-active" data-step-indicator="email">1</span>
@@ -172,7 +243,7 @@
           <form class="login-form recovery-form" id="forgot-email-form" novalidate>
             <div class="field" id="forgot-email-field">
               <label for="forgot-email">Email</label>
-              <div class="input-wrap" data-filled="false"><input id="forgot-email" type="email" autocomplete="email" required></div>
+              <div class="input-wrap" data-filled="false"><input id="forgot-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
             </div>
             <button class="submit-button auth-submit" type="submit">Gửi mã OTP</button>
           </form>
@@ -197,14 +268,14 @@
             <div class="field" id="reset-password-field">
               <label for="reset-password">Mật khẩu mới</label>
               <div class="input-wrap" data-filled="false">
-                <input id="reset-password" type="password" autocomplete="new-password" required>
+                <input id="reset-password" type="password" autocomplete="new-password" placeholder="Ít nhất 12 ký tự, đủ loại ký tự" required>
                 <button class="password-toggle" type="button" data-password-target="reset-password" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"></circle><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
               </div>
             </div>
             <div class="field" id="reset-confirm-field">
               <label for="reset-confirm">Xác nhận mật khẩu mới</label>
               <div class="input-wrap" data-filled="false">
-                <input id="reset-confirm" type="password" autocomplete="new-password" required>
+                <input id="reset-confirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu mới" required>
                 <button class="password-toggle" type="button" data-password-target="reset-confirm" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"></circle><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
               </div>
             </div>
@@ -218,6 +289,62 @@
     </section>
   </main>
 
-  <script src="js/github-auth.js" defer></script>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <a class="footer-brand" href="index.html" aria-label="USaD - Trang chủ">
+            <img src="logo and words.png?v=26" alt="USaD">
+          </a>
+          <p>Nền tảng thiết kế đa năng cho đội ngũ hiện đại: dữ liệu, sơ đồ, vector và biểu đồ trong một không gian an toàn.</p>
+        </div>
+        <nav class="footer-columns" aria-label="Liên kết cuối trang">
+          <section class="footer-group">
+            <h2><span class="lang-vi">Giới thiệu</span><span class="lang-en">About</span></h2>
+            <ul>
+              <li><a href="about.html"><span class="lang-vi">Giới thiệu USaD</span><span class="lang-en">About USaD</span></a></li>
+              <li><a href="index.html#tools"><span class="lang-vi">Các công cụ</span><span class="lang-en">Tools</span></a></li>
+              <li><a href="support.html#guide"><span class="lang-vi">Hướng dẫn sử dụng</span><span class="lang-en">User guide</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></h2>
+            <ul>
+              <li><a href="terms.html"><span class="lang-vi">Điều khoản sử dụng</span><span class="lang-en">Terms of use</span></a></li>
+              <li><a href="privacy.html"><span class="lang-vi">Chính sách bảo mật</span><span class="lang-en">Privacy policy</span></a></li>
+              <li><a href="cookies.html"><span class="lang-vi">Chính sách Cookie</span><span class="lang-en">Cookie policy</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Thông báo</span><span class="lang-en">Updates</span></h2>
+            <ul>
+              <li><a href="notifications.html#system"><span class="lang-vi">Thông báo hệ thống</span><span class="lang-en">System notices</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Cập nhật phiên bản</span><span class="lang-en">Version updates</span></a></li>
+              <li><a href="notifications.html#policy"><span class="lang-vi">Thay đổi chính sách</span><span class="lang-en">Policy changes</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Hỗ trợ</span><span class="lang-en">Support</span></h2>
+            <ul>
+              <li><a href="support.html#help"><span class="lang-vi">Trung tâm trợ giúp</span><span class="lang-en">Help center</span></a></li>
+              <li><a href="support.html#contact"><span class="lang-vi">Liên hệ hỗ trợ</span><span class="lang-en">Contact support</span></a></li>
+              <li><a href="support.html#report"><span class="lang-vi">Báo cáo sự cố</span><span class="lang-en">Report an issue</span></a></li>
+            </ul>
+          </section>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a class="footer-brand footer-brand-small" href="index.html" aria-label="USaD - Trang chủ">
+          <img src="logo and words.png?v=26" alt="USaD">
+        </a>
+        <p class="footer-copyright">© 2026 USaD. <span class="lang-vi">Mọi quyền được bảo lưu.</span><span class="lang-en">All rights reserved.</span></p>
+        <span class="footer-badge"><span class="u-dot"></span><span>Kết nối được mã hóa HTTPS</span></span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/effects.js?v=2" defer></script>
+  <script src="js/github-auth.js?v=9" defer></script>
 </body>
 </html>
+

@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ headless: true });
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+page.on('pageerror', e => console.log('PAGEERR', e.message, e.stack));
+page.on('console', m => console.log('CONSOLE', m.type(), m.text()));
+await page.goto('http://127.0.0.1:8137/tools/vector-studio/index.html', { waitUntil: 'domcontentloaded' });
+await page.waitForFunction(() => document.documentElement.dataset.studioReady === '1');
+await page.waitForTimeout(500);
+await page.locator('[data-left-tab="assets"]').click(); await page.waitForTimeout(200);
+console.log('cards', await page.locator('[data-testid="asset-card"]').count());
+const box = await page.locator('[data-testid="asset-card"]').first().boundingBox();
+console.log('box', JSON.stringify(box));
+await page.locator('[data-testid="asset-card"]').first().click();
+await page.waitForTimeout(500);
+console.log('result', JSON.stringify(await page.evaluate(() => ({ objs: window.usadStudio.store.model.objects.length, canvas: window.usadStudio.controller.canvas.getObjects().length, toasts: [...document.querySelectorAll('.toast-message')].map(e => e.textContent), active: document.querySelector('[data-left-tab="assets"]')?.className }))));
+await browser.close();

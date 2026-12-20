@@ -1,0 +1,14 @@
+{
+  "name": "usad-database-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "USaD Database Studio — browser-only SQL parser, diagram editor and SQL generator (no build step).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "playwright": "^1.49.1"
+  }
+}

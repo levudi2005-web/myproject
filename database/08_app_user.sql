@@ -1,0 +1,22 @@
+-- This file is a template, not an executable credential setup script.
+-- It intentionally contains no CREATE USER or IDENTIFIED BY statement so
+-- accidental execution cannot create a usable placeholder account.
+--
+-- OPERATOR ACTION REQUIRED:
+-- 1. Generate a high-entropy secret outside the repository.
+-- 2. Review the account host and privileges.
+-- 3. Run the following as a MariaDB administrator only, locally:
+--
+-- CREATE USER 'usad_app'@'localhost'
+--   IDENTIFIED BY '<LOCALLY_GENERATED_SECRET>';
+--
+-- GRANT SELECT, INSERT, UPDATE, DELETE
+--   ON `usad`.*
+--   TO 'usad_app'@'localhost';
+--
+-- 4. For an existing account, use a controlled ALTER USER operation.
+-- 5. Never place the real secret in SQL, Git, logs, or this file.
+--
+-- Schema changes require an administrator or separate, short-lived migration
+-- identity. The application account must never receive DDL, GRANT, FILE,
+-- or server-wide privileges.

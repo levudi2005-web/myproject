@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Third-party licenses — USaD Diagram Studio</title>
+  <link rel="icon" type="image/png" href="../../logo.png">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&display=swap");
+    :root { color-scheme: light; --page-bg: #fff; --surface: #fff; --surface-2: #f5f7ff; --text: #101f68; --muted: #596b9e; --brand: #2877f5; --line: #e4ebff; }
+    :root[data-theme="dark"] { color-scheme: light; --page-bg: #dde3e8; --surface: #f6f8fa; --surface-2: #eef1f4; --text: #1f2328; --muted: #656d76; --brand: #0969da; --line: #d0d7de; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--page-bg); color: var(--text); font-family: "Barlow Semi Condensed", "Segoe UI", sans-serif; line-height: 1.5; }
+    .page { width: min(100%, 1120px); margin: 0 auto; padding: 28px 20px 48px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    header a.brand img { width: 150px; height: auto; display: block; }
+    .nav-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--brand); font-weight: 650; text-decoration: none; font-size: 13px; }
+    h1 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 6px; letter-spacing: -.02em; }
+    .lead { margin: 0 0 20px; color: var(--muted); font-size: 14px; max-width: 760px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--surface-2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; }
+    a { color: var(--brand); }
+    .note { margin-top: 20px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); font-size: 13px; }
+    .note h2 { margin: 0 0 6px; font-size: 15px; }
+    .note ul { margin: 6px 0 0; padding-left: 20px; }
+    footer { margin-top: 26px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 760px) {
+      table, tbody, tr, td { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 1px solid var(--line); padding: 8px 10px; }
+      td { border: 0; padding: 3px 0; }
+      td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--muted); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="index.html" aria-label="USaD Diagram Studio"><img src="../../logo and words.png?v=26" alt="USaD"></a>
+      <nav class="nav-links">
+        <a href="index.html">← Diagram Studio</a>
+        <button id="theme-toggle" type="button" style="border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:650;cursor:pointer;">Sáng / Tối</button>
+      </nav>
+    </header>
+
+    <h1>Third-party libraries &amp; licenses</h1>
+    <p class="lead">
+      USaD Diagram Studio is built as vanilla ES modules with a small set of pinned, self-hosted open-source libraries
+      shared with the other USaD studios under <code>/tools/_shared/vendor/</code> (no runtime CDN dependency, no build step).
+      Versions below are the pinned builds vendored in that folder.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Library</th><th>Version</th><th>License</th><th>Homepage</th><th>Used for</th><th>License text</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Library"><strong>dagre</strong></td>
+          <td data-label="Version"><code>0.8.5</code></td>
+          <td data-label="License">MIT</td>
+          <td data-label="Homepage"><a href="https://github.com/dagrejs/dagre" target="_blank" rel="noopener">dagrejs/dagre</a></td>
+          <td data-label="Used for">Layered directed-graph layout for automatic diagram positioning (with a deterministic built-in fallback when unavailable).</td>
+          <td data-label="License text"><a href="../_shared/vendor/licenses/dagre.txt">dagre.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>jsPDF</strong></td>
+          <td data-label="Version"><code>2.5.2</code></td>
+          <td data-label="License">MIT</td>
+          <td data-label="Homepage"><a href="https://github.com/parallax/jsPDF" target="_blank" rel="noopener">parallax/jsPDF</a></td>
+          <td data-label="Used for">PDF document export (with svg2pdf.js for vector output).</td>
+          <td data-label="License text"><a href="../_shared/vendor/licenses/jspdf.txt">jspdf.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>svg2pdf.js</strong></td>
+          <td data-label="Version"><code>2.2.4</code></td>
+          <td data-label="License">MIT</td>
+          <td data-label="Homepage"><a href="https://github.com/yWorks/svg2pdf.js" target="_blank" rel="noopener">yWorks/svg2pdf.js</a></td>
+          <td data-label="Used for">Vector PDF rendering of the exported SVG diagram.</td>
+          <td data-label="License text"><a href="../_shared/vendor/licenses/svg2pdf.txt">svg2pdf.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>Dexie.js</strong></td>
+          <td data-label="Version"><code>4.0.10</code></td>
+          <td data-label="License">Apache-2.0</td>
+          <td data-label="Homepage"><a href="https://dexie.org" target="_blank" rel="noopener">dexie.org</a></td>
+          <td data-label="Used for">Local project storage in IndexedDB (projects, settings, autosave). localStorage/memory fallback if IndexedDB is unavailable.</td>
+          <td data-label="License text"><a href="../_shared/vendor/licenses/dexie.txt">dexie.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>fflate</strong></td>
+          <td data-label="Version"><code>0.8.2</code></td>
+          <td data-label="License">MIT</td>
+          <td data-label="Homepage"><a href="https://github.com/101arrowz/fflate" target="_blank" rel="noopener">101arrowz/fflate</a></td>
+          <td data-label="Used for">Gzip compression/decompression of project JSON exports (.json.gz).</td>
+          <td data-label="License text"><a href="../_shared/vendor/licenses/fflate.txt">fflate.txt</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <h2>Evaluated but not shipped</h2>
+      <ul>
+        <li><strong>elkjs</strong> (EPL-2.0 OR GPL-3.0-or-later) — already used by Database Studio for very large layered layouts; Diagram Studio ships the much smaller dagre bundle plus a deterministic fallback layout.</li>
+        <li><strong>d3-zoom / interact.js</strong> — canvas pan, zoom, marquee selection and node dragging are implemented directly on SVG pointer events in <code>js/canvas-input.js</code>, so no extra interaction library is loaded.</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <h2>Fonts &amp; other assets</h2>
+      <ul>
+        <li><strong>Barlow Semi Condensed</strong> — SIL Open Font License 1.1, loaded from Google Fonts exactly like the rest of USaD. The OS font stack is used automatically when the web font is unavailable.</li>
+        <li>USaD logo and illustrations are project assets, not third-party libraries.</li>
+      </ul>
+    </div>
+
+    <footer>USaD Diagram Studio — licenses last reviewed for the pinned versions above.</footer>
+  </div>
+  <script src="js/licenses.js"></script>
+</body>
+</html>

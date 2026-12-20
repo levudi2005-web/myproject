@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Không gian làm việc USaD: tổng quan tài khoản, Docker workspace, tệp và 4 Studio thiết kế.">
+  <meta name="theme-color" content="#2877f5">
+  <title data-vi="Không gian làm việc | USaD" data-en="Workspace | USaD">Không gian làm việc | USaD</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="css/usad.css?v=2">
+  <link rel="stylesheet" href="css/dashboard.css?v=4">
+</head>
+<body class="dash-page">
+  <header class="dash-header">
+    <a class="dash-brand" href="index.html" aria-label="USaD">
+      <img src="logo and words.png?v=26" alt="USaD">
+    </a>
+    <nav class="dash-nav" aria-label="Điều hướng">
+      <a href="index.html" data-i18n="nav.home">Trang chủ</a>
+      <a href="tools/database-studio/" data-i18n="nav.studio">Database Studio</a>
+      <a href="tools/diagram-studio/" data-i18n="nav.studioDiagram">Diagram Studio</a>
+      <a href="tools/vector-studio/" data-i18n="nav.studioVector">Vector Studio</a>
+      <a href="tools/chart-studio/" data-i18n="nav.studioChart">Chart Studio</a>
+    </nav>
+    <div class="dash-controls">
+      <div class="dash-switch" role="group" aria-label="Ngôn ngữ hiển thị">
+        <button class="is-selected" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+        <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <div class="dash-switch" role="group" aria-label="Chế độ màu">
+        <button class="is-selected" type="button" data-theme="light" aria-label="Bật chế độ sáng" aria-pressed="true">☀</button>
+        <button type="button" data-theme="dark" aria-label="Bật chế độ tối" aria-pressed="false">☾</button>
+      </div>
+      <div class="user-bell-wrap" id="user-bell-wrap">
+        <button class="user-bell-button" id="user-bell" type="button" aria-label="Thông báo" aria-expanded="false" data-i18n-aria="notifications.bellLabel">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8.5 12a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span class="user-bell-count" id="user-bell-count" hidden>0</span>
+        </button>
+        <div class="user-bell-popover" id="user-bell-popover" hidden>
+          <div class="user-bell-head">
+            <strong data-i18n="notifications.title">Thông báo</strong>
+            <button class="ghost-button mini-button" id="user-bell-read-all" type="button" data-i18n="notifications.readAll">Đánh dấu đã đọc tất cả</button>
+          </div>
+          <div class="user-bell-list" id="user-bell-list"></div>
+        </div>
+      </div>
+      <button class="dash-logout" id="logout-button" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m5-4 4-4-4-4m4 4H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span data-i18n="nav.logout">Đăng xuất</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="dash-shell">
+    <section class="dash-hero">
+      <canvas class="dash-hero-canvas" data-effects="dashboard" aria-hidden="true"></canvas>
+      <div class="dash-hero-copy">
+        <p class="dash-eyebrow" data-i18n="hero.eyebrow">Không gian làm việc</p>
+        <h1><span data-i18n="hero.hello">Xin chào</span>, <span id="user-display">…</span></h1>
+        <p class="dash-lead" data-i18n="hero.lead">Tài khoản của bạn được cấp một Docker workspace riêng giới hạn 100 MB. Đăng nhập là dùng được ngay.</p>
+        <div class="dash-hero-actions">
+          <a class="primary-button" href="#studios">
+            <span data-i18n="hero.openStudio">Mở Studio</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="ghost-button" href="#files-card" data-i18n="hero.gotoFiles">Quản lý tệp</a>
+        </div>
+      </div>
+      <div class="dash-hero-art" aria-hidden="true">
+        <span class="dash-orb dash-orb-a"></span>
+        <span class="dash-orb dash-orb-b"></span>
+        <div class="dash-hero-badge">
+          <span class="dash-avatar" id="user-avatar">US</span>
+          <div>
+            <strong>USaD Workspace</strong>
+            <small data-i18n="hero.badge">Đồng bộ &amp; bảo mật</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dash-state" id="workspace-loading" data-i18n="state.loading">Đang kết nối không gian làm việc…</div>
+    <div class="dash-state dash-error" id="workspace-error" hidden></div>
+
+    <div id="workspace-content" hidden>
+      <div class="workspace-quota-alert" id="workspace-quota-alert" role="alert" hidden>
+        <span class="workspace-quota-alert-dot" aria-hidden="true">!</span>
+        <div><strong id="workspace-quota-alert-title"></strong><p id="workspace-quota-alert-body"></p></div>
+        <a class="ghost-button mini-button" href="#notifications-card" data-i18n="notifications.title">Thông báo</a>
+      </div>
+      <section class="dash-stats" aria-label="Chỉ số không gian làm việc">
+        <article class="stats-card stats-blue">
+          <div class="stats-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h6l2 2h8v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+          </div>
+          <p class="stat-label" data-i18n="overview.files">Tệp trong workspace</p>
+          <p class="stat-value" id="overview-files-count">0</p>
+          <p class="stat-sub" id="overview-files-size">0 B</p>
+        </article>
+        <article class="stats-card stats-violet">
+          <div class="stats-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5C4 5.6 7.6 4 12 4s8 1.6 8 3.5S16.4 11 12 11 4 9.4 4 7.5Z" stroke="currentColor" stroke-width="1.8"></path><path d="M4 7.5v9C4 18.4 7.6 20 12 20s8-1.6 8-3.5v-9M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5" stroke="currentColor" stroke-width="1.8"></path></svg>
+          </div>
+          <p class="stat-label" data-i18n="overview.storage">Dung lượng đã dùng</p>
+          <p class="stat-value" id="overview-storage-used">0 B</p>
+          <p class="stat-sub" id="overview-storage-percent">0%</p>
+        </article>
+        <article class="stats-card stats-green">
+          <div class="stats-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.8"></rect><path d="m8 12 2.2 2.2L15 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+          <p class="stat-label" data-i18n="overview.workspace">Docker workspace</p>
+          <p class="stat-value stat-status" id="overview-workspace-status">—</p>
+          <p class="stat-sub" data-i18n="overview.workspaceSub">Môi trường riêng của bạn</p>
+        </article>
+        <article class="stats-card stats-amber">
+          <div class="stats-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8.5 12a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+          <p class="stat-label" data-i18n="overview.notifications">Thông báo chưa đọc</p>
+          <p class="stat-value" id="overview-notifications">0</p>
+          <p class="stat-sub" data-i18n="overview.notificationsSub">Cảnh báo hạn mức &amp; hệ thống</p>
+        </article>
+      </section>
+
+
+      <div class="dash-layout">
+        <div class="dash-main">
+          <section class="dash-card" id="studios">
+            <div class="card-heading">
+              <div>
+                <p class="card-eyebrow" data-i18n="overview.studiosEyebrow">Bộ công cụ</p>
+                <h2 data-i18n="overview.studiosTitle">Bốn Studio của bạn</h2>
+              </div>
+              <span class="u-pill"><span class="u-dot"></span>4 Studio</span>
+            </div>
+            <div class="studio-grid">
+              <a class="studio-card studio-database" href="tools/database-studio/">
+                <span class="studio-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6.5" rx="7" ry="3" stroke="currentColor" stroke-width="1.8"></ellipse><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5" stroke="currentColor" stroke-width="1.8"></path></svg>
+                </span>
+                <span class="studio-copy">
+                  <strong data-i18n="studio.title">Database Studio</strong>
+                  <small data-i18n="studio.note">Thiết kế cơ sở dữ liệu, nhập/xuất SQL, vẽ ERD/MCD/MLD/MPD/Chen và lưu dự án ngay trong trình duyệt.</small>
+                </span>
+                <span class="studio-link"><span data-i18n="studio.open">Mở Database Studio</span><span aria-hidden="true">→</span></span>
+              </a>
+              <a class="studio-card studio-diagram" href="tools/diagram-studio/">
+                <span class="studio-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="6" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"></rect><rect x="14.5" y="15" width="6" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"></rect><path d="M6.5 9v4.5A1.5 1.5 0 0 0 8 15h6.5M12 9h3.5a1.5 1.5 0 0 1 1.5 1.5V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                </span>
+                <span class="studio-copy">
+                  <strong data-i18n="studioDiagram.title">Diagram Studio</strong>
+                  <small data-i18n="studioDiagram.note">Vẽ flowchart, UML, sơ đồ mạng, BPMN, mind map, org chart và lưu/xuất ngay trong trình duyệt.</small>
+                </span>
+                <span class="studio-link"><span data-i18n="studioDiagram.open">Mở Diagram Studio</span><span aria-hidden="true">→</span></span>
+              </a>
+              <a class="studio-card studio-vector" href="tools/vector-studio/">
+                <span class="studio-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M5 16 3 21l5-2 11.5-11.5a2.1 2.1 0 0 0-3-3L5 16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="m14.5 6.5 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                </span>
+                <span class="studio-copy">
+                  <strong data-i18n="studioVector.title">Vector Studio</strong>
+                  <small data-i18n="studioVector.note">Thiết kế vector, chỉnh sửa SVG, ghép hình boolean, lớp, văn bản, gradient và xuất SVG/PNG/PDF ngay trong trình duyệt.</small>
+                </span>
+                <span class="studio-link"><span data-i18n="studioVector.open">Mở Vector Studio</span><span aria-hidden="true">→</span></span>
+              </a>
+              <a class="studio-card studio-chart" href="tools/chart-studio/">
+                <span class="studio-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V4M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><path d="M8 16v-4m4 4V8m4 8v-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>
+                </span>
+                <span class="studio-copy">
+                  <strong data-i18n="studioChart.title">Chart Studio</strong>
+                  <small data-i18n="studioChart.note">Làm sạch dữ liệu, tạo biểu đồ, dashboard KPI, thống kê và xuất ảnh, PDF, CSV, XLSX ngay trong trình duyệt.</small>
+                </span>
+                <span class="studio-link"><span data-i18n="studioChart.open">Mở Chart Studio</span><span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
+
+
+          <section class="dash-card" id="files-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-eyebrow" data-i18n="files.eyebrow">Lưu trữ</p>
+                <h2 data-i18n="files.title">Tệp trong workspace</h2>
+              </div>
+              <div class="file-actions">
+                <input id="file-input" type="file" multiple hidden>
+                <button id="upload-button" class="primary-button" type="button" data-i18n="files.upload">Tải tệp lên</button>
+                <button id="refresh-files" class="ghost-button" type="button" data-i18n="files.refresh">Làm mới</button>
+              </div>
+            </div>
+
+            <form class="inline-form" id="mkdir-form">
+              <input id="mkdir-name" type="text" maxlength="100" autocomplete="off" required data-i18n-placeholder="files.folderPlaceholder" placeholder="Tên thư mục mới">
+              <button class="ghost-button" type="submit" data-i18n="files.mkdir">Tạo thư mục</button>
+            </form>
+
+            <p class="form-feedback" id="file-feedback" role="status" aria-live="polite"></p>
+            <div class="table-wrap">
+              <table class="data-table file-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="files.colName">Tên / đường dẫn</th>
+                    <th data-i18n="files.colSize">Kích thước</th>
+                    <th data-i18n="files.colModified">Cập nhật</th>
+                    <th data-i18n="files.colActions">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="file-list"></tbody>
+              </table>
+            </div>
+            <p class="dash-empty" id="file-empty" hidden data-i18n="files.empty">Workspace chưa có tệp nào.</p>
+          </section>
+        </div>
+
+
+        <aside class="dash-side">
+          <section class="dash-card account-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-eyebrow" data-i18n="account.eyebrow">Hồ sơ</p>
+                <h2 data-i18n="account.title">Tài khoản</h2>
+              </div>
+              <span class="u-pill"><span class="u-dot"></span><span data-i18n="account.active">Đang hoạt động</span></span>
+            </div>
+            <dl class="dash-kv">
+              <div><dt data-i18n="account.username">Tên đăng nhập</dt><dd id="account-username">—</dd></div>
+              <div><dt data-i18n="account.email">Email</dt><dd id="account-email">—</dd></div>
+              <div><dt data-i18n="account.role">Vai trò</dt><dd id="account-role">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="dash-card workspace-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-eyebrow" data-i18n="workspace.eyebrow">Môi trường</p>
+                <h2 data-i18n="workspace.title">Docker workspace</h2>
+              </div>
+              <span class="badge" id="workspace-status">…</span>
+            </div>
+            <dl class="dash-kv">
+              <div><dt data-i18n="workspace.container">Container</dt><dd><code id="workspace-container">—</code></dd></div>
+              <div><dt data-i18n="workspace.image">Image</dt><dd id="workspace-image">—</dd></div>
+            </dl>
+            <div class="quota-head">
+              <span data-i18n="workspace.quota">Hạn mức lưu trữ</span>
+              <span id="workspace-percent">0%</span>
+            </div>
+            <div class="quota-bar" id="quota-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="quota-fill"></span></div>
+            <div class="quota-foot">
+              <span id="workspace-used-label">0 MB / 100 MB</span>
+              <span class="quota-note" data-i18n="workspace.poolNote">Kho dùng chung 20 GB</span>
+            </div>
+            <p class="dash-muted small" data-i18n="workspace.note">Mỗi tài khoản thường có container Docker riêng và ổ đĩa tối đa 100 MB. Tài khoản quản trị không sử dụng Docker.</p>
+            <p class="form-feedback" id="workspace-last-error" data-kind="error" hidden></p>
+          </section>
+
+
+          <section class="dash-card" id="notifications-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-eyebrow" data-i18n="notifications.eyebrow">Hộp thư</p>
+                <h2><span data-i18n="notifications.title">Thông báo</span> <span class="badge" id="notifications-unread">0</span></h2>
+              </div>
+              <button id="notifications-read-all" class="ghost-button mini-button" type="button" data-i18n="notifications.readAll">Đánh dấu đã đọc tất cả</button>
+            </div>
+            <p class="dash-muted small" id="notifications-empty" data-i18n="notifications.empty">Chưa có thông báo nào.</p>
+            <ul class="notifications-list" id="notifications-list"></ul>
+            <p class="form-feedback" id="notifications-feedback" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="dash-card dash-tip">
+            <div class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6.3v5.2c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V6.3L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="m8.8 12.2 2.1 2.1 4.4-4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <h2 data-i18n="overview.tipTitle">Mẹo bảo mật</h2>
+            <p data-i18n="overview.tipBody">Mọi tệp bạn tải lên đều nằm trong container riêng. Hãy đăng xuất khi dùng máy chung và xóa các tệp không còn cần thiết để giữ hạn mức luôn thoáng.</p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/effects.js?v=2" defer></script>
+  <script src="js/presence.js?v=1" data-feature="workspace" defer></script>
+  <script src="js/workspace.js?v=4" defer></script>
+</body>
+</html>
+

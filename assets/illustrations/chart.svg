@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" role="img" aria-label="Chart Studio minh họa dashboard biểu đồ cột, đường và KPI">
+  <defs>
+    <linearGradient id="chBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc142"/><stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="chArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2877f5" stop-opacity=".28"/><stop offset="1" stop-color="#2877f5" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="chShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#b26a00" flood-opacity=".15"/>
+    </filter>
+  </defs>
+  <rect x="10" y="12" width="340" height="206" rx="26" fill="#fff8ec"/>
+  <circle cx="318" cy="44" r="42" fill="#ffedd0" opacity=".8"/>
+  <circle cx="42" cy="194" r="34" fill="#ffefd6" opacity=".9"/>
+
+  <g filter="url(#chShadow)">
+    <rect x="28" y="34" width="212" height="160" rx="18" fill="#ffffff"/>
+    <path d="M48 160h172" stroke="#e7edf9" stroke-width="2"/>
+    <path d="M48 130h172M48 100h172M48 70h172" stroke="#eef3fc" stroke-width="2" stroke-dasharray="4 6"/>
+    <rect x="64" y="122" width="16" height="38" rx="6" fill="url(#chBar)"/>
+    <rect x="92" y="104" width="16" height="56" rx="6" fill="url(#chBar)"/>
+    <rect x="120" y="116" width="16" height="44" rx="6" fill="url(#chBar)"/>
+    <rect x="148" y="86" width="16" height="74" rx="6" fill="url(#chBar)"/>
+    <rect x="176" y="98" width="16" height="62" rx="6" fill="url(#chBar)"/>
+    <rect x="204" y="74" width="16" height="86" rx="6" fill="url(#chBar)"/>
+    <path d="M72 116 100 94 128 104 156 74 184 86 212 62v98H72Z" fill="url(#chArea)"/>
+    <path d="M72 116 100 94 128 104 156 74 184 86 212 62" fill="none" stroke="#2877f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="212" cy="62" r="6" fill="#ffffff" stroke="#2877f5" stroke-width="3.5"/>
+    <path d="M54 50h52" stroke="#c9d7ef" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#chShadow)">
+    <rect x="254" y="34" width="78" height="58" rx="14" fill="#ffffff"/>
+    <path d="M268 76a14 14 0 1 1 28 0" fill="none" stroke="#e8eefb" stroke-width="7"/>
+    <path d="M268 76a14 14 0 0 1 22-11.4" fill="none" stroke="#2877f5" stroke-width="7" stroke-linecap="round"/>
+    <path d="M306 52h14M306 64h10" stroke="#c9d7ef" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#chShadow)">
+    <rect x="254" y="104" width="78" height="40" rx="13" fill="#ffffff"/>
+    <circle cx="272" cy="124" r="9" fill="#e8fbf5"/><path d="M268 124l3 3 5-6" fill="none" stroke="#0fb98e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M290 118h28M290 130h20" stroke="#d6e0f3" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#chShadow)">
+    <rect x="254" y="156" width="78" height="38" rx="13" fill="#ffffff"/>
+    <circle cx="272" cy="175" r="9" fill="#eef0ff"/><circle cx="272" cy="175" r="3.5" fill="#7c5cff"/>
+    <path d="M290 169h28M290 181h18" stroke="#d6dbf7" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

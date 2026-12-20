@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Third-party licenses — USaD Database Studio</title>
+  <link rel="icon" type="image/png" href="../../logo.png">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&display=swap");
+    :root { color-scheme: light; --page-bg: #fff; --surface: #fff; --surface-2: #f5f7ff; --text: #101f68; --muted: #596b9e; --brand: #2877f5; --line: #e4ebff; }
+    :root[data-theme="dark"] { color-scheme: light; --page-bg: #dde3e8; --surface: #f6f8fa; --surface-2: #eef1f4; --text: #1f2328; --muted: #656d76; --brand: #0969da; --line: #d0d7de; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--page-bg); color: var(--text); font-family: "Barlow Semi Condensed", "Segoe UI", sans-serif; line-height: 1.5; }
+    .page { width: min(100%, 1120px); margin: 0 auto; padding: 28px 20px 48px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    header a.brand img { width: 150px; height: auto; display: block; }
+    .nav-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--brand); font-weight: 650; text-decoration: none; font-size: 13px; }
+    h1 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 6px; letter-spacing: -.02em; }
+    .lead { margin: 0 0 20px; color: var(--muted); font-size: 14px; max-width: 760px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--surface-2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    a { color: var(--brand); }
+    .note { margin-top: 20px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); font-size: 13px; }
+    .note h2 { margin: 0 0 6px; font-size: 15px; }
+    .note ul { margin: 6px 0 0; padding-left: 20px; }
+    footer { margin-top: 26px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 760px) {
+      table, tbody, tr, td { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 1px solid var(--line); padding: 8px 10px; }
+      td { border: 0; padding: 3px 0; }
+      td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--muted); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="index.html" aria-label="USaD Database Studio"><img src="../../logo and words.png?v=26" alt="USaD"></a>
+      <nav class="nav-links">
+        <a href="index.html">← Database Studio</a>
+        <button id="theme-toggle" type="button" style="border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:650;cursor:pointer;">Sáng / Tối</button>
+      </nav>
+    </header>
+
+    <h1>Third-party libraries &amp; licenses</h1>
+    <p class="lead">
+      USaD Database Studio is built as vanilla ES modules with a small set of pinned, self-hosted open-source libraries.
+      Every file is vendored under <code>/tools/database-studio/vendor/</code> (no runtime CDN dependency, no build step).
+      Versions below are exact pins verified by the test suite.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Library</th><th>Version</th><th>License</th><th>Homepage</th><th>Used for</th><th>License text</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Library"><strong>node-sql-parser</strong></td>
+          <td data-label="Version"><code>5.3.12</code></td>
+          <td data-label="License">Apache-2.0</td>
+          <td data-label="Homepage"><a href="https://github.com/taozhi8833998/node-sql-parser" target="_blank" rel="noopener">node-sql-parser</a></td>
+          <td data-label="Used for">Primary SQL DDL parser for MySQL, MariaDB, PostgreSQL, SQLite and SQL Server (lazy-loaded browser builds + big-integer dependency).</td>
+          <td data-label="License text"><a href="vendor/licenses/node-sql-parser.txt">node-sql-parser.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>@dbml/core</strong></td>
+          <td data-label="Version"><code>13.1.1</code></td>
+          <td data-label="License">Apache-2.0</td>
+          <td data-label="Homepage"><a href="https://github.com/holistics/dbml" target="_blank" rel="noopener">holistics/dbml</a></td>
+          <td data-label="Used for">Lazy last-resort CREATE TABLE fallback parser (mainly Oracle, which node-sql-parser does not support).</td>
+          <td data-label="License text"><a href="vendor/licenses/dbml-core.txt">dbml-core.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>sql-formatter</strong></td>
+          <td data-label="Version"><code>15.4.11</code></td>
+          <td data-label="License">MIT</td>
+          <td data-label="Homepage"><a href="https://github.com/sql-formatter-org/sql-formatter" target="_blank" rel="noopener">sql-formatter</a></td>
+          <td data-label="Used for">Formatting SQL in the editor for all six dialects without changing semantics.</td>
+          <td data-label="License text"><a href="vendor/licenses/sql-formatter.txt">sql-formatter.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>elkjs (ELK)</strong></td>
+          <td data-label="Version"><code>0.9.3</code></td>
+          <td data-label="License">EPL-2.0 OR GPL-3.0-or-later</td>
+          <td data-label="Homepage"><a href="https://github.com/kieler/elkjs" target="_blank" rel="noopener">kieler/elkjs</a></td>
+          <td data-label="Used for">Automatic layered diagram layout (RIGHT / LEFT / DOWN / UP). Loaded lazily; deterministic fallback layout if unavailable.</td>
+          <td data-label="License text"><a href="vendor/licenses/elkjs.txt">elkjs.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>interact.js</strong></td>
+          <td data-label="Version"><code>1.10.27</code></td>
+          <td data-label="License">MIT</td>
+          <td data-label="Homepage"><a href="https://interactjs.io" target="_blank" rel="noopener">interactjs.io</a></td>
+          <td data-label="Used for">Dragging tables on the SVG canvas with pointer/touch support.</td>
+          <td data-label="License text"><a href="vendor/licenses/interactjs.txt">interactjs.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>D3 (d3-zoom / d3-selection)</strong></td>
+          <td data-label="Version"><code>7.9.0</code></td>
+          <td data-label="License">ISC</td>
+          <td data-label="Homepage"><a href="https://d3js.org" target="_blank" rel="noopener">d3js.org</a></td>
+          <td data-label="Used for">Canvas zoom and pan (wheel, touch, Space/middle-mouse, programmatic fit/zoom).</td>
+          <td data-label="License text"><a href="vendor/licenses/d3.txt">d3.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>Dexie.js</strong></td>
+          <td data-label="Version"><code>4.0.10</code></td>
+          <td data-label="License">Apache-2.0</td>
+          <td data-label="Homepage"><a href="https://dexie.org" target="_blank" rel="noopener">dexie.org</a></td>
+          <td data-label="Used for">Local project storage in IndexedDB (projects, settings, autosave). localStorage/memory fallback if IndexedDB is unavailable.</td>
+          <td data-label="License text"><a href="vendor/licenses/dexie.txt">dexie.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>Fuse.js</strong></td>
+          <td data-label="Version"><code>7.1.0</code></td>
+          <td data-label="License">Apache-2.0</td>
+          <td data-label="Homepage"><a href="https://fusejs.io" target="_blank" rel="noopener">fusejs.io</a></td>
+          <td data-label="Used for">Fuzzy search over tables and columns in the object browser.</td>
+          <td data-label="License text"><a href="vendor/licenses/fuse.txt">fuse.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>fflate</strong></td>
+          <td data-label="Version"><code>0.8.2</code></td>
+          <td data-label="License">MIT</td>
+          <td data-label="Homepage"><a href="https://github.com/101arrowz/fflate" target="_blank" rel="noopener">101arrowz/fflate</a></td>
+          <td data-label="Used for">Gzip compression/decompression of project JSON exports (.json.gz).</td>
+          <td data-label="License text"><a href="vendor/licenses/fflate.txt">fflate.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>jsPDF</strong></td>
+          <td data-label="Version"><code>2.5.2</code></td>
+          <td data-label="License">MIT</td>
+          <td data-label="Homepage"><a href="https://github.com/parallax/jsPDF" target="_blank" rel="noopener">parallax/jsPDF</a></td>
+          <td data-label="Used for">PDF document export (with svg2pdf.js, or PNG raster fallback).</td>
+          <td data-label="License text"><a href="vendor/licenses/jspdf.txt">jspdf.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>svg2pdf.js</strong></td>
+          <td data-label="Version"><code>2.2.4</code></td>
+          <td data-label="License">MIT</td>
+          <td data-label="Homepage"><a href="https://github.com/yWorks/svg2pdf.js" target="_blank" rel="noopener">yWorks/svg2pdf.js</a></td>
+          <td data-label="Used for">Vector PDF rendering of the exported SVG diagram.</td>
+          <td data-label="License text"><a href="vendor/licenses/svg2pdf.txt">svg2pdf.txt</a></td>
+        </tr>
+        <tr>
+          <td data-label="Library"><strong>big-integer</strong></td>
+          <td data-label="Version"><code>1.6.52</code></td>
+          <td data-label="License">MIT</td>
+          <td data-label="Homepage"><a href="https://github.com/peterolson/BigInteger.js" target="_blank" rel="noopener">peterolson/BigInteger.js</a></td>
+          <td data-label="Used for">Dependency required by the vendored node-sql-parser browser builds.</td>
+          <td data-label="License text"><a href="vendor/licenses/big-integer.txt">big-integer.txt</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <h2>Evaluated but not shipped</h2>
+      <ul>
+        <li><strong>selecto</strong> (MIT) — evaluated for marquee/multi-select; the SVG canvas implements marquee selection directly with pointer events, so the library was removed to avoid duplicate functionality.</li>
+        <li><strong>zod</strong> (MIT) — evaluated for model validation; the project ships a dedicated validator that also produces user-facing warnings and per-dialect export diagnostics.</li>
+        <li><strong>jsondiffpatch</strong> (MIT) — evaluated for history diffs; undo/redo uses bounded command snapshots (see <code>js/history.js</code>).</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <h2>Fonts &amp; other assets</h2>
+      <ul>
+        <li><strong>Barlow Semi Condensed</strong> — SIL Open Font License 1.1, loaded from Google Fonts exactly like the rest of USaD. The OS font stack is used automatically when the web font is unavailable.</li>
+        <li>USaD logo and illustrations are project assets, not third-party libraries.</li>
+      </ul>
+    </div>
+
+    <footer>USaD Database Studio — licenses last reviewed for the pinned versions above.</footer>
+  </div>
+  <script src="js/licenses.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "usad-database-studio-vendor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned third-party browser libraries vendored for USaD Database Studio. Node tests load UMD bundles through vm shims; browsers load the same files directly.",
+  "type": "module"
+}

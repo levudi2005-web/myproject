@@ -3,91 +3,508 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Giới thiệu USaD.">
-  <title>Giới thiệu | USaD</title>
+  <meta name="description" content="USaD — nền tảng thiết kế đa năng: Database Studio, Diagram Studio, Vector Studio, Chart Studio cùng workspace 20 GB, bảo mật MFA và audit chain cho đội ngũ chuyên nghiệp.">
+  <meta name="theme-color" content="#2877f5">
+  <meta property="og:title" content="USaD — Nền tảng thiết kế đa năng">
+  <meta property="og:description" content="Thiết kế cơ sở dữ liệu, sơ đồ, vector và biểu đồ trong một không gian làm việc an toàn, đồng bộ.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="logo and words.png">
+  <title>USaD — Nền tảng thiết kế đa năng</title>
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="css/about.css?v=14">
+  <link rel="preload" as="image" href="logo and words.png?v=26">
+  <link rel="stylesheet" href="css/usad.css?v=2">
+  <link rel="stylesheet" href="css/about.css?v=27">
+  <link rel="stylesheet" href="css/footer.css?v=4">
 </head>
-<body>
-  <main class="about-page">
-    <header class="brand-header" aria-label="Thương hiệu USaD">
-      <a href="index.html" aria-label="USaD">
-        <img class="brand-lockup" src="logo and words.png?v=26" alt="USaD">
-      </a>
-    </header>
-
-    <section class="panel-tools" aria-label="Tùy chọn giao diện">
-      <div class="language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
-        <button class="language-button is-selected" id="language-vi" type="button" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
-        <button class="language-button" id="language-en" type="button" aria-label="English" aria-pressed="false">EN</button>
+<body class="home-page">
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="USaD - Trang chủ">
+      <img class="brand-lockup" src="logo and words.png?v=26" alt="USaD" width="166" height="46">
+    </a>
+    <nav class="site-nav" id="site-nav" data-site-nav aria-label="Điều hướng chính">
+      <a href="#overview" data-vi="Tổng quan" data-en="Overview">Tổng quan</a>
+      <a href="#tools" data-vi="Công cụ" data-en="Tools">Công cụ</a>
+      <a href="#features" data-vi="Tính năng" data-en="Features">Tính năng</a>
+      <a href="#workflow" data-vi="Quy trình" data-en="Workflow">Quy trình</a>
+      <a href="#security" data-vi="Bảo mật" data-en="Security">Bảo mật</a>
+    </nav>
+    <div class="header-actions">
+      <div class="panel-tools" aria-label="Tùy chọn giao diện">
+        <div class="language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
+          <button class="language-button is-selected" id="language-vi" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="language-button" id="language-en" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="Chế độ màu">
+          <button class="theme-button is-selected" id="theme-light" type="button" data-theme="light" aria-label="Bật chế độ sáng" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            <span>Sáng</span>
+          </button>
+          <button class="theme-button" id="theme-dark" type="button" data-theme="dark" aria-label="Bật chế độ tối" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"></path></svg>
+            <span>Tối</span>
+          </button>
+        </div>
       </div>
-      <div class="theme-switch" role="group" aria-label="Chế độ màu">
-        <button class="theme-button is-selected" id="theme-light" type="button" aria-label="Bật chế độ sáng" aria-pressed="true">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
-          <span>Sáng</span>
-        </button>
-        <button class="theme-button" id="theme-dark" type="button" aria-label="Bật chế độ tối" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"></path></svg>
-          <span>Tối</span>
-        </button>
+      <a class="header-cta" href="auth.html" data-vi="Đăng nhập" data-en="Sign in">Đăng nhập</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Mở menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <canvas class="hero-canvas" data-effects="hero"></canvas>
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="orb orb-c"></span>
+      </div>
+      <div class="hero-inner u-container">
+        <div class="hero-copy" data-reveal>
+          <div class="hero-kicker">
+            <span class="kicker-spark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 14.4 9l6.6 2.4-6.6 2.4L12 20.5 9.6 13.8 3 11.4 9.6 9 12 2.5Z" fill="currentColor"></path></svg>
+            </span>
+            <span id="hero-kicker">Nền tảng thiết kế đa năng</span>
+          </div>
+          <h1 id="hero-title">Chào mừng đến với<br><span class="u-gradient-text">USaD</span></h1>
+          <p id="hero-description">Một nền tảng mạnh mẽ để vẽ sơ đồ, mô hình hóa dữ liệu và trực quan hóa thông tin một cách chuyên nghiệp — tất cả trong một không gian làm việc an toàn, đồng bộ.</p>
+          <div class="hero-actions">
+            <a class="primary-button" id="start-link" href="workspace.html">
+              <span id="start-label">Đăng nhập để bắt đầu</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="secondary-button" href="#tools" id="features-link">Xem tính năng</a>
+          </div>
+          <div class="hero-trust" aria-label="Điểm nổi bật">
+            <span class="u-pill"><span class="u-dot"></span><span data-vi="4 Studio trong 1 tài khoản" data-en="4 Studios in one account">4 Studio trong 1 tài khoản</span></span>
+            <span class="u-pill"><span class="u-dot"></span><span data-vi="Workspace 100 MB / tài khoản" data-en="100 MB workspace per account">Workspace 100 MB / tài khoản</span></span>
+            <span class="u-pill"><span class="u-dot"></span><span data-vi="MFA &amp; audit chain" data-en="MFA &amp; audit chain">MFA &amp; audit chain</span></span>
+          </div>
+        </div>
+
+        <div class="hero-stage" data-reveal style="--reveal-delay:120ms">
+          <div class="hero-stage-glow" aria-hidden="true"></div>
+          <div class="app-preview" data-tilt="2.2" role="img" aria-label="Minh họa bảng tổng quan USaD với các chỉ số workspace, tiến độ lưu trữ và hoạt động gần đây">
+            <div class="app-topbar">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="app-address"><span class="app-lock" aria-hidden="true"></span>usad.duckdns.org/workspace.html</span>
+              <span class="app-avatar">US</span>
+            </div>
+            <div class="app-body">
+              <aside class="app-sidebar" aria-hidden="true">
+                <img src="logo.png" alt="" width="26" height="26">
+                <span class="side-item is-active"><i></i><span>Tổng quan</span></span>
+                <span class="side-item"><i></i><span>Studio</span></span>
+                <span class="side-item"><i></i><span>Tệp</span></span>
+                <span class="side-item"><i></i><span>Bảo mật</span></span>
+              </aside>
+              <div class="app-main">
+                <div class="app-greeting">
+                  <div>
+                    <span class="app-eyebrow">Không gian làm việc</span>
+                    <strong>Xin chào, Demo User</strong>
+                  </div>
+                  <span class="app-pill"><span class="u-dot"></span>Đang hoạt động</span>
+                </div>
+                <div class="app-kpis">
+                  <div class="app-kpi">
+                    <span class="kpi-label">Studio</span>
+                    <strong>4</strong>
+                    <small>sẵn sàng</small>
+                  </div>
+                  <div class="app-kpi">
+                    <span class="kpi-label">Dung lượng</span>
+                    <strong>46%</strong>
+                    <small>46 MB / 100 MB</small>
+                  </div>
+                  <div class="app-kpi">
+                    <span class="kpi-label">Audit chain</span>
+                    <strong class="kpi-ok">Hợp lệ</strong>
+                    <small>SHA-256</small>
+                  </div>
+                </div>
+                <div class="app-panels">
+                  <div class="app-chart">
+                    <div class="chart-head">
+                      <span>Nhịp hoạt động</span>
+                      <span class="chart-legend"><i></i>7 ngày</span>
+                    </div>
+                    <svg viewBox="0 0 280 110" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="lineFill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="var(--brand)" stop-opacity=".28"></stop>
+                          <stop offset="1" stop-color="var(--brand)" stop-opacity="0"></stop>
+                        </linearGradient>
+                      </defs>
+                      <path d="M4 90h272M4 62h272M4 34h272" stroke="var(--line)" stroke-dasharray="4 6"></path>
+                      <path d="M8 84C36 76 44 54 74 60s46 20 74 10 38-42 66-36 42 28 58 18v44H8Z" fill="url(#lineFill)"></path>
+                      <path class="chart-line" d="M8 84C36 76 44 54 74 60s46 20 74 10 38-42 66-36 42 28 58 18" stroke="var(--brand)" stroke-width="3" stroke-linecap="round"></path>
+                      <circle cx="222" cy="34" r="5" fill="var(--surface)"></circle>
+                      <circle cx="222" cy="34" r="3" fill="var(--brand)"></circle>
+                    </svg>
+                  </div>
+                  <div class="app-activity">
+                    <span class="activity-title">Hoạt động gần đây</span>
+                    <div class="activity-row"><span class="activity-dot blue"></span><span><b>ERD bán hàng.sql</b><small>Database Studio · 2 phút trước</small></span></div>
+                    <div class="activity-row"><span class="activity-dot violet"></span><span><b>Flowchart onboarding</b><small>Diagram Studio · 18 phút trước</small></span></div>
+                    <div class="activity-row"><span class="activity-dot green"></span><span><b>Báo cáo Q4.chart</b><small>Chart Studio · 1 giờ trước</small></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-card-a" aria-hidden="true">
+            <span class="float-icon float-icon-blue">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6.3v5.2c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V6.3L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="m8.8 12.2 2.1 2.1 4.4-4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+            <span><b>Audit chain hợp lệ</b><small>Mọi thay đổi đều được lưu vết</small></span>
+          </div>
+          <div class="float-card float-card-b" aria-hidden="true">
+            <span class="float-icon float-icon-violet">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 14.6 9l6.6 2.4-6.6 2.4L12 20.8 9.4 13.8 2.8 11.4 9.4 9 12 2.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path></svg>
+            </span>
+            <span><b>4 Studio</b><small>Một tài khoản, một luồng làm việc</small></span>
+          </div>
+          <div class="float-card float-card-c" aria-hidden="true">
+            <span class="float-icon float-icon-green">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5C4 5.6 7.6 4 12 4s8 1.6 8 3.5S16.4 11 12 11 4 9.4 4 7.5Z" stroke="currentColor" stroke-width="1.8"></path><path d="M4 7.5v9C4 18.4 7.6 20 12 20s8-1.6 8-3.5v-9M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5" stroke="currentColor" stroke-width="1.8"></path></svg>
+            </span>
+            <span><b>Kho 20 GB</b><small>Chia sẻ an toàn theo hạn mức</small></span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="about-board" aria-label="Thông tin USaD">
-      <article class="intro-card">
-        <div class="card-kicker">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="page-kicker">GIỚI THIỆU USaD</span>
+    <section class="trust-strip" aria-label="Năng lực nền tảng">
+      <div class="u-container trust-grid" data-reveal>
+        <div class="trust-item">
+          <strong data-counter="4">4</strong>
+          <span data-vi="Studio chuyên dụng" data-en="Dedicated studios">Studio chuyên dụng</span>
         </div>
-        <h1 id="page-title">Một nơi để <span>học hỏi</span>, sáng tạo và phát triển.</h1>
-        <p id="page-lead" class="page-lead">USaD là không gian gọn gàng để ghi lại điều đã học, thử ý tưởng mới và theo dõi tiến trình mỗi ngày.</p>
-        <div class="card-actions">
-          <a class="primary-button" id="primary-action" href="auth.html">Bắt đầu với USaD</a>
-          <button class="secondary-button" id="privacy-action" type="button">Cookie &amp; phiên</button>
+        <div class="trust-item">
+          <strong data-counter="20" data-counter-suffix=" GB">20 GB</strong>
+          <span data-vi="Kho lưu trữ dùng chung" data-en="Shared storage pool">Kho lưu trữ dùng chung</span>
         </div>
-      </article>
-
-      <div class="info-board" id="info-board">
-        <button class="info-card is-active" type="button" data-page="journal">
-          <span class="info-index">01</span>
-          <strong>Nhật ký Mây</strong>
-          <p>Ghi điều đã học, điều đã làm và tâm trạng.</p>
-        </button>
-        <button class="info-card" type="button" data-page="privacy">
-          <span class="info-index">02</span>
-          <strong>Bảo mật &amp; dữ liệu</strong>
-          <p>Ưu tiên lưu trữ dữ liệu trong trình duyệt.</p>
-        </button>
-        <button class="info-card" type="button" data-page="terms">
-          <span class="info-index">03</span>
-          <strong>Điều khoản</strong>
-          <p>Phạm vi và cách sử dụng giao diện demo.</p>
-        </button>
-        <button class="info-card" type="button" data-page="contact">
-          <span class="info-index">04</span>
-          <strong>Liên hệ</strong>
-          <p>levudi2005@gmail.com</p>
-        </button>
+        <div class="trust-item">
+          <strong data-counter="100" data-counter-suffix=" MB">100 MB</strong>
+          <span data-vi="Hạn mức mỗi tài khoản" data-en="Quota per account">Hạn mức mỗi tài khoản</span>
+        </div>
+        <div class="trust-item">
+          <strong data-counter="256" data-counter-suffix=" bit">256 bit</strong>
+          <span data-vi="Mã hóa &amp; hash audit" data-en="Encryption &amp; audit hash">Mã hóa &amp; hash audit</span>
+        </div>
       </div>
     </section>
 
-    <div class="site-links">
-      <a href="mailto:levudi2005@gmail.com">Liên hệ</a>
-      <button type="button" id="open-cookie">Cookie &amp; phiên</button>
-    </div>
+    <section class="section tools-section" id="tools" aria-labelledby="tools-title">
+      <div class="u-container">
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="u-eyebrow" data-vi="Bộ công cụ" data-en="Toolkit">Bộ công cụ</p>
+            <h2 id="tools-title">Các công cụ chính</h2>
+            <p id="tools-subtitle">Đăng nhập để sử dụng đầy đủ các công cụ và tính năng</p>
+          </div>
+          <a class="text-link" href="auth.html">
+            <span data-vi="Mở không gian làm việc" data-en="Open workspace">Mở không gian làm việc</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
 
-    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Đồng ý cookie" hidden>
-      <div>
-        <strong>Cookie và phiên làm việc</strong>
-        <p>Trang dùng lưu trữ cần thiết để ghi nhớ ngôn ngữ, giao diện và lựa chọn đồng ý.</p>
+        <div class="tools-grid">
+          <a class="tool-card database-card" href="tools/database-studio/" data-reveal>
+            <span class="tool-badge"><span class="u-dot"></span>Data</span>
+            <img class="tool-art" src="assets/illustrations/database.svg?v=1" alt="" width="360" height="230" loading="lazy">
+            <span class="tool-title" data-vi="Database Studio" data-en="Database Studio">Database Studio</span>
+            <span class="tool-description" data-vi="MCD · MLD · MPD · ERD — nhập/xuất SQL cho 6 DBMS và lưu dự án ngay trong trình duyệt." data-en="MCD · MLD · MPD · ERD — import/export SQL for 6 DBMS and save projects in your browser.">MCD · MLD · MPD · ERD — nhập/xuất SQL cho 6 DBMS và lưu dự án ngay trong trình duyệt.</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="tool-card diagram-card" href="tools/diagram-studio/" data-reveal style="--reveal-delay:80ms">
+            <span class="tool-badge"><span class="u-dot"></span>Visual</span>
+            <img class="tool-art" src="assets/illustrations/diagram.svg?v=1" alt="" width="360" height="230" loading="lazy">
+            <span class="tool-title" data-vi="Diagram Studio" data-en="Diagram Studio">Diagram Studio</span>
+            <span class="tool-description" data-vi="UML · Flowchart · BPMN — 30 hình vẽ, 11 mẫu sơ đồ, tự động bố trí và xuất SVG/PNG/PDF." data-en="UML · Flowchart · BPMN — 30 shapes, 11 templates, auto layout and SVG/PNG/PDF export.">UML · Flowchart · BPMN — 30 hình vẽ, 11 mẫu sơ đồ, tự động bố trí và xuất SVG/PNG/PDF.</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="tool-card vector-card" href="tools/vector-studio/" data-reveal style="--reveal-delay:160ms">
+            <span class="tool-badge"><span class="u-dot"></span>Design</span>
+            <img class="tool-art" src="assets/illustrations/vector.svg?v=1" alt="" width="360" height="230" loading="lazy">
+            <span class="tool-title" data-vi="Vector Studio" data-en="Vector Studio">Vector Studio</span>
+            <span class="tool-description" data-vi="Logo · SVG · Shapes — ghép hình boolean, quản lý lớp, gradient và xuất vector sắc nét." data-en="Logo · SVG · Shapes — boolean operations, layer control, gradients and crisp vector export.">Logo · SVG · Shapes — ghép hình boolean, quản lý lớp, gradient và xuất vector sắc nét.</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="tool-card chart-card" href="tools/chart-studio/" data-reveal style="--reveal-delay:240ms">
+            <span class="tool-badge"><span class="u-dot"></span>Insight</span>
+            <img class="tool-art" src="assets/illustrations/chart.svg?v=1" alt="" width="360" height="230" loading="lazy">
+            <span class="tool-title" data-vi="Chart Studio" data-en="Chart Studio">Chart Studio</span>
+            <span class="tool-description" data-vi="Charts · Data Visualization — làm sạch dữ liệu, dashboard KPI, thống kê và xuất ảnh/PDF/XLSX." data-en="Charts · Data Visualization — clean data, KPI dashboards, statistics and image/PDF/XLSX export.">Charts · Data Visualization — làm sạch dữ liệu, dashboard KPI, thống kê và xuất ảnh/PDF/XLSX.</span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
-      <div class="cookie-actions">
-        <button id="reject-cookies" type="button">Chỉ cần thiết</button>
-        <button id="accept-cookies" type="button">Chấp nhận</button>
+    </section>
+
+    <section class="section overview-section" id="overview" aria-labelledby="overview-title">
+      <div class="u-container overview-grid">
+        <div class="overview-copy" data-reveal>
+          <p class="u-eyebrow" data-vi="Trang tổng quan" data-en="Overview">Trang tổng quan</p>
+          <h2 id="overview-title" data-vi="Mọi dự án, một bảng điều khiển rõ ràng." data-en="Every project, one clear command center.">Mọi dự án, một bảng điều khiển rõ ràng.</h2>
+          <p class="section-lead" data-vi="Theo dõi dung lượng, trạng thái workspace, tệp gần đây và hoạt động bảo mật ngay khi đăng nhập. Bố cục được chia tầng rõ ràng để bạn tập trung vào công việc thay vì tìm nút." data-en="Track storage, workspace health, recent files and security activity the moment you sign in. A clear hierarchy keeps you focused on the work instead of hunting for buttons.">Theo dõi dung lượng, trạng thái workspace, tệp gần đây và hoạt động bảo mật ngay khi đăng nhập. Bố cục được chia tầng rõ ràng để bạn tập trung vào công việc thay vì tìm nút.</p>
+          <ul class="check-list">
+            <li><span class="check-mark" aria-hidden="true">✓</span><span data-vi="Thẻ chỉ số nhanh: tệp, dung lượng, hạn mức và trạng thái Docker." data-en="Quick metric cards: files, usage, quota and Docker status.">Thẻ chỉ số nhanh: tệp, dung lượng, hạn mức và trạng thái Docker.</span></li>
+            <li><span class="check-mark" aria-hidden="true">✓</span><span data-vi="Khu vực 4 Studio và hành động nhanh luôn trong một lần cuộn." data-en="All four Studios and quick actions within a single scroll.">Khu vực 4 Studio và hành động nhanh luôn trong một lần cuộn.</span></li>
+            <li><span class="check-mark" aria-hidden="true">✓</span><span data-vi="Bảng tệp, tạo thư mục, tải lên và thông báo hạn mức được gom nhóm khoa học." data-en="File table, folders, uploads and quota alerts grouped logically.">Bảng tệp, tạo thư mục, tải lên và thông báo hạn mức được gom nhóm khoa học.</span></li>
+          </ul>
+          <a class="primary-button" href="auth.html">
+            <span data-vi="Trải nghiệm trang tổng quan" data-en="Explore the overview">Trải nghiệm trang tổng quan</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="overview-visual" data-reveal style="--reveal-delay:120ms">
+          <div class="overview-orbit" aria-hidden="true"></div>
+          <div class="overview-board u-glass">
+            <div class="board-head">
+              <div>
+                <span class="app-eyebrow">Tổng quan hôm nay</span>
+                <strong>Không gian làm việc</strong>
+              </div>
+              <span class="app-pill"><span class="u-dot"></span>Đồng bộ</span>
+            </div>
+            <div class="board-stats">
+              <div class="board-stat"><span>Tệp</span><strong>24</strong><small>+3 tuần này</small></div>
+              <div class="board-stat"><span>Dung lượng</span><strong>46%</strong><small>46 MB / 100 MB</small></div>
+              <div class="board-stat"><span>Hạn mức</span><strong>100 MB</strong><small>có thể nâng cấp</small></div>
+            </div>
+            <div class="board-quota">
+              <div class="board-quota-head"><span>Tiến độ lưu trữ</span><b>46 MB / 100 MB</b></div>
+              <div class="board-bar"><span style="width:46%"></span></div>
+            </div>
+            <div class="board-tools">
+              <span class="board-tool"><i class="dot blue"></i>Database Studio</span>
+              <span class="board-tool"><i class="dot violet"></i>Diagram Studio</span>
+              <span class="board-tool"><i class="dot green"></i>Vector Studio</span>
+              <span class="board-tool"><i class="dot amber"></i>Chart Studio</span>
+            </div>
+            <div class="board-activity">
+              <div class="board-activity-row"><span class="activity-dot blue"></span><span><b>schema_ban_hang.sql</b><small>Đã lưu · 2 phút trước</small></span><em>SQL</em></div>
+              <div class="board-activity-row"><span class="activity-dot violet"></span><span><b>onboarding-flow.diagram</b><small>Đã xuất PNG · 18 phút trước</small></span><em>SVG</em></div>
+              <div class="board-activity-row"><span class="activity-dot green"></span><span><b>brand-mark.vector</b><small>Đã cập nhật · 1 giờ trước</small></span><em>VEC</em></div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
+
+    <section class="section features-section" id="features" aria-labelledby="features-title">
+      <div class="u-container">
+        <div class="section-heading centered" data-reveal>
+          <div>
+            <p class="u-eyebrow" data-vi="Vì sao USaD" data-en="Why USaD">Vì sao USaD</p>
+            <h2 id="features-title" data-vi="Được xây cho công việc thật, không chỉ để trưng bày." data-en="Built for real work, not just a pretty demo.">Được xây cho công việc thật, không chỉ để trưng bày.</h2>
+            <p class="section-lead" data-vi="Từ hiệu ứng 2D mượt mà đến hạ tầng bảo mật nhiều lớp, mọi chi tiết đều hướng tới một sản phẩm thương mại ổn định." data-en="From silky 2D motion to multi-layer security, every detail aims at a stable commercial product.">Từ hiệu ứng 2D mượt mà đến hạ tầng bảo mật nhiều lớp, mọi chi tiết đều hướng tới một sản phẩm thương mại ổn định.</p>
+          </div>
+        </div>
+        <div class="bento-grid">
+          <article class="bento-card bento-wide" data-reveal>
+            <span class="bento-icon blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5C4 5.6 7.6 4 12 4s8 1.6 8 3.5S16.4 11 12 11 4 9.4 4 7.5Z" stroke="currentColor" stroke-width="1.8"></path><path d="M4 7.5v9C4 18.4 7.6 20 12 20s8-1.6 8-3.5v-9M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5" stroke="currentColor" stroke-width="1.8"></path></svg>
+            </span>
+            <h3 data-vi="Kho 20 GB, hạn mức rõ ràng" data-en="20 GB pool, clear quotas">Kho 20 GB, hạn mức rõ ràng</h3>
+            <p data-vi="Mỗi tài khoản có Docker workspace riêng với hạn mức mặc định 100 MB, cùng chia sẻ trong kho 20 GB của hệ thống. Quản trị viên có thể nâng hạn mức an toàn theo nhu cầu." data-en="Each account gets an isolated Docker workspace with a 100 MB default quota inside the system's shared 20 GB pool. Administrators can safely raise limits on demand.">Mỗi tài khoản có Docker workspace riêng với hạn mức mặc định 100 MB, cùng chia sẻ trong kho 20 GB của hệ thống. Quản trị viên có thể nâng hạn mức an toàn theo nhu cầu.</p>
+            <div class="quota-showcase" aria-hidden="true"><span style="width:46%"></span><i style="left:46%"></i></div>
+          </article>
+          <article class="bento-card" data-reveal style="--reveal-delay:80ms">
+            <span class="bento-icon violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6.3v5.2c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V6.3L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="m8.8 12.2 2.1 2.1 4.4-4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+            <h3 data-vi="Bảo mật nhiều lớp" data-en="Multi-layer security">Bảo mật nhiều lớp</h3>
+            <p data-vi="MFA TOTP cho quản trị, phân quyền RBAC, rate limit và audit log chuỗi hash SHA-256 không thể sửa đổi." data-en="TOTP MFA for admins, RBAC permissions, rate limits and an immutable SHA-256 hash-chained audit log.">MFA TOTP cho quản trị, phân quyền RBAC, rate limit và audit log chuỗi hash SHA-256 không thể sửa đổi.</p>
+          </article>
+          <article class="bento-card" data-reveal style="--reveal-delay:160ms">
+            <span class="bento-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h4l2.4-7 3.2 14 2.4-7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+            <h3 data-vi="Chuyển động 2D nhẹ" data-en="Lightweight 2D motion">Chuyển động 2D nhẹ</h3>
+            <p data-vi="Hiệu ứng Canvas 2D và CSS transform được tối ưu, tự tạm dừng khi rời màn hình và tôn trọng chế độ giảm chuyển động." data-en="Canvas 2D and CSS transform effects stay lightweight, pause off-screen and respect reduced-motion settings.">Hiệu ứng Canvas 2D và CSS transform được tối ưu, tự tạm dừng khi rời màn hình và tôn trọng chế độ giảm chuyển động.</p>
+          </article>
+          <article class="bento-card" data-reveal style="--reveal-delay:240ms">
+            <span class="bento-icon amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M8 11a4 4 0 1 1 8 0c0 1.5-.7 2.6-1.7 3.4-.8.6-1.3 1.2-1.3 2.1h-2c0-.9-.5-1.5-1.3-2.1A4.2 4.2 0 0 1 8 11Z" stroke="currentColor" stroke-width="1.8"></path><path d="M10 20h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            </span>
+            <h3 data-vi="Sẵn sàng đăng nhập xã hội" data-en="Social sign-in ready">Sẵn sàng đăng nhập xã hội</h3>
+            <p data-vi="Luồng OAuth 2.0 / OpenID Connect cho Google, Facebook và X đã hoàn thiện; chỉ cần điền client ID/secret để kích hoạt." data-en="OAuth 2.0 / OpenID Connect for Google, Facebook and X is complete; just add client ID/secret to enable it.">Luồng OAuth 2.0 / OpenID Connect cho Google, Facebook và X đã hoàn thiện; chỉ cần điền client ID/secret để kích hoạt.</p>
+          </article>
+          <article class="bento-card bento-wide" data-reveal style="--reveal-delay:320ms">
+            <span class="bento-icon blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="3" stroke="currentColor" stroke-width="1.8"></rect><path d="M3.5 9h17M8 13h4m-4 3h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            </span>
+            <h3 data-vi="Bàn làm việc đồng bộ, không rối mắt" data-en="A clean, synchronized workspace">Bàn làm việc đồng bộ, không rối mắt</h3>
+            <p data-vi="Toàn bộ trang dùng chung ngôn ngữ thiết kế: thẻ bo tròn, khoảng thở rộng, phân cấp tiêu đề rõ và chế độ tối thật sự — dễ đọc trên cả desktop lẫn điện thoại." data-en="Every page shares one design language: rounded cards, generous spacing, clear type hierarchy and a true dark theme — readable on desktop and mobile.">Toàn bộ trang dùng chung ngôn ngữ thiết kế: thẻ bo tròn, khoảng thở rộng, phân cấp tiêu đề rõ và chế độ tối thật sự — dễ đọc trên cả desktop lẫn điện thoại.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section workflow-section" id="workflow" aria-labelledby="workflow-title">
+      <div class="u-container">
+        <div class="section-heading centered" data-reveal>
+          <div>
+            <p class="u-eyebrow" data-vi="Luồng làm việc" data-en="Workflow">Luồng làm việc</p>
+            <h2 id="workflow-title" data-vi="Ba bước từ ý tưởng đến sản phẩm." data-en="Three steps from idea to deliverable.">Ba bước từ ý tưởng đến sản phẩm.</h2>
+          </div>
+        </div>
+        <ol class="workflow-grid">
+          <li class="workflow-step" data-reveal>
+            <span class="step-number">01</span>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            </div>
+            <h3 data-vi="Tạo tài khoản" data-en="Create an account">Tạo tài khoản</h3>
+            <p data-vi="Đăng ký bằng email với OTP, hoặc dùng Google / Facebook / X khi quản trị viên bật OAuth. Tài khoản được cấp workspace riêng ngay lập tức." data-en="Sign up with email + OTP, or use Google / Facebook / X once OAuth is enabled. Your private workspace is provisioned immediately.">Đăng ký bằng email với OTP, hoặc dùng Google / Facebook / X khi quản trị viên bật OAuth. Tài khoản được cấp workspace riêng ngay lập tức.</p>
+          </li>
+          <li class="workflow-step" data-reveal style="--reveal-delay:100ms">
+            <span class="step-number">02</span>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h7v6H4V5Zm9 8h7v6h-7v-6ZM7.5 11v4.5H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <h3 data-vi="Thiết kế &amp; lưu trữ" data-en="Design &amp; store">Thiết kế &amp; lưu trữ</h3>
+            <p data-vi="Mở bất kỳ Studio nào, làm việc trực tiếp trên trình duyệt và lưu tệp vào workspace. Mọi dự án nằm gọn trong kho 20 GB." data-en="Open any Studio, work directly in your browser and save files to your workspace. Every project fits inside the 20 GB pool.">Mở bất kỳ Studio nào, làm việc trực tiếp trên trình duyệt và lưu tệp vào workspace. Mọi dự án nằm gọn trong kho 20 GB.</p>
+          </li>
+          <li class="workflow-step" data-reveal style="--reveal-delay:200ms">
+            <span class="step-number">03</span>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <h3 data-vi="Xuất &amp; chia sẻ" data-en="Export &amp; share">Xuất &amp; chia sẻ</h3>
+            <p data-vi="Xuất SVG, PNG, PDF, SQL, CSV hoặc XLSX chỉ với vài cú nhấp. Chia sẻ tệp an toàn từ workspace có kiểm soát hạn mức." data-en="Export SVG, PNG, PDF, SQL, CSV or XLSX in a few clicks. Share files safely from a quota-controlled workspace.">Xuất SVG, PNG, PDF, SQL, CSV hoặc XLSX chỉ với vài cú nhấp. Chia sẻ tệp an toàn từ workspace có kiểm soát hạn mức.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section class="section security-section" id="security" aria-labelledby="security-title">
+      <div class="u-container">
+        <div class="security-panel" data-reveal>
+          <canvas class="security-canvas" data-effects="subtle" aria-hidden="true"></canvas>
+          <div class="security-copy">
+            <p class="u-eyebrow security-eyebrow" data-vi="Bảo mật &amp; tin cậy" data-en="Security &amp; trust">Bảo mật &amp; tin cậy</p>
+            <h2 id="security-title" data-vi="Mỗi hành động đều có dấu vết, mỗi phiên đều được bảo vệ." data-en="Every action leaves a trace. Every session is protected.">Mỗi hành động đều có dấu vết, mỗi phiên đều được bảo vệ.</h2>
+            <p class="section-lead" data-vi="USaD áp dụng nguyên tắc tối thiểu quyền, tách biệt cổng quản trị, mã hóa khóa MFA và lưu vết kiểm toán bằng chuỗi hash bất biến để doanh nghiệp yên tâm vận hành." data-en="USaD applies least privilege, a separate admin portal, encrypted MFA secrets and an immutable hash-chained audit trail so businesses can operate with confidence.">USaD áp dụng nguyên tắc tối thiểu quyền, tách biệt cổng quản trị, mã hóa khóa MFA và lưu vết kiểm toán bằng chuỗi hash bất biến để doanh nghiệp yên tâm vận hành.</p>
+            <div class="security-list">
+              <span class="security-pill"><i aria-hidden="true">✓</i><span data-vi="MFA TOTP 6 chữ số" data-en="6-digit TOTP MFA">MFA TOTP 6 chữ số</span></span>
+              <span class="security-pill"><i aria-hidden="true">✓</i><span data-vi="RBAC theo vai trò" data-en="Role-based access control">RBAC theo vai trò</span></span>
+              <span class="security-pill"><i aria-hidden="true">✓</i><span data-vi="Audit chain SHA-256" data-en="SHA-256 audit chain">Audit chain SHA-256</span></span>
+              <span class="security-pill"><i aria-hidden="true">✓</i><span data-vi="Rate limit &amp; CSRF guard" data-en="Rate limit &amp; CSRF guard">Rate limit &amp; CSRF guard</span></span>
+              <span class="security-pill"><i aria-hidden="true">✓</i><span data-vi="OAuth 2.0 + PKCE" data-en="OAuth 2.0 + PKCE">OAuth 2.0 + PKCE</span></span>
+              <span class="security-pill"><i aria-hidden="true">✓</i><span data-vi="Cookie HttpOnly / Secure" data-en="HttpOnly / Secure cookies">Cookie HttpOnly / Secure</span></span>
+            </div>
+          </div>
+          <div class="chain-visual" aria-hidden="true">
+            <div class="chain-node">
+              <span class="chain-icon blue"></span>
+              <div><b>Đăng nhập</b><code>#4f2a…9c1e</code></div>
+            </div>
+            <span class="chain-link"></span>
+            <div class="chain-node">
+              <span class="chain-icon violet"></span>
+              <div><b>Lưu dự án</b><code>#9b71…02af</code></div>
+            </div>
+            <span class="chain-link"></span>
+            <div class="chain-node">
+              <span class="chain-icon green"></span>
+              <div><b>Xuất tệp</b><code>#c3d8…7f42</code></div>
+            </div>
+            <span class="chain-link"></span>
+            <div class="chain-node chain-head">
+              <span class="chain-icon amber"></span>
+              <div><b>Chain head</b><code>#e71c…4b96</code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="u-container">
+        <div class="cta-panel" data-reveal>
+          <div>
+            <p class="u-eyebrow" data-vi="Bắt đầu ngay" data-en="Get started">Bắt đầu ngay</p>
+            <h2 data-vi="Sẵn sàng đưa ý tưởng lên một nền tảng chuyên nghiệp?" data-en="Ready to bring your ideas onto a professional platform?">Sẵn sàng đưa ý tưởng lên một nền tảng chuyên nghiệp?</h2>
+            <p data-vi="Tạo tài khoản miễn phí, nhận workspace riêng và mở khóa toàn bộ 4 Studio ngay hôm nay." data-en="Create a free account, get your private workspace and unlock all four Studios today.">Tạo tài khoản miễn phí, nhận workspace riêng và mở khóa toàn bộ 4 Studio ngay hôm nay.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="primary-button light" href="auth.html#signup">
+              <span data-vi="Tạo tài khoản" data-en="Create account">Tạo tài khoản</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="secondary-button light" href="auth.html" data-vi="Đăng nhập" data-en="Sign in">Đăng nhập</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script src="js/about.js" defer></script>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <a class="footer-brand" href="index.html" aria-label="USaD - Trang chủ">
+            <img src="logo and words.png?v=26" alt="USaD">
+          </a>
+          <p data-vi="Nền tảng thiết kế đa năng cho đội ngũ hiện đại: dữ liệu, sơ đồ, vector và biểu đồ trong một không gian an toàn." data-en="An all-in-one design platform for modern teams: data, diagrams, vector and charts in one secure workspace.">Nền tảng thiết kế đa năng cho đội ngũ hiện đại: dữ liệu, sơ đồ, vector và biểu đồ trong một không gian an toàn.</p>
+        </div>
+        <nav class="footer-columns" aria-label="Liên kết cuối trang">
+          <section class="footer-group">
+            <h2><span class="lang-vi">Giới thiệu</span><span class="lang-en">About</span></h2>
+            <ul>
+              <li><a href="about.html"><span class="lang-vi">Giới thiệu USaD</span><span class="lang-en">About USaD</span></a></li>
+              <li><a href="index.html#tools"><span class="lang-vi">Các công cụ</span><span class="lang-en">Tools</span></a></li>
+              <li><a href="support.html#guide"><span class="lang-vi">Hướng dẫn sử dụng</span><span class="lang-en">User guide</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></h2>
+            <ul>
+              <li><a href="terms.html"><span class="lang-vi">Điều khoản sử dụng</span><span class="lang-en">Terms of use</span></a></li>
+              <li><a href="privacy.html"><span class="lang-vi">Chính sách bảo mật</span><span class="lang-en">Privacy policy</span></a></li>
+              <li><a href="cookies.html"><span class="lang-vi">Chính sách Cookie</span><span class="lang-en">Cookie policy</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Thông báo</span><span class="lang-en">Updates</span></h2>
+            <ul>
+              <li><a href="notifications.html#system"><span class="lang-vi">Thông báo hệ thống</span><span class="lang-en">System notices</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Cập nhật phiên bản</span><span class="lang-en">Version updates</span></a></li>
+              <li><a href="notifications.html#policy"><span class="lang-vi">Thay đổi chính sách</span><span class="lang-en">Policy changes</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Hỗ trợ</span><span class="lang-en">Support</span></h2>
+            <ul>
+              <li><a href="support.html#help"><span class="lang-vi">Trung tâm trợ giúp</span><span class="lang-en">Help center</span></a></li>
+              <li><a href="support.html#contact"><span class="lang-vi">Liên hệ hỗ trợ</span><span class="lang-en">Contact support</span></a></li>
+              <li><a href="support.html#report"><span class="lang-vi">Báo cáo sự cố</span><span class="lang-en">Report an issue</span></a></li>
+            </ul>
+          </section>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a class="footer-brand footer-brand-small" href="index.html" aria-label="USaD - Trang chủ">
+          <img src="logo and words.png?v=26" alt="USaD">
+        </a>
+        <p class="footer-copyright">© 2026 USaD. <span class="lang-vi">Mọi quyền được bảo lưu.</span><span class="lang-en">All rights reserved.</span></p>
+        <span class="footer-badge"><span class="u-dot"></span><span data-vi="Hệ thống hoạt động ổn định" data-en="All systems operational">Hệ thống hoạt động ổn định</span></span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/effects.js?v=2" defer></script>
+  <script src="js/about.js?v=19" defer></script>
 </body>
 </html>
+

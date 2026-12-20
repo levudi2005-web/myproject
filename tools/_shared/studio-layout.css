@@ -1,0 +1,126 @@
+/* USaD shared studio layout: panels, splitters, canvas, responsive behavior. */
+.studio-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  --sidebar-width: 232px;
+  --inspector-width: 272px;
+  --extra-width: 320px;
+}
+.panel { display: flex; flex-direction: column; min-height: 0; background: var(--surface); }
+.sidebar-panel { flex: 0 0 var(--sidebar-width); min-width: 0; border-right: 1px solid var(--line); }
+.inspector-panel { flex: 0 0 var(--inspector-width); min-width: 0; border-left: 1px solid var(--line); }
+.extra-panel { flex: 0 0 var(--extra-width); min-width: 0; border-left: 1px solid var(--line); }
+.studio-main.hide-sidebar .sidebar-panel,
+.studio-main.hide-sidebar #splitter-sidebar,
+.studio-main.hide-inspector .inspector-panel,
+.studio-main.hide-inspector #splitter-inspector,
+.studio-main.hide-extra .extra-panel,
+.studio-main.hide-extra #splitter-extra { display: none; }
+
+.splitter {
+  flex: 0 0 5px;
+  background: var(--line);
+  cursor: col-resize;
+  touch-action: none;
+  transition: background 120ms ease;
+}
+.splitter:hover, .splitter.is-dragging { background: var(--brand); }
+
+.panel-header {
+  flex: 0 0 auto;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.panel-header h2 { margin: 0; font-size: 13px; font-weight: 750; letter-spacing: -.01em; }
+.panel-header-actions { display: flex; align-items: center; gap: 4px; }
+.panel-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 10px 12px; }
+.panel-body.flush { padding: 0; }
+
+.canvas-area {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--canvas-bg);
+  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.canvas-area.no-grid { background-image: none; }
+.canvas-hints {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  max-width: calc(100% - 20px);
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  overflow: hidden;
+}
+.empty-state {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+.empty-state h2 { margin: 0; font-size: 19px; font-weight: 750; }
+.empty-state p { margin: 0; max-width: 440px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+
+@media (max-width: 900px) {
+  .studio-header { gap: 8px; padding: 0 10px; }
+  .brand-lockup { width: 106px; }
+  .app-title { font-size: 13px; }
+  .theme-button span { display: none; }
+  .studio-main { position: relative; --inspector-width: 236px; --extra-width: 260px; }
+  .studio-main:not(.mobile-show-sidebar) .sidebar-panel,
+  .studio-main:not(.mobile-show-sidebar) #splitter-sidebar { display: none; }
+  .studio-main:not(.mobile-show-inspector) .inspector-panel,
+  .studio-main:not(.mobile-show-inspector) #splitter-inspector { display: none; }
+  .studio-main:not(.mobile-show-extra) .extra-panel,
+  .studio-main:not(.mobile-show-extra) #splitter-extra { display: none; }
+  .studio-main.mobile-show-sidebar .sidebar-panel,
+  .studio-main.mobile-show-inspector .inspector-panel,
+  .studio-main.mobile-show-extra .extra-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 8;
+    width: min(86vw, 320px);
+    max-width: none;
+    box-shadow: var(--shadow-lg);
+  }
+  .studio-main.mobile-show-sidebar .sidebar-panel { left: 0; }
+  .studio-main.mobile-show-inspector .inspector-panel,
+  .studio-main.mobile-show-extra .extra-panel { right: 0; }
+  .studio-main .splitter { display: none; }
+  .canvas-hints { display: none; }
+}
+@media (max-width: 560px) {
+  .project-chip { max-width: 120px; }
+  .save-chip .save-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

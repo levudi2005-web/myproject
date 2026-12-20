@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ headless: true });
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+page.on('pageerror', e => console.log('PAGEERR', e.message));
+await page.goto('http://127.0.0.1:8137/tools/vector-studio/index.html', { waitUntil: 'domcontentloaded' });
+await page.waitForFunction(() => document.documentElement.dataset.studioReady === '1');
+await page.waitForTimeout(500);
+await page.evaluate(() => { window.__log = []; const s = window.usadStudio; s.store.on('selection', () => window.__log.push(['storeSel', [...s.store.selection]])); s.store.on('objects', () => window.__log.push(['objects', [...s.store.selection]])); const orig = s.controller.syncSelectionFromCanvas.bind(s.controller); s.controller.syncSelectionFromCanvas = () => { window.__log.push(['sync', s.controller.canvas.getActiveObjects().map(o=>o.id)]); orig(); }; });
+await page.locator('[data-testid="tool-rect"]').click();
+const pts = await page.evaluate(() => { const s = window.usadStudio; const rect = s.controller.canvas.upperCanvasEl.getBoundingClientRect(); const a = s.controller.worldToScreen(120,120), b = s.controller.worldToScreen(320,260); return [{x:rect.left+a.x,y:rect.top+a.y},{x:rect.left+b.x,y:rect.top+b.y}]; });
+await page.mouse.move(pts[0].x, pts[0].y); await page.mouse.down(); await page.mouse.move(pts[1].x, pts[1].y, {steps: 6}); await page.mouse.up();
+await page.waitForTimeout(400);
+console.log(JSON.stringify(await page.evaluate(() => ({ log: window.__log, sel: [...window.usadStudio.store.selection] }))));
+await browser.close();

@@ -1,0 +1,16 @@
+{
+  "name": "usad-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "USaD authentication API connected to the local MariaDB database (usad schema).",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test ../tests/"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "geoip-lite": "^2.0.3",
+    "mariadb": "3.4.9"
+  }
+}

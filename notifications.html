@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thông báo hệ thống, cập nhật phiên bản và thay đổi chính sách của USaD.">
+  <title data-vi="Thông báo và cập nhật" data-en="Notices and updates">Thông báo và cập nhật</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="css/info.css?v=6">
+</head>
+<body data-dismiss-on-outside-click>
+  <div class="info-shell">
+    <header class="info-header">
+      <a class="info-brand" href="index.html" aria-label="USaD"><img src="logo and words.png?v=26" alt="USaD"></a>
+      <nav class="info-nav" aria-label="Điều hướng">
+        <a href="index.html"><span class="lang-vi">Trang chủ</span><span class="lang-en">Home</span></a>
+        <a href="index.html#tools"><span class="lang-vi">Các công cụ</span><span class="lang-en">Tools</span></a>
+      </nav>
+      <div class="info-controls">
+        <div class="info-language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
+          <button class="info-language-button is-selected" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="info-language-button" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="info-theme-switch" role="group" aria-label="Chế độ màu">
+          <button class="info-theme-button is-selected" type="button" data-theme="light" aria-label="Bật chế độ sáng" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lang-vi">Sáng</span><span class="lang-en">Light</span></button>
+          <button class="info-theme-button" type="button" data-theme="dark" aria-label="Bật chế độ tối" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"/></svg><span class="lang-vi">Tối</span><span class="lang-en">Dark</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="info-content">
+      <p class="info-eyebrow"><span class="lang-vi">Thông tin</span><span class="lang-en">Information</span></p>
+      <h1><span class="lang-vi">Thông báo và cập nhật</span><span class="lang-en">Notices and updates</span></h1>
+      <p class="info-lead"><span class="lang-vi">Trang tổng hợp thông báo hệ thống, cập nhật phiên bản và thay đổi chính sách của USaD.</span><span class="lang-en">System notices, release updates and policy changes for USaD.</span></p>
+      <aside class="info-notice">
+        <strong><span class="lang-vi">Cập nhật mới nhất — 20/12/2026</span><span class="lang-en">Latest update — 20 December 2026</span></strong>
+        <p><span class="lang-vi">USaD nâng cấp toàn diện giao diện trang chủ, đăng nhập, trang tổng quan và cổng quản trị; bổ sung hiệu ứng 2D tối ưu, chủ đề tối thật, luồng đăng nhập Google/Facebook/X qua OAuth 2.0 + PKCE và tài liệu cấu hình đi kèm.</span><span class="lang-en">USaD refreshed the landing page, sign-in, user overview and admin portal; added optimized 2D motion, a true dark theme, Google/Facebook/X OAuth 2.0 + PKCE sign-in and companion setup documentation.</span></p>
+      </aside>
+      <section class="info-section" id="system">
+        <h2><span class="lang-vi">Thông báo hệ thống</span><span class="lang-en">System notices</span></h2>
+        <ul>
+          <li><span class="lang-vi">Hệ thống hoạt động bình thường; bảo trì định kỳ (nếu có) sẽ được thông báo trước trên trang này.</span><span class="lang-en">All systems are operating normally; scheduled maintenance, if any, will be announced here in advance.</span></li>
+          <li><span class="lang-vi">Workspace mặc định 100 MB mỗi tài khoản, chia sẻ trong kho 20 GB; quản trị viên có thể điều chỉnh hạn mức khi cần.</span><span class="lang-en">Default workspace is 100 MB per account inside the shared 20 GB pool; administrators can adjust quotas when needed.</span></li>
+        </ul>
+      </section>
+      <section class="info-section" id="release">
+        <h2><span class="lang-vi">Cập nhật phiên bản</span><span class="lang-en">Version updates</span></h2>
+        <ul>
+          <li><span class="lang-vi"><strong>20/12/2026 — Bản nâng cấp giao diện &amp; OAuth:</strong> thiết kế lại toàn bộ trang, thêm Canvas 2D effects, dashboard 2 cột, thẻ KPI, hàng đợi thông báo và luồng đăng nhập xã hội.</span><span class="lang-en"><strong>20 Dec 2026 — UI &amp; OAuth upgrade:</strong> full visual redesign, Canvas 2D effects, two-column dashboard, KPI cards, notification centre and social sign-in flow.</span></li>
+          <li><span class="lang-vi"><strong>Bản hardening:</strong> MFA TOTP cho quản trị, audit log chuỗi hash SHA-256, tách cookie cổng quản trị và kiểm soát hạn mức workspace.</span><span class="lang-en"><strong>Hardening release:</strong> TOTP MFA for admins, SHA-256 hash-chained audit log, separated admin portal cookies and workspace quota enforcement.</span></li>
+        </ul>
+      </section>
+      <section class="info-section" id="policy">
+        <h2><span class="lang-vi">Thay đổi chính sách</span><span class="lang-en">Policy changes</span></h2>
+        <p><span class="lang-vi">Điều khoản sử dụng, Chính sách bảo mật và Chính sách Cookie được cập nhật ngày 20/12/2026 để phản ánh OAuth, workspace và audit log. Thay đổi trọng yếu trong tương lai sẽ được thông báo trên trang này trước khi áp dụng.</span><span class="lang-en">The Terms of Use, Privacy Policy and Cookie Policy were updated on 20 December 2026 to reflect OAuth, workspace storage and audit logging. Future material changes will be announced on this page before taking effect.</span></p>
+      </section>
+    </main>
+  </div>
+  <script src="js/info.js?v=3" defer></script>
+</body>
+</html>
