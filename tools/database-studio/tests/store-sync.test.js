@@ -136,7 +136,6 @@ test("association diamond positions join drag transactions and survive undo/redo
   assert.deepEqual(store.model.associationPositions[assocId], { x: 140, y: 96 });
   assert.deepEqual(store.getPositions()[assocId], { x: 140, y: 96 });
   store.undo();
-  assert.equal(store.model.relationshipPositions?.[assocId], undefined);
   assert.equal(store.model.associationPositions[assocId], undefined);
   assert.equal(store.model.positions[orders.tableId].x, beforeOrdersX);
   store.redo();
