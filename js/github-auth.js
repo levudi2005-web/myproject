@@ -4,6 +4,24 @@ const languageButtons = document.querySelectorAll("[data-language]");
 const themeButtons = document.querySelectorAll("button[data-theme]");
 const themeManager = typeof window !== "undefined" && window.USADTheme ? window.USADTheme : null;
 const authViews = document.querySelectorAll("[data-auth-view]");
+
+function preferencesAllowed() {
+  return Boolean(
+    typeof window !== "undefined" &&
+      window.USADConsent &&
+      typeof window.USADConsent.preferencesAllowed === "function" &&
+      window.USADConsent.preferencesAllowed()
+  );
+}
+
+function savedPreference(key) {
+  if (!preferencesAllowed()) return null;
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    return null;
+  }
+}
 const loginForm = document.querySelector("#login-form");
 const signupForm = document.querySelector("#signup-form");
 const signupOtpForm = document.querySelector("#signup-otp-form");
@@ -49,6 +67,20 @@ async function tryApi(path, options) {
   }
 }
 
+// USAD_OTP_DEV_MODE lets the backend return OTP codes in API responses for
+// local development. Never surface those codes in the UI unless the page is
+// being served from a loopback host, so a misconfigured production server
+// cannot leak one-time codes through the browser.
+function isLoopbackHost() {
+  const host = window.location.hostname;
+  return host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]";
+}
+
+function otpFeedbackText(payload, buildDevText, buildPlainText) {
+  const otp = isLoopbackHost() && payload ? payload.devOtp : null;
+  return otp ? buildDevText(otp) : buildPlainText();
+}
+
 function setTheme(theme) {
   const nextTheme = theme === "dark" ? "dark" : "light";
   if (themeManager) {
@@ -56,7 +88,13 @@ function setTheme(theme) {
     return;
   }
   document.documentElement.dataset.theme = nextTheme;
-  localStorage.setItem("usad_theme", nextTheme);
+  if (preferencesAllowed()) {
+    try {
+      localStorage.setItem("usad_theme", nextTheme);
+    } catch (error) {
+      /* storage may be unavailable */
+    }
+  }
   themeButtons.forEach((button) => {
     const selected = button.dataset.theme === nextTheme;
     button.classList.toggle("is-selected", selected);
@@ -66,7 +104,13 @@ function setTheme(theme) {
 
 function setLanguage(language) {
   document.documentElement.lang = language;
-  localStorage.setItem("usad_language", language);
+  if (preferencesAllowed()) {
+    try {
+      localStorage.setItem("usad_language", language);
+    } catch (error) {
+      /* storage may be unavailable */
+    }
+  }
   languageButtons.forEach((button) => {
     const selected = (button.dataset.language === language);
     button.classList.toggle("is-selected", selected);
@@ -133,8 +177,8 @@ function setLanguage(language) {
   const consentRow = document.querySelector(".consent-row");
   if (consentRow) {
     consentRow.innerHTML = language === "en"
-      ? '<input id="signup-consent" type="checkbox" required><span class="checkmark" aria-hidden="true"></span><span>I have read and agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</span>'
-      : '<input id="signup-consent" type="checkbox" required><span class="checkmark" aria-hidden="true"></span><span>Tôi đã đọc và đồng ý với <a href="privacy.html" target="_blank" rel="noopener">Chính sách dữ liệu</a> và <a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a>.</span>';
+      ? '<input id="signup-consent" type="checkbox" required><span class="checkmark" aria-hidden="true"></span><span>I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a>, <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, <a href="cookies.html" target="_blank" rel="noopener">Cookie Policy</a> and <a href="security-policy.html" target="_blank" rel="noopener">Session &amp; Security Policy</a>.</span>'
+      : '<input id="signup-consent" type="checkbox" required><span class="checkmark" aria-hidden="true"></span><span>Tôi đã đọc và đồng ý với <a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a>, <a href="privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a>, <a href="cookies.html" target="_blank" rel="noopener">Chính sách Cookie</a> và <a href="security-policy.html" target="_blank" rel="noopener">Chính sách Session &amp; bảo mật</a>.</span>';
   }
   document.querySelector("#forgot-email-form .submit-button").textContent = language === "en" ? "Send OTP" : "Gửi mã OTP";
   document.querySelector("#forgot-otp-form .submit-button").textContent = language === "en" ? "Verify OTP" : "Xác nhận OTP";
@@ -170,6 +214,11 @@ function setLanguage(language) {
   document.querySelector('button[data-theme="light"] span').textContent = text.light;
   document.querySelector('button[data-theme="dark"] span').textContent = text.dark;
   document.querySelector("#login-button").dataset.state = "ready";
+  try {
+    document.dispatchEvent(new CustomEvent("usad:languagechange", { detail: { language } }));
+  } catch (error) {
+    /* CustomEvent is optional in very old browsers */
+  }
 }
 
 function getView() {
@@ -216,8 +265,8 @@ if (!themeManager) {
 }
 languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language)));
 
-setTheme(localStorage.getItem("usad_theme") === "dark" ? "dark" : "light");
-setLanguage(localStorage.getItem("usad_language") === "en" ? "en" : "vi");
+setTheme(savedPreference("usad_theme") === "dark" ? "dark" : "light");
+setLanguage(savedPreference("usad_language") === "en" ? "en" : "vi");
 setView(getView(), false);
 
 document.querySelectorAll(".input-wrap input").forEach((input) => {
@@ -439,9 +488,11 @@ signupForm.addEventListener("submit", async (event) => {
     pendingSignup = { username: username.value.trim(), email: email.value.trim() };
     feedback.dataset.message = "connected";
     feedback.dataset.kind = "success";
-    feedback.textContent = result.payload && result.payload.devOtp
-      ? `Tài khoản đã được tạo và đang chờ xác thực. Mã OTP (chế độ phát triển): ${result.payload.devOtp}`
-      : "Tài khoản đã được tạo và đang chờ xác thực. Vui lòng nhập mã OTP đã gửi tới email.";
+    feedback.textContent = otpFeedbackText(
+      result.payload,
+      (otp) => `Tài khoản đã được tạo và đang chờ xác thực. Mã OTP (chế độ phát triển): ${otp}`,
+      () => "Tài khoản đã được tạo và đang chờ xác thực. Vui lòng nhập mã OTP đã gửi tới email."
+    );
     setSignupStep("otp");
     return;
   }
@@ -552,9 +603,11 @@ document.querySelector("#signup-resend-otp").addEventListener("click", async () 
     if (result && result.ok) {
       feedback.dataset.message = "connected";
       feedback.dataset.kind = "success";
-      feedback.textContent = result.payload && result.payload.devOtp
-        ? `Đã gửi lại mã OTP (chế độ phát triển): ${result.payload.devOtp}`
-        : "Đã gửi lại mã OTP tới email của bạn.";
+      feedback.textContent = otpFeedbackText(
+        result.payload,
+        (otp) => `Đã gửi lại mã OTP (chế độ phát triển): ${otp}`,
+        () => "Đã gửi lại mã OTP tới email của bạn."
+      );
     } else {
       feedback.dataset.message = "connected";
       feedback.dataset.kind = "error";
@@ -616,9 +669,11 @@ forgotEmailForm.addEventListener("submit", async (event) => {
     pendingReset = { email: email.value.trim(), resetToken: null };
     forgotFeedback.dataset.message = "connected";
     forgotFeedback.dataset.kind = "success";
-    forgotFeedback.textContent = result.payload && result.payload.devOtp
-      ? `Mã OTP khôi phục (chế độ phát triển): ${result.payload.devOtp}`
-      : "Nếu email tồn tại trong hệ thống, mã OTP khôi phục đã được gửi.";
+    forgotFeedback.textContent = otpFeedbackText(
+      result.payload,
+      (otp) => `Mã OTP khôi phục (chế độ phát triển): ${otp}`,
+      () => "Nếu email tồn tại trong hệ thống, mã OTP khôi phục đã được gửi."
+    );
     setRecoveryStep("otp");
     return;
   }
@@ -702,9 +757,11 @@ document.querySelector("#resend-otp").addEventListener("click", async (event) =>
     if (result && result.ok) {
       forgotFeedback.dataset.message = "connected";
       forgotFeedback.dataset.kind = "success";
-      forgotFeedback.textContent = result.payload && result.payload.devOtp
-        ? `Mã OTP khôi phục mới (chế độ phát triển): ${result.payload.devOtp}`
-        : "Nếu email tồn tại trong hệ thống, mã OTP khôi phục đã được gửi lại.";
+      forgotFeedback.textContent = otpFeedbackText(
+        result.payload,
+        (otp) => `Mã OTP khôi phục mới (chế độ phát triển): ${otp}`,
+        () => "Nếu email tồn tại trong hệ thống, mã OTP khôi phục đã được gửi lại."
+      );
     } else {
       forgotFeedback.dataset.message = "connected";
       forgotFeedback.dataset.kind = "error";
@@ -766,10 +823,24 @@ forgotResetForm.addEventListener("submit", async (event) => {
 
 const oauthErrorMessages = {
   oauth_not_configured: "Phương thức đăng nhập xã hội này chưa được cấu hình trên máy chủ. Vui lòng dùng email và mật khẩu.",
+  oauth_provider_unknown: "Nhà cung cấp đăng nhập không được hỗ trợ.",
   oauth_denied: "Bạn đã hủy hoặc từ chối đăng nhập xã hội. Vui lòng thử lại khi sẵn sàng.",
+  oauth_code_missing: "Thiếu mã xác thực từ nhà cung cấp đăng nhập. Vui lòng thử lại.",
   oauth_state_invalid: "Phiên đăng nhập xã hội đã hết hạn hoặc không hợp lệ. Vui lòng thử lại.",
   oauth_state_mismatch: "Không thể xác minh phiên đăng nhập xã hội. Vui lòng thử lại.",
-  oauth_account_exists: "Email này đã có tài khoản USaD. Hãy đăng nhập bằng mật khẩu hoặc dùng email khác.",
+  oauth_nonce_mismatch: "Không thể xác minh phiên Google. Vui lòng thử lại.",
+  oauth_account_exists: "Email này đã có tài khoản USaD. Hãy đăng nhập bằng phương thức hiện có rồi liên kết tài khoản xã hội trong Không gian làm việc để xác minh quyền sở hữu.",
+  oauth_email_missing: "Tài khoản xã hội không cung cấp email đã xác minh. Hãy cấp quyền email khi đăng nhập hoặc dùng phương thức khác.",
+  oauth_identity_in_use: "Tài khoản xã hội này đã được liên kết với một tài khoản USaD khác.",
+  oauth_link_session_mismatch: "Phiên liên kết không khớp với tài khoản đang đăng nhập. Vui lòng thử lại từ trang không gian làm việc.",
+  oauth_token_invalid: "Nhà cung cấp đăng nhập trả về token không hợp lệ.",
+  oauth_token_expired: "Token từ nhà cung cấp đăng nhập đã hết hạn. Vui lòng thử lại.",
+  oauth_token_missing: "Không nhận được token truy cập từ nhà cung cấp đăng nhập.",
+  oauth_id_token_invalid: "ID token của nhà cung cấp đăng nhập không hợp lệ.",
+  oauth_id_token_expired: "ID token của nhà cung cấp đăng nhập đã hết hạn. Vui lòng thử lại.",
+  oauth_profile_missing: "Không lấy được thông tin hồ sơ từ nhà cung cấp đăng nhập.",
+  oauth_profile_invalid: "Thông tin hồ sơ từ nhà cung cấp đăng nhập không hợp lệ.",
+  oauth_username_unavailable: "Không thể tạo tên đăng nhập cho tài khoản mới. Vui lòng thử lại sau.",
   admin_portal_required: "Tài khoản này không thể đăng nhập tại trang người dùng.",
   account_not_active: "Tài khoản hiện không thể đăng nhập. Vui lòng liên hệ hỗ trợ.",
   oauth_provider_error: "Nhà cung cấp đăng nhập trả về lỗi. Vui lòng thử lại.",
@@ -834,6 +905,13 @@ document.querySelectorAll("[data-social]").forEach((button) => {
     }
 
     setSocialFeedback(button, "info", `Đang chuyển tới ${label} để xác thực...`);
+    document.querySelectorAll("[data-social]").forEach((other) => {
+      other.classList.remove("is-checking");
+      other.setAttribute("aria-disabled", "true");
+      if (other !== button) other.disabled = true;
+    });
+    button.classList.add("is-checking");
+    button.setAttribute("aria-busy", "true");
     window.location.assign(
       `/api/auth/oauth/${encodeURIComponent(provider)}/start?next=${encodeURIComponent(nextTarget())}`
     );

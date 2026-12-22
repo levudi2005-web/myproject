@@ -53,6 +53,8 @@ test("admin portal is separate, noindex, has no footer and keeps its own cookie"
   assert.match(adminHtml, /name="robots" content="noindex, nofollow"/);
   assert.match(adminHtml, /id="admin-login-form"/);
   assert.match(adminHtml, /id="admin-dashboard"/);
+  assert.match(adminHtml, /data-panel="privacy"/);
+  assert.match(adminHtml, /id="admin-deletion-body"/);
   assert.doesNotMatch(adminHtml, /<footer\b[^>]*class="site-footer"/i);
   const indexHtml = read("server/index.js");
   assert.match(indexHtml, /sessionCookieName/);
@@ -158,7 +160,8 @@ test("upgraded interface shares design system, 2D effects and overview dashboard
   assert.match(auth, /data-effects="auth"/);
   assert.match(auth, /data-provider="google"/);
   assert.match(auth, /data-provider="facebook"/);
-  assert.match(auth, /data-provider="x"/);
+  assert.match(auth, /data-provider="github"/);
+  assert.match(auth, /data-provider="discord"/);
   assert.match(auth, /oauth-note/);
 
   const workspaceHtml = read("workspace.html");
@@ -180,19 +183,24 @@ test("upgraded interface shares design system, 2D effects and overview dashboard
 });
 
 test("information pages are production-facing and OAuth setup documentation exists", () => {
+  for (const page of ["terms.html", "privacy.html", "cookies.html", "security-policy.html", "data-deletion.html"]) {
+    assert.ok(exists(page), `${page} should exist`);
+  }
   const support = read("support.html");
   assert.doesNotMatch(support, /mô phỏng|demo sign-in|CẦN BỔ SUNG/i);
-  assert.match(support, /support@usad\.io\.vn/);
+  assert.match(support, /levudi2005@gmail\.com/);
   const about = read("about.html");
   assert.doesNotMatch(about, /CẦN BỔ SUNG|Vector Studio và Chart Studio vẫn đang ở mức giới thiệu/);
   assert.match(about, /OAuth 2\.0/);
-  const setup = read("server/OAUTH_SETUP.md");
-  assert.match(setup, /USAD_OAUTH_GOOGLE_CLIENT_ID/);
-  assert.match(setup, /USAD_OAUTH_FACEBOOK_CLIENT_ID/);
-  assert.match(setup, /USAD_OAUTH_X_CLIENT_ID/);
+  const setup = read("OAUTH_SETUP.md");
+  assert.match(setup, /GOOGLE_CLIENT_ID/);
+  assert.match(setup, /FACEBOOK_APP_ID/);
+  assert.match(setup, /GITHUB_CLIENT_ID/);
+  assert.match(setup, /DISCORD_CLIENT_ID/);
   assert.match(setup, /api\/auth\/oauth\/google\/callback/);
   assert.match(setup, /api\/auth\/oauth\/facebook\/callback/);
-  assert.match(setup, /api\/auth\/oauth\/x\/callback/);
+  assert.match(setup, /api\/auth\/oauth\/github\/callback/);
+  assert.match(setup, /api\/auth\/oauth\/discord\/callback/);
   assert.match(read("server/.env.example"), /USAD_PUBLIC_URL=https:\/\/usad\.duckdns\.org/);
 });
 

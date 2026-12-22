@@ -18,8 +18,10 @@ quyền truy cập từ xa.
 | --- | --- |
 | `index.js` | HTTP server (node:http), định tuyến `/api/...`, cookie, rate limit |
 | `auth-service.js` | Nghiệp vụ đăng ký, OTP, đăng nhập, phiên, quên/đặt lại mật khẩu |
-| `oauth-service.js` | OAuth 2.0 / OpenID Connect (Google, Facebook, X): state HMAC, PKCE, token exchange, tạo/liên kết tài khoản |
-| `OAUTH_SETUP.md` | Hướng dẫn lấy chứng chỉ và cấu hình Google/Facebook/X |
+| `oauth-service.js` | OAuth 2.0 / OpenID Connect (Google, Facebook, GitHub, Discord): state HMAC, PKCE, xác minh token, tạo/liên kết/hủy liên kết tài khoản (không tự động hợp nhất theo email) |
+| `consent-service.js` | Consent ledger: `consent_records` + `consent_history` append-only, từ chối bật mục phân tích/tiếp thị chưa triển khai |
+| `account-deletion-service.js` | Yêu cầu xóa dữ liệu cá nhân: xóa OAuth tự phục vụ, xóa thật hồ sơ/credentials/liên kết/workspace và duyệt ở cổng quản trị |
+| `../OAUTH_SETUP.md` | Hướng dẫn lấy chứng chỉ và cấu hình Google/Facebook/GitHub/Discord |
 | `.env.example` | Mẫu biến môi trường đầy đủ (không chứa secret thật) |
 | `db.js` | Pool MariaDB (`mariadb` connector) + helper transaction |
 | `security.js` | bcrypt (cost 12), token ngẫu nhiên, SHA-256, HMAC-SHA-256 cho OTP |
@@ -55,10 +57,12 @@ Biến môi trường (đặt trong `/etc/usad/backend.env`, quyền `600`, ngo�
 | `USAD_OTP_DEV_MODE` | `0` | `1` = trả `devOtp` trong phản hồi vì chưa có dịch vụ email; **tắt khi đã gửi mail thật** |
 | `USAD_ADMIN_SESSION_TTL_SECONDS` | `14400` | Thời hạn phiên cổng quản trị (4 giờ) |
 | `USAD_PUBLIC_URL` | `https://usad.duckdns.org` | Origin công khai dùng để tạo OAuth redirect URI mặc định (đổi khi dùng domain riêng) |
+| `USAD_POLICY_VERSION` | `2026-12-21` | Phiên bản chính sách Legal Center/Consent Center; phải khớp `POLICY_VERSION` trong `js/consent.js` và phiên bản trên các trang pháp lý |
 | `USAD_OAUTH_STATE_TTL_SECONDS` | `600` | Thời hạn cookie state OAuth (giây) |
-| `USAD_OAUTH_GOOGLE_CLIENT_ID` / `_SECRET` / `_REDIRECT_URI` | (trống) | Bật Google OIDC khi có đủ bộ ba; xem `OAUTH_SETUP.md` |
-| `USAD_OAUTH_FACEBOOK_CLIENT_ID` / `_SECRET` / `_REDIRECT_URI` | (trống) | Bật Facebook Login khi có đủ bộ ba |
-| `USAD_OAUTH_X_CLIENT_ID` / `_SECRET` / `_REDIRECT_URI` | (trống) | Bật X OAuth 2.0 (PKCE + Basic auth) khi có đủ bộ ba |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` (hoặc `USAD_OAUTH_GOOGLE_CLIENT_ID` / `_SECRET`) | (trống) | Bật Google OIDC khi có đủ bộ ba với `USAD_OAUTH_GOOGLE_REDIRECT_URI` (mặc định `${USAD_PUBLIC_URL}/api/auth/oauth/google/callback`); xem `OAUTH_SETUP.md` |
+| `FACEBOOK_APP_ID` / `FACEBOOK_APP_SECRET` (hoặc `USAD_OAUTH_FACEBOOK_CLIENT_ID` / `_SECRET`) | (trống) | Bật Facebook Login khi có đủ bộ ba; token được xác minh qua `debug_token` |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` (hoặc `USAD_OAUTH_GITHUB_CLIENT_ID` / `_SECRET`) | (trống) | Bật GitHub OAuth App khi có đủ bộ ba; email chính lấy từ `/user/emails` |
+| `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET` (hoặc `USAD_OAUTH_DISCORD_CLIENT_ID` / `_SECRET`) | (trống) | Bật Discord OAuth2 (PKCE S256) khi có đủ bộ ba; yêu cầu email `verified` |
 | `USAD_DOCKER_ENABLED` | `1` | Bật/tắt Docker workspace (`0` để tắt) |
 | `USAD_WORKSPACE_IMAGE` | `usad-workspace:1.0` | Image workspace đã build từ `server/workspace/Dockerfile` |
 | `USAD_WORKSPACE_QUOTA_MB` | `100` | Dung lượng ảnh ext4/volume cho mỗi tài khoản thường (MiB) |
@@ -84,9 +88,18 @@ thêm `usad_device` và thời hạn 30 ngày (mặc định 12 giờ).
 | POST | `/api/auth/password/forgot` | Tạo OTP `password_reset` (phản hồi chung, không lộ email tồn tại) |
 | POST | `/api/auth/password/verify-otp` | `{email,otp}` → trả `resetToken` (32 byte ngẫu nhiên, HMAC, hạn 10 phút) |
 | POST | `/api/auth/password/reset` | `{email,resetToken,password}` → cập nhật hash, thu hồi mọi phiên/thiết bị, audit |
-| GET | `/api/auth/oauth/providers` | Danh sách nhà cung cấp (`google`, `facebook`, `x`) và trạng thái bật/tắt (không lộ secret) |
-| GET | `/api/auth/oauth/{provider}/start?next=...` | Tạo state + PKCE (Google/X), set cookie ký HMAC `usad_oauth_state` (HttpOnly, 10 phút), redirect 302 tới nhà cung cấp |
-| GET | `/api/auth/oauth/{provider}/callback` | Kiểm tra state, đổi code lấy token, đọc hồ sơ, tạo/liên kết `user_external_identities`, tạo phiên user + audit, redirect về `next` |
+| GET | `/api/auth/oauth/providers` | Danh sách nhà cung cấp (`google`, `facebook`, `github`, `discord`) và trạng thái bật/tắt (không lộ secret) |
+| GET | `/api/auth/oauth/{provider}/start?next=...` | Tạo state + PKCE (Google/Discord), set cookie ký HMAC `usad_oauth_state` (HttpOnly, 10 phút), redirect 302 tới nhà cung cấp |
+| GET | `/api/auth/oauth/{provider}/callback` | Kiểm tra state, đổi code lấy token, xác minh token (Google JWKS, Facebook `debug_token`), đọc hồ sơ + email đã xác minh, tạo/liên kết `user_external_identities`, tạo phiên user + audit, redirect về `next` |
+| GET | `/api/auth/linked-accounts` | (phiên user) Danh sách Google/Facebook/GitHub/Discord kèm trạng thái liên kết, email/username/avatar nhà cung cấp, `canUnlink` |
+| POST | `/api/consent` | (công khai, gắn user nếu đã đăng nhập) Lưu lựa chọn Consent Center `{consentId,policyVersion,choices,source}`; ghi `consent_records` + thêm dòng `consent_history`; từ chối phiên bản sai (`policy_version_mismatch`) hoặc bật analytics/marketing (`consent_category_unavailable`) |
+| GET | `/api/consent` | (phiên user) Bản ghi đồng ý hiện tại + 50 sự kiện lịch sử gần nhất |
+| GET | `/api/account/deletion-requests` | (phiên user) 20 yêu cầu xóa dữ liệu gần nhất của tài khoản |
+| POST | `/api/account/deletion-requests` | (phiên user) `{scope,confirmUsername,note}` với scope `account`/`personal_data`/`oauth_data`; `oauth_data` xử lý ngay, scope khác tạo yêu cầu `pending` chờ quản trị viên duyệt |
+| GET | `/api/admin/deletion-requests` | (quyền `admin.users.manage`) Danh sách yêu cầu xóa dữ liệu (`?status=pending|all&limit=`) |
+| POST | `/api/admin/deletion-requests/review` | (quyền `admin.users.manage`, header `X-USaD-Admin: 1`) `{requestId,action,note}`; duyệt sẽ xóa thật hồ sơ/credentials/liên kết/workspace và giả định danh tài khoản |
+| POST | `/api/auth/oauth/{provider}/link` | (phiên user) Bắt đầu luồng liên kết; state ký HMAC gắn user id + SHA-256 của session token, trả `authorizeUrl` + set cookie state |
+| DELETE | `/api/auth/oauth/{provider}/link` | (phiên user) Hủy liên kết (`unlinked_at`); từ chối `409 oauth_last_method` nếu là phương thức đăng nhập cuối cùng |
 | GET | `/api/workspace` | Thông tin workspace Docker của tài khoản thường (tự cấp/khởi động nếu cần); admin nhận `403 admin_no_workspace` |
 | GET | `/api/workspace/files` | Liệt kê tệp/thư mục trong `/workspace` của container + dung lượng đã dùng |
 | GET | `/api/workspace/file?path=...` | Tải tệp xuống (stream từ container) |
@@ -227,7 +240,7 @@ socket MariaDB truy cập được) truy vấn thật vào schema `usad`.
 - Chưa gửi email thật: OTP được trả trong trường `devOtp` khi `USAD_OTP_DEV_MODE=1`.
 - Rate limit lưu trong bộ nhớ tiến trình (đủ cho một instance).
 - Chưa có refresh token hay phân quyền dự án theo `BACKEND_AUTHORIZATION_SPEC.md`.
-- OAuth Google/Facebook/X đã hoàn thiện ở backend + UI; cần điền client ID/secret thật theo `OAUTH_SETUP.md` để bật. X không trả email nên tài khoản X mới dùng email nội bộ `@oauth.usad.local`; chưa có luồng liên kết email bổ sung.
+- OAuth Google/Facebook/GitHub/Discord đã hoàn thiện ở backend + UI (đăng nhập, liên kết/hủy liên kết); cần điền client ID/secret thật theo `OAUTH_SETUP.md` để bật. Không còn email nội bộ `@oauth.usad.local`: nhà cung cấp phải trả email đã xác minh, nếu không sẽ báo `oauth_email_missing`.
 - Frontend không còn chế độ mô phỏng: khi API không phản hồi, người dùng thấy lỗi kết nối.
 - Workspace dùng Docker local trên cùng VPS; ảnh ext4 100 MiB có khoảng 95.8 MiB dung lượng
   khả dụng sau metadata filesystem. Container không có mạng và không chạy ứng dụng bên trong;

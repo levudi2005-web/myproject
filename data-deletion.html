@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Xóa dữ liệu cá nhân USaD: xóa tài khoản, hủy liên kết Google/Facebook/GitHub/Discord và xóa dữ liệu OAuth đã lưu.">
+  <title data-vi="Xóa dữ liệu cá nhân" data-en="Personal data deletion">Xóa dữ liệu cá nhân</title>
+  <meta name="theme-color" content="#2877f5">
+  <script src="js/theme-sync.js?v=2"></script>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="css/info.css?v=7">
+  <link rel="stylesheet" href="css/footer.css?v=5">
+  <link rel="stylesheet" href="css/consent.css?v=1">
+</head>
+<body data-dismiss-on-outside-click>
+  <div class="info-shell">
+    <header class="info-header">
+      <a class="info-brand" href="index.html" aria-label="USaD"><img src="logo and words.png?v=26" alt="USaD"></a>
+      <nav class="info-nav" aria-label="Điều hướng">
+        <a href="index.html"><span class="lang-vi">Trang chủ</span><span class="lang-en">Home</span></a>
+        <a href="privacy.html"><span class="lang-vi">Quyền riêng tư</span><span class="lang-en">Privacy</span></a>
+        <a href="cookies.html"><span class="lang-vi">Cookie</span><span class="lang-en">Cookies</span></a>
+      </nav>
+      <div class="info-controls">
+        <div class="info-language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
+          <button class="info-language-button is-selected" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="info-language-button" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="info-theme-switch" role="group" aria-label="Chế độ màu">
+          <button class="info-theme-button is-selected" type="button" data-theme="light" aria-label="Bật chế độ sáng" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lang-vi">Sáng</span><span class="lang-en">Light</span></button>
+          <button class="info-theme-button" type="button" data-theme="dark" aria-label="Bật chế độ tối" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"/></svg><span class="lang-vi">Tối</span><span class="lang-en">Dark</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="info-content">
+      <p class="info-eyebrow"><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></p>
+      <h1><span class="lang-vi">Xóa dữ liệu cá nhân</span><span class="lang-en">Personal data deletion</span></h1>
+      <p class="info-lead"><span class="lang-vi">Trang này là điểm truy cập chính thức để yêu cầu xóa tài khoản USaD, xóa dữ liệu cá nhân, hủy liên kết Google/Facebook/GitHub/Discord và xóa dữ liệu OAuth đã lưu. Phiên bản 2026-12-21, cập nhật 21/12/2026. Đây cũng là User Data Deletion URL được khai báo cho ứng dụng Facebook.</span><span class="lang-en">This page is the official entry point to request deletion of your USaD account, personal data, Google/Facebook/GitHub/Discord links and stored OAuth metadata. Version 2026-12-21, updated 21 December 2026. It also serves as the User Data Deletion URL declared for the Facebook app.</span></p>
+      <aside class="info-notice">
+        <strong><span class="lang-vi">Yêu cầu được xử lý thật, không phải biểu mẫu giả</span><span class="lang-en">Requests are genuinely processed, not a mock form</span></strong>
+        <p><span class="lang-vi">Hủy liên kết từng nhà cung cấp và yêu cầu xóa dữ liệu OAuth được xử lý ngay sau khi xác nhận tên đăng nhập. Yêu cầu xóa tài khoản/dữ liệu cá nhân được lưu trong cơ sở dữ liệu và quản trị viên xử lý bằng quy trình xóa thật (thu hồi phiên, xóa hồ sơ, thông tin đăng nhập, liên kết OAuth và workspace).</span><span class="lang-en">Provider unlinking and OAuth-data erasure are executed immediately after confirming your username. Account/personal-data deletion requests are stored in the database and processed by an administrator through a real erasure workflow (sessions revoked, profile, credentials, OAuth links and workspace erased).</span></p>
+      </aside>
+      <section class="info-section" id="deletion-panel-section">
+        <h2><span class="lang-vi">1. Yêu cầu khi đang đăng nhập</span><span class="lang-en">1. Request while signed in</span></h2>
+        <p id="deletion-login-prompt">
+          <span class="lang-vi">Vui lòng <a href="auth.html?next=%2Fdata-deletion.html">đăng nhập</a> để xác minh quyền sở hữu tài khoản. Nếu bạn không thể đăng nhập, xem mục 3 bên dưới.</span>
+          <span class="lang-en">Please <a href="auth.html?next=%2Fdata-deletion.html">sign in</a> so we can verify account ownership. If you cannot sign in, see section 3 below.</span>
+        </p>
+        <div id="deletion-panel" hidden>
+          <p class="form-feedback" id="deletion-session-status" role="status" aria-live="polite"></p>
+          <h3><span class="lang-vi">Hủy liên kết nhà cung cấp</span><span class="lang-en">Unlink a provider</span></h3>
+          <p><span class="lang-vi">Hủy liên kết sẽ vô hiệu hóa đăng nhập bằng nhà cung cấp đó nhưng giữ nguyên tài khoản USaD của bạn.</span><span class="lang-en">Unlinking disables sign-in with that provider while keeping your USaD account.</span></p>
+          <ul class="deletion-provider-list" id="deletion-linked-list"></ul>
+          <p class="form-feedback" id="deletion-linked-feedback" role="status" aria-live="polite"></p>
+          <h3><span class="lang-vi">Gửi yêu cầu xóa dữ liệu</span><span class="lang-en">Submit a deletion request</span></h3>
+          <form id="deletion-request-form" class="deletion-form" novalidate>
+            <label for="deletion-scope"><span class="lang-vi">Phạm vi yêu cầu</span><span class="lang-en">Request scope</span></label>
+            <select id="deletion-scope" name="scope" required>
+              <option value="account">Xóa tài khoản và toàn bộ dữ liệu cá nhân / Delete account and all personal data</option>
+              <option value="personal_data">Xóa dữ liệu cá nhân (vô hiệu hóa tài khoản) / Delete personal data (account disabled)</option>
+              <option value="oauth_data">Xóa dữ liệu OAuth đã lưu (hủy mọi liên kết) / Erase stored OAuth data (unlink every provider)</option>
+            </select>
+            <label for="deletion-confirm-username"><span class="lang-vi">Nhập đúng tên đăng nhập để xác nhận</span><span class="lang-en">Type your exact username to confirm</span></label>
+            <input id="deletion-confirm-username" name="confirmUsername" type="text" autocomplete="off" maxlength="32" required>
+            <label for="deletion-note"><span class="lang-vi">Ghi chú (không bắt buộc)</span><span class="lang-en">Note (optional)</span></label>
+            <textarea id="deletion-note" name="note" rows="3" maxlength="500"></textarea>
+            <button type="submit" class="usad-consent-btn usad-consent-btn-primary" id="deletion-submit">
+              <span class="lang-vi">Gửi yêu cầu</span><span class="lang-en">Submit request</span>
+            </button>
+            <p class="form-feedback" id="deletion-request-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <h3><span class="lang-vi">Các yêu cầu gần đây của bạn</span><span class="lang-en">Your recent requests</span></h3>
+          <ul id="deletion-request-list"></ul>
+          <p class="form-feedback" id="deletion-list-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">2. Hủy liên kết từng nhà cung cấp</span><span class="lang-en">2. Unlink each provider</span></h2>
+        <ul>
+          <li><span class="lang-vi"><strong>Google:</strong> đăng nhập USaD, dùng nút hủy liên kết Google ở mục 1 hoặc trong Không gian làm việc → Tài khoản liên kết. Bạn cũng có thể gỡ quyền truy cập USaD tại <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer" target="_blank">myaccount.google.com/permissions</a>.</span><span class="lang-en"><strong>Google:</strong> sign in to USaD and use the Google unlink button in section 1 or in Workspace → Linked accounts. You can also remove USaD access at <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer" target="_blank">myaccount.google.com/permissions</a>.</span></li>
+          <li><span class="lang-vi"><strong>Facebook:</strong> đăng nhập USaD, dùng nút hủy liên kết Facebook ở mục 1 hoặc gửi yêu cầu xóa dữ liệu OAuth; đồng thời có thể xóa ứng dụng USaD tại Facebook → Cài đặt &amp; quyền riêng tư → Ứng dụng và trang web.</span><span class="lang-en"><strong>Facebook:</strong> sign in to USaD and use the Facebook unlink button in section 1 or submit an OAuth-data erasure request; you can also remove the USaD app in Facebook → Settings &amp; privacy → Apps and websites.</span></li>
+          <li><span class="lang-vi"><strong>GitHub:</strong> đăng nhập USaD để hủy liên kết, hoặc thu hồi quyền của OAuth App USaD tại GitHub → Settings → Applications → Authorized OAuth Apps.</span><span class="lang-en"><strong>GitHub:</strong> sign in to USaD to unlink, or revoke the USaD OAuth App at GitHub → Settings → Applications → Authorized OAuth Apps.</span></li>
+          <li><span class="lang-vi"><strong>Discord:</strong> đăng nhập USaD để hủy liên kết, hoặc thu hồi quyền tại Discord → Settings → Authorized Apps.</span><span class="lang-en"><strong>Discord:</strong> sign in to USaD to unlink, or revoke access at Discord → Settings → Authorized Apps.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">3. Không thể đăng nhập?</span><span class="lang-en">3. Cannot sign in?</span></h2>
+        <p><span class="lang-vi">Gửi email từ địa chỉ đã đăng ký tới <a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a> hoặc gọi <a href="tel:+84829893181">0829893181</a> với tiêu đề “USaD Data Deletion”. Ghi rõ tên đăng nhập hoặc email tài khoản và nội dung yêu cầu. USaD sẽ xác minh quyền sở hữu trước khi thực hiện; không gửi mật khẩu, mã OTP hoặc token phiên.</span><span class="lang-en">Email us from your registered address at <a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a> or call <a href="tel:+84829893181">0829893181</a> with the subject “USaD Data Deletion”. Include your username or account email and what you want deleted. USaD verifies ownership before acting; never send passwords, OTP codes or session tokens.</span></p>
+      </section>
+
+      <section class="info-section">
+        <h2><span class="lang-vi">4. Sau khi yêu cầu được xử lý</span><span class="lang-en">4. Once a request is processed</span></h2>
+        <ul>
+          <li><span class="lang-vi">Yêu cầu <code>account</code> hoặc <code>personal_data</code> được quản trị viên xử lý: thu hồi và xóa phiên, thiết bị ghi nhớ, mã OTP đang chờ; xóa hồ sơ, thông tin đăng nhập, liên kết OAuth, thông báo, thống kê sử dụng; xóa IP và trình duyệt trong nhật ký đăng nhập; xóa workspace Docker và tệp; vô hiệu hóa tài khoản và thay tên/email bằng giá trị giả định danh.</span><span class="lang-en">An <code>account</code> or <code>personal_data</code> request is processed by an administrator: sessions, remembered devices and pending OTPs are revoked and deleted; profile, credentials, OAuth links, notifications and usage statistics are erased; IP and browser data in login events is cleared; the Docker workspace and files are purged; the account is disabled and username/email replaced with pseudonymous values.</span></li>
+          <li><span class="lang-vi">Yêu cầu <code>oauth_data</code> được xử lý ngay: xóa mọi liên kết OAuth và trường hồ sơ nhà cung cấp (email, username, avatar). Nếu tài khoản chưa có mật khẩu riêng, hệ thống yêu cầu đặt mật khẩu trước để tránh mất quyền truy cập.</span><span class="lang-en">An <code>oauth_data</code> request runs immediately: every OAuth link and provider profile field (email, username, avatar) is erased. If the account has no local password yet, you must set one first to avoid losing access.</span></li>
+          <li><span class="lang-vi">Nhật ký kiểm toán bất biến và lịch sử đồng ý được giữ lại ở dạng giả định danh (không còn liên kết trực tiếp tới tên/email) để chứng minh tính toàn vẹn và nghĩa vụ pháp lý; bản sao lưu vận hành có thể còn dữ liệu trong chu kỳ sao lưu và sẽ được ghi đè theo lịch của chủ dự án.</span><span class="lang-en">The immutable audit ledger and consent history are retained in pseudonymous form (no longer directly tied to your name/email) to preserve integrity and legal evidence; operational backups may still contain data until overwritten per the project owner's backup schedule.</span></li>
+          <li><span class="lang-vi">Yêu cầu đang chờ có thể bị từ chối nếu không xác minh được quyền sở hữu hoặc còn nghĩa vụ pháp lý; khi đó bạn nhận được lý do trong danh sách yêu cầu và qua email liên hệ.</span><span class="lang-en">A pending request may be rejected if ownership cannot be verified or a legal obligation applies; you will see the reason in the request list and through the contact channel.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">5. Cơ sở pháp lý và giới hạn</span><span class="lang-en">5. Legal basis and limits</span></h2>
+        <p><span class="lang-vi">Quy trình này vận hành theo nguyên tắc của Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP về quyền xóa dữ liệu và rút lại sự đồng ý. Trang không tuyên bố USaD đã được chứng nhận tuân thủ; các điểm cần chủ dự án hoặc luật sư xác nhận được liệt kê trong <a href="privacy.html">Chính sách quyền riêng tư</a>.</span><span class="lang-en">This workflow follows the principles of Personal Data Protection Law No. 91/2025/QH15 and Decree 356/2025/NĐ-CP on erasure and consent withdrawal. This page does not claim USaD is certified compliant; items for the project owner or legal counsel to confirm are listed in the <a href="privacy.html">Privacy Policy</a>.</span></p>
+      </section>
+    </main>
+  </div>
+  <script src="js/consent.js?v=2" defer></script>
+  <script src="js/footer.js?v=1" defer></script>
+  <script src="js/info.js?v=4" defer></script>
+  <script src="js/data-deletion.js?v=1" defer></script>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <a class="footer-brand" href="index.html" aria-label="USaD - Trang chủ">
+            <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
+          </a>
+          <p class="footer-description"><span class="lang-vi">USaD là không gian làm việc sáng tạo, hỗ trợ người dùng xây dựng, quản lý và phát triển các dự án công nghệ, dữ liệu và sơ đồ trong một môi trường thống nhất.</span><span class="lang-en">USaD is a creative workspace that helps people build, manage and grow technology, data and diagram projects in one unified environment.</span></p>
+          <p class="footer-meta">
+            <span class="footer-version"><span class="lang-vi">Phiên bản</span><span class="lang-en">Version</span> <strong>v1.5.0</strong></span>
+            <span class="footer-secure" data-footer-secure hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-7A1.5 1.5 0 0 1 5.5 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="lang-vi">Kết nối HTTPS đã mã hóa</span><span class="lang-en">Encrypted HTTPS connection</span>
+            </span>
+          </p>
+        </div>
+        <nav class="footer-columns" aria-label="Liên kết cuối trang">
+          <section class="footer-group">
+            <h2><span class="lang-vi">Giới thiệu</span><span class="lang-en">About</span></h2>
+            <ul>
+              <li><a href="about.html"><span class="lang-vi">Giới thiệu USaD</span><span class="lang-en">About USaD</span></a></li>
+              <li><a href="index.html#features"><span class="lang-vi">Tính năng</span><span class="lang-en">Features</span></a></li>
+              <li><a href="index.html#tools"><span class="lang-vi">Công cụ</span><span class="lang-en">Tools</span></a></li>
+              <li><a href="support.html#guide"><span class="lang-vi">Hướng dẫn sử dụng</span><span class="lang-en">User guide</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Cập nhật phiên bản</span><span class="lang-en">Release updates</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></h2>
+            <ul>
+              <li><a href="terms.html"><span class="lang-vi">Điều khoản sử dụng</span><span class="lang-en">Terms of service</span></a></li>
+              <li><a href="privacy.html"><span class="lang-vi">Chính sách quyền riêng tư</span><span class="lang-en">Privacy policy</span></a></li>
+              <li><a href="cookies.html"><span class="lang-vi">Chính sách Cookie</span><span class="lang-en">Cookie policy</span></a></li>
+              <li><a href="security-policy.html"><span class="lang-vi">Chính sách Session và bảo mật</span><span class="lang-en">Session &amp; security policy</span></a></li>
+              <li><a href="data-deletion.html"><span class="lang-vi">Xóa dữ liệu cá nhân</span><span class="lang-en">Personal data deletion</span></a></li>
+              <li><button type="button" class="footer-link-button" data-consent-open><span class="lang-vi">Quản lý sự đồng ý</span><span class="lang-en">Manage consent</span></button></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Thông báo</span><span class="lang-en">Notices</span></h2>
+            <ul>
+              <li><a href="notifications.html#system"><span class="lang-vi">Thông báo hệ thống</span><span class="lang-en">System notices</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Lịch sử cập nhật</span><span class="lang-en">Release history</span></a></li>
+              <li><a href="notifications.html#policy"><span class="lang-vi">Thay đổi chính sách</span><span class="lang-en">Policy changes</span></a></li>
+              <li><a href="notifications.html#status"><span class="lang-vi">Tình trạng dịch vụ</span><span class="lang-en">Service status</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group footer-contact">
+            <h2><span class="lang-vi">Hỗ trợ &amp; liên hệ</span><span class="lang-en">Support &amp; contact</span></h2>
+            <ul>
+              <li><a href="tel:+84829893181">0829893181</a></li>
+              <li><a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a></li>
+              <li><a href="https://usad.duckdns.org" rel="noopener">usad.duckdns.org</a></li>
+              <li><button type="button" class="footer-link-button" data-footer-copy><span class="lang-vi">Sao chép thông tin liên hệ</span><span class="lang-en">Copy contact details</span></button></li>
+            </ul>
+            <p class="footer-copy-feedback" data-footer-copy-feedback role="status" aria-live="polite"></p>
+          </section>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a class="footer-brand footer-brand-small" href="index.html" aria-label="USaD - Trang chủ">
+          <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
+        </a>
+        <p class="footer-copyright">© <span data-footer-year>2026</span> USaD. <span class="lang-vi">Mọi quyền được bảo lưu.</span><span class="lang-en">All rights reserved.</span></p>
+        <nav class="footer-legal-links" aria-label="Liên kết pháp lý nhanh">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <button type="button" class="footer-link-button" data-consent-open>Cookie Preferences</button>
+        </nav>
+        <span class="footer-language" data-footer-language>Tiếng Việt</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+

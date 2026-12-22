@@ -31,37 +31,73 @@ const OAUTH_PROVIDER_DEFAULTS = Object.freeze({
     authorizeUrl: "https://accounts.google.com/o/oauth2/v2/auth",
     tokenUrl: "https://oauth2.googleapis.com/token",
     userInfoUrl: "https://openidconnect.googleapis.com/v1/userinfo",
+    jwksUrl: "https://www.googleapis.com/oauth2/v3/certs",
+    issuer: "https://accounts.google.com",
     scopes: "openid email profile",
-    pkce: true
+    pkce: true,
+    oidc: true
   },
   facebook: {
     label: "Facebook",
     authorizeUrl: "https://www.facebook.com/GRAPH_VERSION/dialog/oauth",
     tokenUrl: "https://graph.facebook.com/GRAPH_VERSION/oauth/access_token",
     userInfoUrl: "https://graph.facebook.com/GRAPH_VERSION/me",
+    tokenDebugUrl: "https://graph.facebook.com/GRAPH_VERSION/debug_token",
     scopes: "email,public_profile",
-    pkce: false
+    pkce: false,
+    oidc: false
   },
-  x: {
-    label: "X",
-    authorizeUrl: "https://x.com/i/oauth2/authorize",
-    tokenUrl: "https://api.x.com/2/oauth2/token",
-    userInfoUrl: "https://api.x.com/2/users/me",
-    scopes: "users.read",
-    pkce: true
+  github: {
+    label: "GitHub",
+    authorizeUrl: "https://github.com/login/oauth/authorize",
+    tokenUrl: "https://github.com/login/oauth/access_token",
+    userInfoUrl: "https://api.github.com/user",
+    emailUrl: "https://api.github.com/user/emails",
+    scopes: "read:user user:email",
+    pkce: false,
+    oidc: false
+  },
+  discord: {
+    label: "Discord",
+    authorizeUrl: "https://discord.com/api/oauth2/authorize",
+    tokenUrl: "https://discord.com/api/oauth2/token",
+    userInfoUrl: "https://discord.com/api/users/@me",
+    scopes: "identify email",
+    pkce: true,
+    oidc: false
   }
 });
 
+// Provider-native credential names (documented in OAUTH_SETUP.md
+// and .env.example) take precedence; the older USAD_OAUTH_<PROVIDER>_* names
+// stay supported so existing deployments keep working.
+const OAUTH_ENV_ALIASES = Object.freeze({
+  google: { clientId: "GOOGLE_CLIENT_ID", clientSecret: "GOOGLE_CLIENT_SECRET" },
+  facebook: { clientId: "FACEBOOK_APP_ID", clientSecret: "FACEBOOK_APP_SECRET" },
+  github: { clientId: "GITHUB_CLIENT_ID", clientSecret: "GITHUB_CLIENT_SECRET" },
+  discord: { clientId: "DISCORD_CLIENT_ID", clientSecret: "DISCORD_CLIENT_SECRET" }
+});
+
+function readEnvValue(names) {
+  for (const name of names) {
+    if (!name) continue;
+    const value = String(process.env[name] ?? "").trim();
+    if (value) return value;
+  }
+  return "";
+}
+
 function buildOAuthProviders(publicBaseUrl) {
   const providers = {};
-  const graphVersion = String(process.env.USAD_OAUTH_FACEBOOK_GRAPH_VERSION || "v23.0").trim() || "v23.0";
+  const graphVersion =
+    readEnvValue(["USAD_OAUTH_FACEBOOK_GRAPH_VERSION", "FACEBOOK_GRAPH_VERSION"]) || "v23.0";
   for (const [id, defaults] of Object.entries(OAUTH_PROVIDER_DEFAULTS)) {
     const prefix = `USAD_OAUTH_${id.toUpperCase()}`;
-    const clientId = String(process.env[`${prefix}_CLIENT_ID`] || "").trim();
-    const clientSecret = String(process.env[`${prefix}_CLIENT_SECRET`] || "").trim();
-    const redirectUri = String(
-      process.env[`${prefix}_REDIRECT_URI`] || `${publicBaseUrl}/api/auth/oauth/${id}/callback`
-    ).trim();
+    const aliases = OAUTH_ENV_ALIASES[id] || {};
+    const clientId = readEnvValue([aliases.clientId, `${prefix}_CLIENT_ID`]);
+    const clientSecret = readEnvValue([aliases.clientSecret, `${prefix}_CLIENT_SECRET`]);
+    const redirectUri =
+      readEnvValue([`${prefix}_REDIRECT_URI`]) || `${publicBaseUrl}/api/auth/oauth/${id}/callback`;
     const withVersion = (url) => url.replace(/GRAPH_VERSION/g, graphVersion);
     providers[id] = {
       id,
@@ -70,14 +106,19 @@ function buildOAuthProviders(publicBaseUrl) {
       clientId,
       clientSecret,
       redirectUri,
-      scopes: String(process.env[`${prefix}_SCOPES`] || defaults.scopes).trim(),
-      authorizeUrl: String(
-        process.env[`${prefix}_AUTHORIZE_URL`] || withVersion(defaults.authorizeUrl)
-      ).trim(),
-      tokenUrl: String(process.env[`${prefix}_TOKEN_URL`] || withVersion(defaults.tokenUrl)).trim(),
-      userInfoUrl: String(
-        process.env[`${prefix}_USERINFO_URL`] || withVersion(defaults.userInfoUrl)
-      ).trim(),
+      scopes: readEnvValue([`${prefix}_SCOPES`]) || defaults.scopes,
+      authorizeUrl: readEnvValue([`${prefix}_AUTHORIZE_URL`]) || withVersion(defaults.authorizeUrl),
+      tokenUrl: readEnvValue([`${prefix}_TOKEN_URL`]) || withVersion(defaults.tokenUrl),
+      userInfoUrl: readEnvValue([`${prefix}_USERINFO_URL`]) || withVersion(defaults.userInfoUrl),
+      emailUrl: defaults.emailUrl
+        ? readEnvValue([`${prefix}_EMAIL_URL`]) || defaults.emailUrl
+        : null,
+      tokenDebugUrl: defaults.tokenDebugUrl
+        ? readEnvValue([`${prefix}_TOKEN_DEBUG_URL`]) || withVersion(defaults.tokenDebugUrl)
+        : null,
+      jwksUrl: defaults.jwksUrl ? readEnvValue([`${prefix}_JWKS_URL`]) || defaults.jwksUrl : null,
+      issuer: defaults.issuer || null,
+      oidc: Boolean(defaults.oidc),
       pkce: defaults.pkce
     };
   }
@@ -119,7 +160,9 @@ const config = {
     bcryptCost: toInteger(process.env.USAD_BCRYPT_COST, 12),
     cookieSecure: process.env.USAD_COOKIE_SECURE !== "0",
     sessionCookieName: "usad_session",
-    deviceCookieName: "usad_device"
+    deviceCookieName: "usad_device",
+    // Rotating refresh token cookie; only sent to /api/auth/* endpoints.
+    refreshCookieName: "usad_refresh"
   },
   otp: {
     ttlSeconds: 300,
@@ -132,6 +175,25 @@ const config = {
   session: {
     ttlSeconds: 12 * 60 * 60,
     rememberTtlSeconds: 30 * 24 * 60 * 60
+  },
+  mail: {
+    // Outgoing transactional mail (verification OTP, password reset OTP).
+    // There is no bundled mail server: delivery only works once an operator
+    // provides SMTP settings. When unset, the API answers 503
+    // `email_delivery_unavailable` instead of pretending a mail was sent.
+    host: (process.env.USAD_SMTP_HOST || "").trim(),
+    port: toInteger(process.env.USAD_SMTP_PORT, 587),
+    secure: process.env.USAD_SMTP_SECURE === "1" || (process.env.USAD_SMTP_SECURE !== "0" && toInteger(process.env.USAD_SMTP_PORT, 587) === 465),
+    starttls: process.env.USAD_SMTP_STARTTLS !== "0",
+    user: (process.env.USAD_SMTP_USER || "").trim(),
+    password: process.env.USAD_SMTP_PASSWORD || "",
+    from: (process.env.USAD_MAIL_FROM || "").trim(),
+    fromName: (process.env.USAD_MAIL_FROM_NAME || "USaD").trim(),
+    timeoutMs: toInteger(process.env.USAD_SMTP_TIMEOUT_MS, 10000),
+    // Never send SMTP credentials or message bodies over a plaintext socket
+    // unless this is explicitly enabled for a local test relay.
+    allowInsecure: process.env.USAD_SMTP_ALLOW_INSECURE === "1",
+    rejectUnauthorized: process.env.USAD_SMTP_REJECT_UNAUTHORIZED !== "0"
   },
   admin: {
     sessionCookieName: "usad_admin_session",
@@ -147,6 +209,10 @@ const config = {
     stateCookieName: "usad_oauth_state",
     stateTtlSeconds: toInteger(process.env.USAD_OAUTH_STATE_TTL_SECONDS, 600),
     providers: buildOAuthProviders(publicBaseUrl)
+  },
+  consent: {
+    // Must match POLICY_VERSION in js/consent.js and the legal pages version.
+    policyVersion: process.env.USAD_POLICY_VERSION || "2026-12-21"
   },
   workspace: {
     // Every non-admin account receives an isolated Docker workspace with an

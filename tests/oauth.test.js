@@ -28,7 +28,7 @@ function enableProvider(id, overrides = {}) {
 
 test("public OAuth providers expose only id, label and enabled state", () => {
   const publicProviders = oauthService.getPublicProviders();
-  assert.deepEqual(Object.keys(publicProviders).sort(), ["facebook", "google", "x"]);
+  assert.deepEqual(Object.keys(publicProviders).sort(), ["discord", "facebook", "github", "google"]);
   for (const provider of Object.values(publicProviders)) {
     assert.deepEqual(Object.keys(provider).sort(), ["enabled", "id", "label"]);
     assert.equal(JSON.stringify(provider).includes("secret"), false);
@@ -83,7 +83,8 @@ test("next path is restricted to same-origin application routes", () => {
 test("authorize URLs include provider-specific scopes and PKCE only where supported", () => {
   const restoreGoogle = enableProvider("google");
   const restoreFacebook = enableProvider("facebook");
-  const restoreX = enableProvider("x");
+  const restoreGithub = enableProvider("github");
+  const restoreDiscord = enableProvider("discord");
   try {
     const googleStart = oauthService.start("google", { next: "/workspace.html" });
     const googleUrl = new URL(googleStart.url);
@@ -93,6 +94,7 @@ test("authorize URLs include provider-specific scopes and PKCE only where suppor
     assert.equal(googleUrl.searchParams.get("code_challenge_method"), "S256");
     assert.ok(googleUrl.searchParams.get("code_challenge"));
     assert.equal(googleUrl.searchParams.get("state").length >= 20, true);
+    assert.ok(googleUrl.searchParams.get("nonce"));
     assert.ok(oauthService.verifyStateToken(googleStart.cookieValue));
 
     const facebookStart = oauthService.start("facebook", { next: "/workspace.html" });
@@ -101,15 +103,43 @@ test("authorize URLs include provider-specific scopes and PKCE only where suppor
     assert.equal(facebookUrl.searchParams.get("scope"), "email,public_profile");
     assert.equal(facebookUrl.searchParams.has("code_challenge"), false);
 
-    const xStart = oauthService.start("x", { next: "/workspace.html" });
-    const xUrl = new URL(xStart.url);
-    assert.equal(xUrl.hostname, "x.com");
-    assert.equal(xUrl.searchParams.get("code_challenge_method"), "S256");
-    assert.equal(xUrl.searchParams.get("scope"), "users.read");
+    const githubStart = oauthService.start("github", { next: "/workspace.html" });
+    const githubUrl = new URL(githubStart.url);
+    assert.equal(githubUrl.hostname, "github.com");
+    assert.equal(githubUrl.searchParams.get("scope"), "read:user user:email");
+    assert.equal(githubUrl.searchParams.has("code_challenge"), false);
+
+    const discordStart = oauthService.start("discord", { next: "/workspace.html" });
+    const discordUrl = new URL(discordStart.url);
+    assert.equal(discordUrl.hostname, "discord.com");
+    assert.equal(discordUrl.searchParams.get("scope"), "identify email");
+    assert.equal(discordUrl.searchParams.get("code_challenge_method"), "S256");
+    assert.ok(discordUrl.searchParams.get("code_challenge"));
   } finally {
     restoreGoogle();
     restoreFacebook();
-    restoreX();
+    restoreGithub();
+    restoreDiscord();
+  }
+});
+
+test("link state binds the signed-in user and session token hash", () => {
+  const restoreGoogle = enableProvider("google");
+  try {
+    const sessionHash = crypto.createHash("sha256").update("session-token-value-1234567890").digest("hex");
+    const linkStart = oauthService.start("google", {
+      next: "/workspace.html",
+      link: { userId: 42, sessionTokenHash: sessionHash }
+    });
+    const payload = oauthService.verifyStateToken(linkStart.cookieValue);
+    assert.equal(payload.c, "link");
+    assert.equal(payload.u, 42);
+    assert.equal(payload.sh, sessionHash);
+    const loginPayload = oauthService.verifyStateToken(oauthService.start("google", {}).cookieValue);
+    assert.equal(loginPayload.c, "login");
+    assert.equal(loginPayload.u, undefined);
+  } finally {
+    restoreGoogle();
   }
 });
 
@@ -156,14 +186,22 @@ test("disabled providers cannot start and callback rejects invalid state before 
 test("auth UI wires provider buttons and OAuth endpoints; docs and env example exist", () => {
   const authHtml = fs.readFileSync(path.join(projectRoot, "auth.html"), "utf8");
   const authJs = fs.readFileSync(path.join(projectRoot, "js/github-auth.js"), "utf8");
+  const workspaceJs = fs.readFileSync(path.join(projectRoot, "js/workspace.js"), "utf8");
   const serverIndex = fs.readFileSync(path.join(projectRoot, "server/index.js"), "utf8");
-  for (const provider of ["google", "facebook", "x"]) {
+  for (const provider of ["google", "facebook", "github", "discord"]) {
     assert.match(authHtml, new RegExp(`data-provider="${provider}"`));
   }
+  assert.equal(authHtml.includes('data-provider="x"'), false);
   assert.match(authJs, /\/auth\/oauth\/providers/);
   assert.match(authJs, /\/api\/auth\/oauth\/\$\{encodeURIComponent\(provider\)\}\/start/);
+  assert.match(workspaceJs, /\/auth\/linked-accounts/);
+  assert.match(workspaceJs, /\/auth\/oauth\/\$\{encodeURIComponent\(provider\.id\)\}\/link/);
   assert.match(serverIndex, /\/api\/auth\/oauth\/providers/);
   assert.match(serverIndex, /\/api\/auth\/oauth\/\$\{provider\}\/callback/);
-  assert.ok(fs.existsSync(path.join(projectRoot, "server/OAUTH_SETUP.md")));
+  assert.match(serverIndex, /\/api\/auth\/linked-accounts/);
+  assert.ok(fs.existsSync(path.join(projectRoot, "OAUTH_SETUP.md")));
   assert.ok(fs.existsSync(path.join(projectRoot, "server/.env.example")));
+  const setup = fs.readFileSync(path.join(projectRoot, "OAUTH_SETUP.md"), "utf8");
+  assert.doesNotMatch(setup, /auto-link to an existing USaD account/);
+  assert.match(setup, /never merged or linked automatically/i);
 });

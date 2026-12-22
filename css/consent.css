@@ -1,0 +1,155 @@
+/* USaD Consent Center — cookie banner and preferences dialog. */
+@import url("usad.css?v=3");
+
+.usad-consent-banner {
+  position: fixed;
+  z-index: 120;
+  left: 50%;
+  bottom: 18px;
+  width: min(calc(100% - 24px), 1080px);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  transform: translateX(-50%);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+
+.usad-consent-copy { flex: 1 1 420px; min-width: 0; }
+.usad-consent-copy strong { display: block; font-size: 15px; font-weight: 780; margin-bottom: 4px; }
+.usad-consent-copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.usad-consent-copy a { color: var(--brand); font-weight: 700; }
+
+.usad-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.usad-consent-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.usad-consent-btn:hover { border-color: var(--brand); color: var(--brand); }
+.usad-consent-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.usad-consent-btn-primary {
+  border-color: transparent;
+  background: var(--brand);
+  color: #ffffff;
+}
+.usad-consent-btn-primary:hover { background: var(--brand-dark); color: #ffffff; }
+
+.usad-consent-overlay {
+  position: fixed;
+  z-index: 130;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(6, 12, 25, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.usad-consent-dialog {
+  width: min(100%, 620px);
+  max-height: min(88vh, 760px);
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+
+.usad-consent-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.usad-consent-head h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.usad-consent-close {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+.usad-consent-close:hover { color: var(--brand); border-color: var(--brand); }
+
+.usad-consent-dialog > p { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.usad-consent-dialog a { color: var(--brand); font-weight: 700; }
+
+.usad-consent-categories { display: grid; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
+
+.usad-consent-category {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.usad-consent-category input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--brand);
+  flex: 0 0 18px;
+}
+
+.usad-consent-category strong { display: block; font-size: 14px; font-weight: 760; }
+.usad-consent-category span { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+.usad-consent-category em {
+  display: inline-block;
+  margin-top: 5px;
+  color: var(--brand-dark);
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 700;
+}
+:root[data-theme="dark"] .usad-consent-category em { color: var(--brand); }
+
+.usad-consent-meta { margin: 0 0 14px; color: var(--muted); font-size: 11.5px; line-height: 1.55; }
+.usad-consent-meta code { font-size: 11px; }
+
+.usad-consent-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+@media (max-width: 720px) {
+  .usad-consent-banner { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; bottom: 10px; }
+  .usad-consent-actions { justify-content: stretch; }
+  .usad-consent-actions .usad-consent-btn { flex: 1 1 130px; }
+  .usad-consent-dialog { padding: 18px; }
+  .usad-consent-dialog-actions .usad-consent-btn { flex: 1 1 130px; }
+}

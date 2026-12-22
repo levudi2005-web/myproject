@@ -15,9 +15,12 @@ const auditService = require("./audit-service");
 const mfaService = require("./mfa-service");
 const notificationService = require("./notification-service");
 const oauthService = require("./oauth-service");
+const { sha256Hex } = require("./security");
 const presenceService = require("./presence-service");
 const securityEventService = require("./security-event-service");
 const adminCardService = require("./admin-card-service");
+const consentService = require("./consent-service");
+const accountDeletionService = require("./account-deletion-service");
 
 const MAX_BODY_BYTES = 64 * 1024;
 const loginLimiter = new RateLimiter({ windowMs: 15 * 60 * 1000, max: 20 });
@@ -27,6 +30,11 @@ const otpLimiter = new RateLimiter({ windowMs: 15 * 60 * 1000, max: 40 });
 const adminLoginLimiter = new RateLimiter({ windowMs: 15 * 60 * 1000, max: 8 });
 const mfaLimiter = new RateLimiter({ windowMs: 15 * 60 * 1000, max: 20 });
 const oauthLimiter = new RateLimiter({ windowMs: 15 * 60 * 1000, max: 60 });
+const consentLimiter = new RateLimiter({ windowMs: 15 * 60 * 1000, max: 90 });
+const deletionLimiter = new RateLimiter({ windowMs: 60 * 60 * 1000, max: 20 });
+// Session hygiene: token refresh, password change and session management.
+const refreshLimiter = new RateLimiter({ windowMs: 15 * 60 * 1000, max: 120 });
+const accountSecurityLimiter = new RateLimiter({ windowMs: 15 * 60 * 1000, max: 30 });
 
 function sendJson(response, status, payload, headers = {}) {
   response.writeHead(status, {
@@ -331,6 +339,13 @@ async function handleLogin(request, response) {
       buildCookie(config.security.deviceCookieName, result.deviceToken, result.expiresInSeconds)
     );
   }
+  if (result.refreshToken) {
+    cookies.push(
+      buildCookie(config.security.refreshCookieName, result.refreshToken, result.expiresInSeconds, {
+        path: "/api/auth"
+      })
+    );
+  }
   sendJson(
     response,
     200,
@@ -364,9 +379,158 @@ async function handleLogout(request, response) {
     {
       "Set-Cookie": [
         clearCookie(config.security.sessionCookieName),
-        clearCookie(config.security.deviceCookieName)
+        clearCookie(config.security.deviceCookieName),
+        clearCookie(config.security.refreshCookieName, { path: "/api/auth" })
       ]
     }
+  );
+}
+
+async function handleRefreshToken(request, response) {
+  const ip = clientIp(request);
+  enforceLimit(
+    refreshLimiter,
+    `refresh:${ip}`,
+    "Quá nhiều yêu cầu gia hạn phiên. Vui lòng thử lại sau.",
+    { eventCode: "refresh_rate_limited", route: "/api/auth/token/refresh", ip }
+  );
+  const cookies = parseCookies(request.headers.cookie);
+  const body = await readJsonBody(request);
+  const refreshToken =
+    cookies[config.security.refreshCookieName] ||
+    (typeof body.refreshToken === "string" ? body.refreshToken : "");
+  try {
+    const result = await authService.rotateRefreshToken({
+      refreshToken,
+      ip,
+      userAgent: requestUserAgent(request) || "",
+      requestId: currentRequestId(request)
+    });
+    sendJson(
+      response,
+      200,
+      {
+        status: "refreshed",
+        expiresInSeconds: result.expiresInSeconds,
+        user: result.user
+      },
+      {
+        "Set-Cookie": [
+          buildCookie(
+            config.security.sessionCookieName,
+            result.sessionToken,
+            result.expiresInSeconds
+          ),
+          buildCookie(
+            config.security.refreshCookieName,
+            result.refreshToken,
+            result.expiresInSeconds,
+            { path: "/api/auth" }
+          )
+        ]
+      }
+    );
+  } catch (error) {
+    if (error instanceof ServiceError && error.status === 401) {
+      // Dead or stolen token: drop the browser credentials so the client
+      // falls back to the login screen.
+      sendJson(
+        response,
+        401,
+        { error: error.code, message: error.message },
+        {
+          "Set-Cookie": [
+            clearCookie(config.security.sessionCookieName),
+            clearCookie(config.security.refreshCookieName, { path: "/api/auth" })
+          ]
+        }
+      );
+      return;
+    }
+    throw error;
+  }
+}
+
+async function handleChangePassword(request, response) {
+  const ip = clientIp(request);
+  const user = await requireSessionUser(request);
+  enforceLimit(
+    accountSecurityLimiter,
+    `change-password:${user.userId}`,
+    "Quá nhiều yêu cầu thay đổi mật khẩu. Vui lòng thử lại sau.",
+    { eventCode: "change_password_rate_limited", route: "/api/auth/password/change", ip }
+  );
+  const body = await readJsonBody(request);
+  const result = await authService.changePassword({
+    userId: user.userId,
+    currentSessionId: user.sessionId,
+    currentPassword: body.currentPassword,
+    newPassword: body.newPassword,
+    ip,
+    userAgent: requestUserAgent(request) || "",
+    requestId: currentRequestId(request)
+  });
+  sendJson(response, 200, result);
+}
+
+async function handleSessionList(request, response) {
+  const user = await requireSessionUser(request);
+  const result = await authService.listSessions({
+    userId: user.userId,
+    currentSessionId: user.sessionId
+  });
+  sendJson(response, 200, result);
+}
+
+async function handleSessionRevoke(request, response) {
+  const ip = clientIp(request);
+  const user = await requireSessionUser(request);
+  const body = await readJsonBody(request);
+  const result = await authService.revokeSession({
+    userId: user.userId,
+    sessionId: body.sessionId,
+    ip,
+    requestId: currentRequestId(request)
+  });
+  const revokedCurrent = Number(body.sessionId) === Number(user.sessionId);
+  sendJson(
+    response,
+    200,
+    result,
+    revokedCurrent
+      ? {
+          "Set-Cookie": [
+            clearCookie(config.security.sessionCookieName),
+            clearCookie(config.security.refreshCookieName, { path: "/api/auth" })
+          ]
+        }
+      : {}
+  );
+}
+
+async function handleLogoutAll(request, response) {
+  const ip = clientIp(request);
+  const user = await requireSessionUser(request);
+  const body = await readJsonBody(request);
+  const keepCurrent = body.keepCurrent === true;
+  const result = await authService.logoutAll({
+    userId: user.userId,
+    keepSessionId: keepCurrent ? user.sessionId : null,
+    ip,
+    requestId: currentRequestId(request)
+  });
+  sendJson(
+    response,
+    200,
+    result,
+    keepCurrent
+      ? {}
+      : {
+          "Set-Cookie": [
+            clearCookie(config.security.sessionCookieName),
+            clearCookie(config.security.refreshCookieName, { path: "/api/auth" })
+          ]
+        }
   );
 }
 
@@ -416,11 +580,30 @@ async function handlePasswordReset(request, response) {
 }
 
 // ---------------------------------------------------------------------------
-// Social sign-in (OAuth 2.0 / OpenID Connect): Google, Facebook and X
+// Social sign-in (OAuth 2.0 / OpenID Connect): Google, Facebook, GitHub, Discord
 // ---------------------------------------------------------------------------
 
 async function handleOAuthProviders(request, response) {
   sendJson(response, 200, { providers: oauthService.getPublicProviders() });
+}
+
+async function resolveOAuthSessionUser(request) {
+  const cookies = parseCookies(request.headers.cookie);
+  const sessionToken = cookies[config.security.sessionCookieName] || "";
+  if (sessionToken.length < 20) return null;
+  try {
+    return await authService.getSession(sessionToken, "user");
+  } catch {
+    return null;
+  }
+}
+
+function buildOAuthRedirect(next, params = {}) {
+  const url = new URL(next, "https://usad.local");
+  for (const [key, value] of Object.entries(params)) {
+    if (value) url.searchParams.set(key, value);
+  }
+  return `${url.pathname}${url.search}${url.hash}`;
 }
 
 function buildOAuthStateCookie(value, maxAgeSeconds) {
@@ -458,6 +641,17 @@ function oauthCallbackHandler(providerId) {
     enforceLimit(oauthLimiter, `oauth-callback:${ip}`, "Quá nhiều yêu cầu đăng nhập xã hội. Vui lòng thử lại sau.");
     const cookies = parseCookies(request.headers.cookie);
     const stateCookie = cookies[config.oauth.stateCookieName];
+    const sessionToken = cookies[config.security.sessionCookieName] || "";
+    const sessionUser = await resolveOAuthSessionUser(request);
+    const sessionUserId = sessionUser ? Number(sessionUser.userId) : null;
+    const callbackContext = {
+      stateCookie,
+      sessionToken,
+      sessionUserId,
+      ip,
+      userAgent: requestUserAgent(request),
+      requestId: currentRequestId(request)
+    };
     try {
       const result = await oauthService.handleCallback(
         providerId,
@@ -467,19 +661,37 @@ function oauthCallbackHandler(providerId) {
           error: queryParam(request, "error"),
           error_description: queryParam(request, "error_description")
         },
-        {
-          stateCookie,
-          ip,
-          userAgent: requestUserAgent(request),
-          requestId: currentRequestId(request)
-        }
+        callbackContext
       );
+      if (result.mode === "link") {
+        // Linking keeps the current session; only the OAuth state cookie is cleared.
+        response.writeHead(302, {
+          ...securityHeaders(),
+          Location: buildOAuthRedirect(result.next, {
+            oauth_linked: result.alreadyLinked ? "refreshed" : result.provider
+          }),
+          "Set-Cookie": clearOAuthStateCookie(),
+          "Cache-Control": "no-store"
+        });
+        response.end();
+        return;
+      }
       response.writeHead(302, {
         ...securityHeaders(),
         Location: result.next,
         "Set-Cookie": [
           clearOAuthStateCookie(),
-          buildCookie(config.security.sessionCookieName, result.sessionToken, result.expiresInSeconds)
+          buildCookie(config.security.sessionCookieName, result.sessionToken, result.expiresInSeconds),
+          ...(result.refreshToken
+            ? [
+                buildCookie(
+                  config.security.refreshCookieName,
+                  result.refreshToken,
+                  result.expiresInSeconds,
+                  { path: "/api/auth" }
+                )
+              ]
+            : [])
         ],
         "Cache-Control": "no-store"
       });
@@ -489,14 +701,78 @@ function oauthCallbackHandler(providerId) {
         console.error("[usad-backend] OAuth callback error:", error);
       }
       const code = error instanceof ServiceError ? error.code : "oauth_failed";
+      const location = sessionUserId
+        ? buildOAuthRedirect("/workspace.html", { oauth_error: code })
+        : `/auth.html?oauth_error=${encodeURIComponent(code)}`;
       response.writeHead(302, {
         ...securityHeaders(),
-        Location: `/auth.html?oauth_error=${encodeURIComponent(code)}`,
+        Location: location,
         "Set-Cookie": clearOAuthStateCookie(),
         "Cache-Control": "no-store"
       });
       response.end();
     }
+  };
+}
+
+function oauthLinkStartHandler(providerId) {
+  return async (request, response) => {
+    const ip = clientIp(request);
+    enforceLimit(
+      oauthLimiter,
+      `oauth-link:${ip}`,
+      "Quá nhiều yêu cầu liên kết tài khoản. Vui lòng thử lại sau."
+    );
+    const user = await requireSessionUser(request);
+    await readJsonBody(request);
+    const cookies = parseCookies(request.headers.cookie);
+    const sessionToken = cookies[config.security.sessionCookieName] || "";
+    const result = oauthService.start(providerId, {
+      next: "/workspace.html",
+      link: {
+        userId: Number(user.userId),
+        sessionTokenHash: sha256Hex(sessionToken)
+      }
+    });
+    await auditService.append({
+      actorUserId: Number(user.userId),
+      actionCode: "account.oauth_link_started",
+      subjectType: "user",
+      subjectId: Number(user.userId),
+      metadata: { provider: providerId },
+      ip,
+      requestId: currentRequestId(request)
+    });
+    sendJson(
+      response,
+      200,
+      { authorizeUrl: result.url, expiresInSeconds: result.maxAgeSeconds },
+      { "Set-Cookie": buildOAuthStateCookie(result.cookieValue, result.maxAgeSeconds) }
+    );
+  };
+}
+
+async function handleLinkedAccounts(request, response) {
+  const user = await requireSessionUser(request);
+  const result = await oauthService.listLinkedAccounts(Number(user.userId));
+  sendJson(response, 200, result);
+}
+
+function oauthUnlinkHandler(providerId) {
+  return async (request, response) => {
+    const ip = clientIp(request);
+    enforceLimit(
+      oauthLimiter,
+      `oauth-unlink:${ip}`,
+      "Quá nhiều yêu cầu thay đổi liên kết. Vui lòng thử lại sau."
+    );
+    const user = await requireSessionUser(request);
+    await readJsonBody(request);
+    const result = await oauthService.unlinkAccount(Number(user.userId), providerId, {
+      ip,
+      requestId: currentRequestId(request)
+    });
+    sendJson(response, 200, result);
   };
 }
 
@@ -632,6 +908,90 @@ async function handleNotificationMarkAllRead(request, response) {
   const user = await requireSessionUser(request);
   const result = await notificationService.markAllRead(user.userId);
   sendJson(response, 200, { ...result, unreadCount: 0 });
+}
+
+// ---------------------------------------------------------------------------
+// Cookie/consent ledger (public save, authenticated history)
+// ---------------------------------------------------------------------------
+
+async function handleConsentSave(request, response) {
+  const ip = clientIp(request);
+  enforceLimit(consentLimiter, `consent:${ip}`, "Quá nhiều yêu cầu cập nhật sự đồng ý. Vui lòng thử lại sau.");
+  const body = await readJsonBody(request);
+  const sessionUser = await resolveOAuthSessionUser(request);
+  const result = await consentService.saveConsent({
+    consentId: body.consentId,
+    policyVersion: body.policyVersion,
+    choices: body.choices,
+    source: body.source,
+    userId: sessionUser ? Number(sessionUser.userId) : null,
+    ip,
+    userAgent: requestUserAgent(request),
+    requestId: currentRequestId(request)
+  });
+  sendJson(response, 200, result);
+}
+
+async function handleConsentCurrent(request, response) {
+  const user = await requireSessionUser(request);
+  const result = await consentService.getConsentForUser(Number(user.userId));
+  sendJson(response, 200, result);
+}
+
+// ---------------------------------------------------------------------------
+// Personal data deletion requests (user self-service + admin review)
+// ---------------------------------------------------------------------------
+
+async function handleDeletionRequestCreate(request, response) {
+  const ip = clientIp(request);
+  enforceLimit(deletionLimiter, `deletion:${ip}`, "Quá nhiều yêu cầu xóa dữ liệu. Vui lòng thử lại sau.");
+  const user = await requireSessionUser(request);
+  const body = await readJsonBody(request);
+  const result = await accountDeletionService.requestDeletion({
+    userId: Number(user.userId),
+    scope: body.scope,
+    confirmUsername: body.confirmUsername,
+    note: body.note,
+    ip,
+    userAgent: requestUserAgent(request),
+    requestId: currentRequestId(request)
+  });
+  sendJson(response, result.status === "pending" ? 201 : 200, { request: result });
+}
+
+async function handleDeletionRequestsList(request, response) {
+  const user = await requireSessionUser(request);
+  const requests = await accountDeletionService.listUserRequests(Number(user.userId));
+  sendJson(response, 200, { requests });
+}
+
+async function handleAdminDeletionRequestsList(request, response) {
+  await requireAdminPermission(request, "admin.users.manage");
+  const requests = await accountDeletionService.listAdminRequests({
+    status: queryParam(request, "status") || "pending",
+    limit: queryParam(request, "limit") || 60
+  });
+  sendJson(response, 200, { requests });
+}
+
+async function handleAdminDeletionRequestReview(request, response) {
+  assertAdminRequestHeader(request);
+  const admin = await requireAdminPermission(request, "admin.users.manage");
+  const ip = clientIp(request);
+  const body = await readJsonBody(request);
+  const requestId = Number.parseInt(String(body.requestId ?? ""), 10);
+  if (!Number.isFinite(requestId) || requestId <= 0) {
+    throw new ServiceError(400, "invalid_request_id", "Mã yêu cầu không hợp lệ.");
+  }
+  const result = await accountDeletionService.reviewRequest({
+    requestId,
+    action: body.action,
+    note: body.note,
+    actorUserId: Number(admin.userId),
+    auditRequestId: currentRequestId(request),
+    ip
+  });
+  sendJson(response, 200, { request: result });
 }
 
 // ---------------------------------------------------------------------------
@@ -1006,10 +1366,18 @@ const routes = [
   { method: "POST", path: "/api/auth/password/forgot", handler: handlePasswordForgot },
   { method: "POST", path: "/api/auth/password/verify-otp", handler: handlePasswordVerifyOtp },
   { method: "POST", path: "/api/auth/password/reset", handler: handlePasswordReset },
+  { method: "POST", path: "/api/auth/password/change", handler: handleChangePassword },
+  { method: "POST", path: "/api/auth/token/refresh", handler: handleRefreshToken },
+  { method: "GET", path: "/api/auth/sessions", handler: handleSessionList },
+  { method: "POST", path: "/api/auth/sessions/revoke", handler: handleSessionRevoke },
+  { method: "POST", path: "/api/auth/logout-all", handler: handleLogoutAll },
   { method: "GET", path: "/api/auth/oauth/providers", handler: handleOAuthProviders },
+  { method: "GET", path: "/api/auth/linked-accounts", handler: handleLinkedAccounts },
   ...oauthService.ALLOWED_PROVIDERS.flatMap((provider) => [
     { method: "GET", path: `/api/auth/oauth/${provider}/start`, handler: oauthStartHandler(provider) },
-    { method: "GET", path: `/api/auth/oauth/${provider}/callback`, handler: oauthCallbackHandler(provider) }
+    { method: "GET", path: `/api/auth/oauth/${provider}/callback`, handler: oauthCallbackHandler(provider) },
+    { method: "POST", path: `/api/auth/oauth/${provider}/link`, handler: oauthLinkStartHandler(provider) },
+    { method: "DELETE", path: `/api/auth/oauth/${provider}/link`, handler: oauthUnlinkHandler(provider) }
   ]),
 
   // User workspace (100 MB Docker container per normal account)
@@ -1027,6 +1395,12 @@ const routes = [
   { method: "POST", path: "/api/notifications/read", handler: handleNotificationMarkRead },
   { method: "POST", path: "/api/notifications/read-all", handler: handleNotificationMarkAllRead },
 
+  // Cookie consent ledger + personal data deletion workflow
+  { method: "POST", path: "/api/consent", handler: handleConsentSave },
+  { method: "GET", path: "/api/consent", handler: handleConsentCurrent },
+  { method: "GET", path: "/api/account/deletion-requests", handler: handleDeletionRequestsList },
+  { method: "POST", path: "/api/account/deletion-requests", handler: handleDeletionRequestCreate },
+
   // Separate admin portal
   { method: "POST", path: "/api/admin/login", handler: handleAdminLogin },
   { method: "POST", path: "/api/admin/logout", handler: handleAdminLogout },
@@ -1042,6 +1416,8 @@ const routes = [
   { method: "POST", path: "/api/admin/users/quota", handler: handleAdminUserQuota },
   { method: "GET", path: "/api/admin/users/activity", handler: handleAdminUserActivity },
   { method: "POST", path: "/api/admin/users/delete", handler: handleAdminUserDelete },
+  { method: "GET", path: "/api/admin/deletion-requests", handler: handleAdminDeletionRequestsList },
+  { method: "POST", path: "/api/admin/deletion-requests/review", handler: handleAdminDeletionRequestReview },
   { method: "POST", path: "/api/admin/workspaces/action", handler: handleAdminWorkspaceAction },
   { method: "GET", path: "/api/admin/notifications", handler: handleAdminNotificationsList },
   { method: "POST", path: "/api/admin/notifications", handler: handleAdminNotificationSend },

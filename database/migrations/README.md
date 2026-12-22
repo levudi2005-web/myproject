@@ -18,7 +18,15 @@ Use Flyway with forward-only, immutable migrations for the Java application:
 - New database: apply the baseline scripts and record Flyway baseline version
   `1`; do not run V001 or V002.
 - Existing pre-remediation 43-table database: record its approved old schema as
-  baseline version `1`, then run V001, V002 (optional), V003 and V004.
+  baseline version `1`, then run V001, V002 (optional), V003, V004, V005, V006 and V007.
+- V007 (data-only: refreshes `policy_versions.content_sha256` for the published
+  Cookie Policy `2026-12-21` after `cookies.html` documented the essential
+  `usad_refresh` cookie; run `V007_PRECHECK.sql` first) has been applied on the
+  live VPS database `usad`.
+- V006 (Legal Center: `consent_records`, `consent_history`, `data_deletion_requests` and published policy versions `2026-12-21`; run `V006_PRECHECK.sql` first) has been applied on the live VPS database `usad`.
+- V005 (OAuth external identity profile fields `provider_email`,
+  `provider_username`, `avatar_url`, `updated_at` and active-link index; run
+  `V005_PRECHECK.sql` first) has been applied on the live VPS database `usad`.
 - V004 (admin security cards CSC/MMD, user presence heartbeat, monitoring
   indexes, `schema_migrations` ledger, `admin_message` notification type) has
   been applied on the live VPS database `usad`.

@@ -10,7 +10,7 @@
   <title>Quản trị USaD</title>
   <link rel="icon" type="image/png" href="../logo.png">
   <link rel="stylesheet" href="../css/usad.css?v=3">
-  <link rel="stylesheet" href="../css/dashboard.css?v=4">
+  <link rel="stylesheet" href="../css/dashboard.css?v=6">
   <link rel="stylesheet" href="admin.css?v=1">
 </head>
 <body class="dash-page admin-page">
@@ -95,6 +95,7 @@
         <button class="admin-nav-item" type="button" data-panel="users"><span class="admin-nav-ico">◉</span><span>Người dùng</span><em id="nav-users-count">0</em></button>
         <button class="admin-nav-item" type="button" data-panel="monitoring"><span class="admin-nav-ico">◔</span><span>Giám sát hạ tầng</span></button>
         <button class="admin-nav-item" type="button" data-panel="security"><span class="admin-nav-ico">⛨</span><span>Bảo mật &amp; Audit</span></button>
+        <button class="admin-nav-item" type="button" data-panel="privacy"><span class="admin-nav-ico">⌫</span><span>Dữ liệu &amp; xóa</span><em id="nav-deletion-count">0</em></button>
         <button class="admin-nav-item" type="button" data-panel="notifications"><span class="admin-nav-ico">✉</span><span>Gửi thông báo</span></button>
         <button class="admin-nav-item" type="button" data-panel="insights"><span class="admin-nav-ico">◔</span><span>Luồng &amp; Thống kê</span></button>
       </nav>
@@ -283,6 +284,22 @@
           </div>
         </article>
       </section>
+      <section class="admin-panel" data-panel-view="privacy" hidden>
+        <div class="admin-panel-head">
+          <div><p class="dash-eyebrow">Quyền riêng tư</p><h1>Yêu cầu xóa dữ liệu cá nhân</h1><p class="dash-muted">Yêu cầu gửi từ trang <code>data-deletion.html</code>. Duyệt “Xóa dữ liệu” sẽ thu hồi phiên, xóa hồ sơ/thông tin đăng nhập/liên kết OAuth/workspace và thay tên/email bằng giá trị giả định danh; nhật ký kiểm toán không thể sửa được giữ lại.</p></div>
+          <button class="ghost-button mini-button" id="refresh-privacy" type="button">Làm mới</button>
+        </div>
+        <p class="form-feedback" id="admin-privacy-feedback" role="status" aria-live="polite"></p>
+        <article class="dash-card admin-card">
+          <div class="card-heading"><h2>Yêu cầu đang chờ &amp; đã xử lý</h2><span class="badge" id="admin-deletion-count">0</span></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Người dùng</th><th>Phạm vi</th><th>Trạng thái</th><th>Ghi chú</th><th>Thời gian</th><th>Thao tác</th></tr></thead>
+              <tbody id="admin-deletion-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
       <section class="admin-panel" data-panel-view="notifications" hidden>
         <div class="admin-panel-head">
           <div><p class="dash-eyebrow">Truyền thông nội bộ</p><h1>Gửi thông báo cho người dùng</h1><p class="dash-muted">Thông báo sẽ xuất hiện ở chuông thông báo và hộp thư trong workspace của người dùng.</p></div>
@@ -324,6 +341,6 @@
     </div>
   </main>
   <div id="admin-modal-root"></div>
-  <script src="admin.js?v=4" defer></script>
+  <script src="admin.js?v=5" defer></script>
 </body>
 </html>

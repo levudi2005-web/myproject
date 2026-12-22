@@ -1,5 +1,23 @@
 // i18n runtime shared by the USaD studios. Each studio passes its own dictionaries.
 
+function preferencesAllowed() {
+  try {
+    const raw = localStorage.getItem("usad_cookie_consent");
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    return Boolean(
+      parsed &&
+        parsed.policyVersion === "2026-12-21" &&
+        parsed.choices &&
+        parsed.choices.preferences === true &&
+        parsed.choices.analytics !== true &&
+        parsed.choices.marketing !== true
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function createI18n({ vi, en, defaultLanguage = "vi", storageKey = "usad_language" }) {
   const dictionaries = { vi, en };
   const listeners = new Set();
@@ -52,7 +70,7 @@ export function createI18n({ vi, en, defaultLanguage = "vi", storageKey = "usad_
   function setLanguage(language, { persist = true } = {}) {
     current = language === "en" ? "en" : "vi";
     document.documentElement.lang = current;
-    if (persist) {
+    if (persist && preferencesAllowed()) {
       try {
         localStorage.setItem(storageKey, current);
       } catch {
@@ -76,10 +94,12 @@ export function createI18n({ vi, en, defaultLanguage = "vi", storageKey = "usad_
 
   function initI18n() {
     let saved = defaultLanguage;
-    try {
-      saved = localStorage.getItem(storageKey) === "en" ? "en" : "vi";
-    } catch {
-      saved = defaultLanguage;
+    if (preferencesAllowed()) {
+      try {
+        saved = localStorage.getItem(storageKey) === "en" ? "en" : "vi";
+      } catch {
+        saved = defaultLanguage;
+      }
     }
     current = saved;
     document.documentElement.lang = current;

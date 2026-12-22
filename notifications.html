@@ -6,9 +6,13 @@
   <meta name="description" content="Thông báo hệ thống, cập nhật phiên bản và thay đổi chính sách của USaD.">
   <title data-vi="Thông báo và cập nhật" data-en="Notices and updates">Thông báo và cập nhật</title>
   <meta name="theme-color" content="#2877f5">
-  <script src="js/theme-sync.js?v=1"></script>
+  <script src="js/theme-sync.js?v=2"></script>
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="css/info.css?v=6">
+  <link rel="stylesheet" href="css/info.css?v=7">
+  <link rel="stylesheet" href="css/footer.css?v=5">
+  <link rel="stylesheet" href="css/consent.css?v=1">
+  <script src="js/consent.js?v=2" defer></script>
+  <script src="js/footer.js?v=1" defer></script>
 </head>
 <body data-dismiss-on-outside-click>
   <div class="info-shell">
@@ -34,8 +38,8 @@
       <h1><span class="lang-vi">Thông báo và cập nhật</span><span class="lang-en">Notices and updates</span></h1>
       <p class="info-lead"><span class="lang-vi">Trang tổng hợp thông báo hệ thống, cập nhật phiên bản và thay đổi chính sách của USaD.</span><span class="lang-en">System notices, release updates and policy changes for USaD.</span></p>
       <aside class="info-notice">
-        <strong><span class="lang-vi">Cập nhật mới nhất — 20/12/2026</span><span class="lang-en">Latest update — 20 December 2026</span></strong>
-        <p><span class="lang-vi">USaD nâng cấp toàn diện giao diện trang chủ, đăng nhập, trang tổng quan và cổng quản trị; bổ sung hiệu ứng 2D tối ưu, chủ đề tối thật, luồng đăng nhập Google/Facebook/X qua OAuth 2.0 + PKCE và tài liệu cấu hình đi kèm.</span><span class="lang-en">USaD refreshed the landing page, sign-in, user overview and admin portal; added optimized 2D motion, a true dark theme, Google/Facebook/X OAuth 2.0 + PKCE sign-in and companion setup documentation.</span></p>
+        <strong><span class="lang-vi">Cập nhật mới nhất — 21/12/2026</span><span class="lang-en">Latest update — 21 December 2026</span></strong>
+        <p><span class="lang-vi">USaD triển khai Footer chuyên nghiệp đồng bộ, Legal Center công khai (Điều khoản, Quyền riêng tư, Cookie, Session &amp; bảo mật, Xóa dữ liệu cá nhân), Consent Center lưu lịch sử đồng ý và hoàn thiện đăng nhập Google, Facebook, GitHub, Discord (đã loại bỏ X), cùng quy trình xóa dữ liệu thực tế ở backend và cổng quản trị.</span><span class="lang-en">USaD launched a consistent professional footer, a public Legal Center (Terms, Privacy, Cookies, Session &amp; Security, Personal Data Deletion), a Consent Center with consent history, and completed Google, Facebook, GitHub and Discord sign-in (X removed), with a real deletion workflow in the backend and admin portal.</span></p>
       </aside>
       <section class="info-section" id="system">
         <h2><span class="lang-vi">Thông báo hệ thống</span><span class="lang-en">System notices</span></h2>
@@ -47,16 +51,97 @@
       <section class="info-section" id="release">
         <h2><span class="lang-vi">Cập nhật phiên bản</span><span class="lang-en">Version updates</span></h2>
         <ul>
+          <li><span class="lang-vi"><strong>21/12/2026 — Footer, Legal Center, Consent &amp; OAuth 4 nhà cung cấp:</strong> thêm trang pháp lý công khai, Consent Center có lịch sử đồng ý (bảng <code>consent_records</code>/<code>consent_history</code>), quy trình yêu cầu xóa dữ liệu cá nhân (<code>data_deletion_requests</code>) và loại bỏ hoàn toàn X khỏi đăng nhập.</span><span class="lang-en"><strong>21 Dec 2026 — Footer, Legal Center, Consent &amp; four OAuth providers:</strong> public legal pages, a Consent Center with consent history (<code>consent_records</code>/<code>consent_history</code>), a personal-data deletion request workflow (<code>data_deletion_requests</code>) and complete removal of X from sign-in.</span></li>
           <li><span class="lang-vi"><strong>20/12/2026 — Bản nâng cấp giao diện &amp; OAuth:</strong> thiết kế lại toàn bộ trang, thêm Canvas 2D effects, dashboard 2 cột, thẻ KPI, hàng đợi thông báo và luồng đăng nhập xã hội.</span><span class="lang-en"><strong>20 Dec 2026 — UI &amp; OAuth upgrade:</strong> full visual redesign, Canvas 2D effects, two-column dashboard, KPI cards, notification centre and social sign-in flow.</span></li>
           <li><span class="lang-vi"><strong>Bản hardening:</strong> MFA TOTP cho quản trị, audit log chuỗi hash SHA-256, tách cookie cổng quản trị và kiểm soát hạn mức workspace.</span><span class="lang-en"><strong>Hardening release:</strong> TOTP MFA for admins, SHA-256 hash-chained audit log, separated admin portal cookies and workspace quota enforcement.</span></li>
         </ul>
       </section>
       <section class="info-section" id="policy">
         <h2><span class="lang-vi">Thay đổi chính sách</span><span class="lang-en">Policy changes</span></h2>
-        <p><span class="lang-vi">Điều khoản sử dụng, Chính sách bảo mật và Chính sách Cookie được cập nhật ngày 20/12/2026 để phản ánh OAuth, workspace và audit log. Thay đổi trọng yếu trong tương lai sẽ được thông báo trên trang này trước khi áp dụng.</span><span class="lang-en">The Terms of Use, Privacy Policy and Cookie Policy were updated on 20 December 2026 to reflect OAuth, workspace storage and audit logging. Future material changes will be announced on this page before taking effect.</span></p>
+        <p><span class="lang-vi">Ngày 21/12/2026, USaD công bố phiên bản chính sách <code>2026-12-21</code>: Điều khoản sử dụng, Chính sách quyền riêng tư, Chính sách Cookie và Chính sách Session &amp; bảo mật được cập nhật đầy đủ; trang Xóa dữ liệu cá nhân được tạo mới. Khi phiên bản chính sách thay đổi cần đồng ý mới, Consent Center sẽ yêu cầu bạn lựa chọn lại. Thay đổi trọng yếu trong tương lai sẽ được thông báo trên trang này trước khi áp dụng.</span><span class="lang-en">On 21 December 2026, USaD published policy version <code>2026-12-21</code>: the Terms of Service, Privacy Policy, Cookie Policy and Session &amp; Security Policy were fully updated, and the Personal Data Deletion page was created. When a policy version change requires fresh consent, the Consent Center will ask you to choose again. Future material changes will be announced on this page before taking effect.</span></p>
+      </section>
+      <section class="info-section" id="status">
+        <h2><span class="lang-vi">Tình trạng dịch vụ</span><span class="lang-en">Service status</span></h2>
+        <p><span class="lang-vi">Kiểm tra trực tiếp API backend USaD (<code>/api/health</code>) từ trình duyệt của bạn.</span><span class="lang-en">Checks the USaD backend API (<code>/api/health</code>) live from your browser.</span></p>
+        <p class="form-feedback" id="service-status" data-kind="info" role="status" aria-live="polite"><span class="lang-vi">Đang kiểm tra trạng thái dịch vụ…</span><span class="lang-en">Checking service status…</span></p>
+        <p><button type="button" class="usad-consent-btn" id="service-status-refresh"><span class="lang-vi">Kiểm tra lại</span><span class="lang-en">Check again</span></button></p>
       </section>
     </main>
   </div>
-  <script src="js/info.js?v=3" defer></script>
+  <script src="js/status.js?v=1" defer></script>
+  <script src="js/info.js?v=4" defer></script>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <a class="footer-brand" href="index.html" aria-label="USaD - Trang chủ">
+            <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
+          </a>
+          <p class="footer-description"><span class="lang-vi">USaD là không gian làm việc sáng tạo, hỗ trợ người dùng xây dựng, quản lý và phát triển các dự án công nghệ, dữ liệu và sơ đồ trong một môi trường thống nhất.</span><span class="lang-en">USaD is a creative workspace that helps people build, manage and grow technology, data and diagram projects in one unified environment.</span></p>
+          <p class="footer-meta">
+            <span class="footer-version"><span class="lang-vi">Phiên bản</span><span class="lang-en">Version</span> <strong>v1.5.0</strong></span>
+            <span class="footer-secure" data-footer-secure hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-7A1.5 1.5 0 0 1 5.5 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="lang-vi">Kết nối HTTPS đã mã hóa</span><span class="lang-en">Encrypted HTTPS connection</span>
+            </span>
+          </p>
+        </div>
+        <nav class="footer-columns" aria-label="Liên kết cuối trang">
+          <section class="footer-group">
+            <h2><span class="lang-vi">Giới thiệu</span><span class="lang-en">About</span></h2>
+            <ul>
+              <li><a href="about.html"><span class="lang-vi">Giới thiệu USaD</span><span class="lang-en">About USaD</span></a></li>
+              <li><a href="index.html#features"><span class="lang-vi">Tính năng</span><span class="lang-en">Features</span></a></li>
+              <li><a href="index.html#tools"><span class="lang-vi">Công cụ</span><span class="lang-en">Tools</span></a></li>
+              <li><a href="support.html#guide"><span class="lang-vi">Hướng dẫn sử dụng</span><span class="lang-en">User guide</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Cập nhật phiên bản</span><span class="lang-en">Release updates</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></h2>
+            <ul>
+              <li><a href="terms.html"><span class="lang-vi">Điều khoản sử dụng</span><span class="lang-en">Terms of service</span></a></li>
+              <li><a href="privacy.html"><span class="lang-vi">Chính sách quyền riêng tư</span><span class="lang-en">Privacy policy</span></a></li>
+              <li><a href="cookies.html"><span class="lang-vi">Chính sách Cookie</span><span class="lang-en">Cookie policy</span></a></li>
+              <li><a href="security-policy.html"><span class="lang-vi">Chính sách Session và bảo mật</span><span class="lang-en">Session &amp; security policy</span></a></li>
+              <li><a href="data-deletion.html"><span class="lang-vi">Xóa dữ liệu cá nhân</span><span class="lang-en">Personal data deletion</span></a></li>
+              <li><button type="button" class="footer-link-button" data-consent-open><span class="lang-vi">Quản lý sự đồng ý</span><span class="lang-en">Manage consent</span></button></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Thông báo</span><span class="lang-en">Notices</span></h2>
+            <ul>
+              <li><a href="notifications.html#system"><span class="lang-vi">Thông báo hệ thống</span><span class="lang-en">System notices</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Lịch sử cập nhật</span><span class="lang-en">Release history</span></a></li>
+              <li><a href="notifications.html#policy"><span class="lang-vi">Thay đổi chính sách</span><span class="lang-en">Policy changes</span></a></li>
+              <li><a href="notifications.html#status"><span class="lang-vi">Tình trạng dịch vụ</span><span class="lang-en">Service status</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group footer-contact">
+            <h2><span class="lang-vi">Hỗ trợ &amp; liên hệ</span><span class="lang-en">Support &amp; contact</span></h2>
+            <ul>
+              <li><a href="tel:+84829893181">0829893181</a></li>
+              <li><a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a></li>
+              <li><a href="https://usad.duckdns.org" rel="noopener">usad.duckdns.org</a></li>
+              <li><button type="button" class="footer-link-button" data-footer-copy><span class="lang-vi">Sao chép thông tin liên hệ</span><span class="lang-en">Copy contact details</span></button></li>
+            </ul>
+            <p class="footer-copy-feedback" data-footer-copy-feedback role="status" aria-live="polite"></p>
+          </section>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a class="footer-brand footer-brand-small" href="index.html" aria-label="USaD - Trang chủ">
+          <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
+        </a>
+        <p class="footer-copyright">© <span data-footer-year>2026</span> USaD. <span class="lang-vi">Mọi quyền được bảo lưu.</span><span class="lang-en">All rights reserved.</span></p>
+        <nav class="footer-legal-links" aria-label="Liên kết pháp lý nhanh">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <button type="button" class="footer-link-button" data-consent-open>Cookie Preferences</button>
+        </nav>
+        <span class="footer-language" data-footer-language>Tiếng Việt</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

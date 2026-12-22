@@ -40,7 +40,7 @@ function setText(id, value) {
   if (node) node.textContent = value === undefined || value === null || value === "" ? "—" : String(value);
 }
 
-const state = { overview: null, insights: null, security: null, announcements: [], users: [], panel: "overview", userQuery: "", pollId: 0, currentUser: null };
+const state = { overview: null, insights: null, security: null, announcements: [], users: [], deletionRequests: [], deletionPendingCount: 0, panel: "overview", userQuery: "", pollId: 0, currentUser: null };
 const featureLabels = { workspace: "Workspace", database: "Database Studio", diagram: "Diagram Studio", vector: "Vector Studio", chart: "Chart Studio", notifications: "Thông báo", account: "Tài khoản" };
 
 function formatBytes(bytes) {
@@ -150,13 +150,14 @@ function showDashboard(user) {
 }
 
 function switchPanel(panel) {
-  const allowed = ["overview", "users", "monitoring", "security", "notifications", "insights"];
+  const allowed = ["overview", "users", "monitoring", "security", "privacy", "notifications", "insights"];
   const next = allowed.includes(panel) ? panel : "overview";
   state.panel = next;
   if (location.hash.replace("#", "") !== next) history.replaceState(null, "", `#${next}`);
   $$(".admin-nav-item").forEach((button) => button.classList.toggle("is-active", button.dataset.panel === next));
   $$("[data-panel-view]").forEach((section) => { section.hidden = section.dataset.panelView !== next; });
   if (next === "security") loadSecurity();
+  if (next === "privacy") loadDeletionRequests();
   if (next === "insights") loadInsights();
   if (next === "notifications") loadAnnouncements();
   if (next === "monitoring" && state.overview) renderMonitoring();
@@ -1069,9 +1070,115 @@ async function loadOverview({ silent = false } = {}) {
 }
 
 async function loadAll() {
-  await Promise.all([loadOverview(), loadInsights(), loadAnnouncements()]);
+  await Promise.all([loadOverview(), loadInsights(), loadAnnouncements(), loadDeletionRequests()]);
   if (state.panel === "security") await loadSecurity();
   if (state.panel === "monitoring") renderMonitoring();
+}
+
+const deletionScopeLabels = { account: "Xóa tài khoản & dữ liệu", personal_data: "Xóa dữ liệu cá nhân", oauth_data: "Xóa dữ liệu OAuth" };
+const deletionStatusLabels = { pending: "Chờ xử lý", processing: "Đang xử lý", completed: "Hoàn tất", rejected: "Từ chối" };
+
+async function loadDeletionRequests() {
+  try {
+    const result = await api("/admin/deletion-requests?status=all&limit=100");
+    if (handleAuthError(result)) return;
+    if (!result.ok || !result.payload) {
+      setFeedback("admin-privacy-feedback", "error", result.payload?.message || "Không thể tải yêu cầu xóa dữ liệu.");
+      return;
+    }
+    state.deletionRequests = result.payload.requests || [];
+    state.deletionPendingCount = state.deletionRequests.filter((item) => item.status === "pending").length;
+    setText("nav-deletion-count", state.deletionPendingCount);
+    setText("admin-deletion-count", state.deletionRequests.length);
+    renderDeletionRequests();
+  } catch {
+    setFeedback("admin-privacy-feedback", "error", "Không thể kết nối API quản trị.");
+  }
+}
+
+function renderDeletionRequests() {
+  const body = document.getElementById("admin-deletion-body");
+  if (!body) return;
+  if (!state.deletionRequests.length) {
+    body.replaceChildren(el("tr", {}, [el("td", { colspan: "7", class: "dash-muted", text: "Chưa có yêu cầu xóa dữ liệu nào." })]));
+    return;
+  }
+  body.replaceChildren(
+    ...state.deletionRequests.map((item) => {
+      const actions = [];
+      if (item.status === "pending") {
+        actions.push(el("button", { class: "ghost-button mini-button", type: "button", text: "Duyệt xóa", on: { click: () => reviewDeletionRequest(item, "approve") } }));
+        actions.push(el("button", { class: "ghost-button mini-button", type: "button", text: "Từ chối", on: { click: () => reviewDeletionRequest(item, "reject") } }));
+      }
+      return el("tr", {}, [
+        el("td", { text: `#${item.requestId}` }),
+        el("td", { text: `${item.username || "—"} (${item.emailMasked || "—"})` }),
+        el("td", { text: deletionScopeLabels[item.scope] || item.scope }),
+        el("td", {}, [el("span", { class: "badge", text: deletionStatusLabels[item.status] || item.status })]),
+        el("td", { text: item.note || "—" }),
+        el("td", { text: `${formatDate(item.requestedAt)}${item.processedAt ? " → " + formatDate(item.processedAt) : ""}` }),
+        el("td", {}, actions)
+      ]);
+    })
+  );
+}
+
+function reviewDeletionRequest(item, action) {
+  const approve = action === "approve";
+  const confirmButton = el("button", {
+    class: approve ? "danger-button" : "primary-button",
+    type: "button",
+    text: approve ? "Xác nhận xóa dữ liệu" : "Xác nhận từ chối",
+    on: {
+      click: async () => {
+        confirmButton.disabled = true;
+        setFeedback("admin-privacy-feedback", "info", "Đang xử lý yêu cầu…");
+        try {
+          const result = await api("/admin/deletion-requests/review", {
+            method: "POST",
+            json: {
+              requestId: item.requestId,
+              action,
+              note: approve ? "Đã xử lý bởi quản trị viên" : "Từ chối bởi quản trị viên"
+            }
+          });
+          if (handleAuthError(result)) return;
+          if (!result.ok) {
+            setFeedback("admin-privacy-feedback", "error", result.payload?.message || "Không thể xử lý yêu cầu.");
+            confirmButton.disabled = false;
+            return;
+          }
+          dialog.close();
+          setFeedback(
+            "admin-privacy-feedback",
+            "success",
+            approve
+              ? `Đã xóa dữ liệu theo yêu cầu #${item.requestId} (hồ sơ, thông tin đăng nhập, liên kết OAuth và workspace).`
+              : `Đã từ chối yêu cầu #${item.requestId}.`
+          );
+          await Promise.all([loadDeletionRequests(), loadOverview()]);
+        } catch {
+          setFeedback("admin-privacy-feedback", "error", "Không thể kết nối API quản trị.");
+          confirmButton.disabled = false;
+        }
+      }
+    }
+  });
+  const dialog = openModal({
+    title: `${approve ? "Duyệt xóa dữ liệu" : "Từ chối yêu cầu"} #${item.requestId}?`,
+    subtitle: `${item.username || "?"} · ${deletionScopeLabels[item.scope] || item.scope}`,
+    small: true,
+    content: el("p", {
+      class: "dash-muted small",
+      text: approve
+        ? "Hành động này không thể hoàn tác: phiên bị thu hồi, hồ sơ/thông tin đăng nhập/liên kết OAuth bị xóa, workspace bị thanh lý và tên/email được thay bằng giá trị giả định danh. Nhật ký kiểm toán bất biến vẫn được giữ."
+        : "Yêu cầu sẽ được đánh dấu từ chối; người dùng thấy trạng thái này trong trang Xóa dữ liệu cá nhân."
+    }),
+    actions: [
+      el("button", { class: "ghost-button", type: "button", text: "Hủy", on: { click: () => dialog.close() } }),
+      confirmButton
+    ]
+  });
 }
 function generateStrongPassword() {
   const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -1166,6 +1273,7 @@ $("#admin-refresh").addEventListener("click", () => loadAll());
 $("#refresh-users").addEventListener("click", () => loadOverview());
 $("#refresh-monitoring").addEventListener("click", () => loadAll());
 $("#refresh-security").addEventListener("click", () => loadSecurity());
+$("#refresh-privacy").addEventListener("click", () => loadDeletionRequests());
 $("#refresh-audit").addEventListener("click", () => loadAuditLogs());
 $("#mfa-enroll-button").addEventListener("click", enrollMfa);
 $("#mfa-confirm-button").addEventListener("click", confirmMfa);

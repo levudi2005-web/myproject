@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Đăng nhập hoặc tạo tài khoản USaD — không gian làm việc thiết kế đa năng, bảo mật và đồng bộ.">
   <meta name="theme-color" content="#2877f5">
-  <script src="js/theme-sync.js?v=1"></script>
+  <script src="js/theme-sync.js?v=2"></script>
   <title>Đăng nhập | USaD</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="stylesheet" href="css/usad.css?v=3">
   <link rel="stylesheet" href="css/style.css?v=43">
-  <link rel="stylesheet" href="css/footer.css?v=4">
+  <link rel="stylesheet" href="css/footer.css?v=5">
+  <link rel="stylesheet" href="css/consent.css?v=1">
+  <script src="js/consent.js?v=2" defer></script>
+  <script src="js/footer.js?v=1" defer></script>
 </head>
 <body class="auth-page">
   <header class="auth-topbar">
@@ -122,9 +125,14 @@
               <span>Google</span>
               <i class="social-dot" aria-hidden="true"></i>
             </button>
-            <button class="social-button" type="button" data-social="X" data-provider="x" aria-label="Đăng nhập bằng X">
-              <svg class="social-mark x-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.5 22H3.3l7.5-8.6L3 2h6.3l4.3 5.7L18.9 2Zm-1.1 18h1.7L8.2 3.9H6.4L17.8 20Z"></path></svg>
-              <span>X</span>
+            <button class="social-button" type="button" data-social="GitHub" data-provider="github" aria-label="Đăng nhập bằng GitHub">
+              <svg class="social-mark github-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.97 3.22 9.18 7.69 10.67.56.1.77-.24.77-.54 0-.27-.01-1.16-.02-2.1-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 2.82-.38c.96 0 1.92.13 2.82.38 2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.55.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.78.54a11.26 11.26 0 0 0 7.68-10.67C23.25 5.48 18.27.5 12 .5Z"></path></svg>
+              <span>GitHub</span>
+              <i class="social-dot" aria-hidden="true"></i>
+            </button>
+            <button class="social-button" type="button" data-social="Discord" data-provider="discord" aria-label="Đăng nhập bằng Discord">
+              <svg class="social-mark discord-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.27 18.27 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04c-1.71.3-3.35.81-4.88 1.52a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.07 0 .07.07 0 0 1 .08 0l.37.3a.08.08 0 0 1 0 .13c-.6.34-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6.02-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42Z"></path></svg>
+              <span>Discord</span>
               <i class="social-dot" aria-hidden="true"></i>
             </button>
           </div>
@@ -179,7 +187,7 @@
             <label class="consent-row">
               <input id="signup-consent" type="checkbox" required>
               <span class="checkmark" aria-hidden="true"></span>
-              <span><span>Tôi đã đọc và đồng ý với </span><a href="privacy.html" target="_blank" rel="noopener">Chính sách dữ liệu</a><span> và </span><a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a>.</span>
+              <span><span>Tôi đã đọc và đồng ý với </span><a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a><span>, </span><a href="privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a><span>, </span><a href="cookies.html" target="_blank" rel="noopener">Chính sách Cookie</a><span> và </span><a href="security-policy.html" target="_blank" rel="noopener">Chính sách Session &amp; bảo mật</a>.</span>
             </label>
             <button class="submit-button auth-submit" type="submit" id="signup-button">Tạo tài khoản</button>
           </form>
@@ -215,9 +223,14 @@
               <span>Google</span>
               <i class="social-dot" aria-hidden="true"></i>
             </button>
-            <button class="social-button" type="button" data-social="X" data-provider="x" aria-label="Đăng ký bằng X">
-              <svg class="social-mark x-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.5 22H3.3l7.5-8.6L3 2h6.3l4.3 5.7L18.9 2Zm-1.1 18h1.7L8.2 3.9H6.4L17.8 20Z"></path></svg>
-              <span>X</span>
+            <button class="social-button" type="button" data-social="GitHub" data-provider="github" aria-label="Đăng ký bằng GitHub">
+              <svg class="social-mark github-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.97 3.22 9.18 7.69 10.67.56.1.77-.24.77-.54 0-.27-.01-1.16-.02-2.1-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 2.82-.38c.96 0 1.92.13 2.82.38 2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.55.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.78.54a11.26 11.26 0 0 0 7.68-10.67C23.25 5.48 18.27.5 12 .5Z"></path></svg>
+              <span>GitHub</span>
+              <i class="social-dot" aria-hidden="true"></i>
+            </button>
+            <button class="social-button" type="button" data-social="Discord" data-provider="discord" aria-label="Đăng ký bằng Discord">
+              <svg class="social-mark discord-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.27 18.27 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04c-1.71.3-3.35.81-4.88 1.52a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.07 0 .07.07 0 0 1 .08 0l.37.3a.08.08 0 0 1 0 .13c-.6.34-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6.02-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42Z"></path></svg>
+              <span>Discord</span>
               <i class="social-dot" aria-hidden="true"></i>
             </button>
           </div>
@@ -289,63 +302,81 @@
       </article>
     </section>
   </main>
-
-
+<script src="js/effects.js?v=2" defer></script>
+  <script src="js/github-auth.js?v=11" defer></script>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-top">
         <div class="footer-intro">
           <a class="footer-brand" href="index.html" aria-label="USaD - Trang chủ">
-            <img src="logo and words.png?v=26" alt="USaD">
+            <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
           </a>
-          <p>Nền tảng thiết kế đa năng cho đội ngũ hiện đại: dữ liệu, sơ đồ, vector và biểu đồ trong một không gian an toàn.</p>
+          <p class="footer-description"><span class="lang-vi">USaD là không gian làm việc sáng tạo, hỗ trợ người dùng xây dựng, quản lý và phát triển các dự án công nghệ, dữ liệu và sơ đồ trong một môi trường thống nhất.</span><span class="lang-en">USaD is a creative workspace that helps people build, manage and grow technology, data and diagram projects in one unified environment.</span></p>
+          <p class="footer-meta">
+            <span class="footer-version"><span class="lang-vi">Phiên bản</span><span class="lang-en">Version</span> <strong>v1.5.0</strong></span>
+            <span class="footer-secure" data-footer-secure hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-7A1.5 1.5 0 0 1 5.5 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="lang-vi">Kết nối HTTPS đã mã hóa</span><span class="lang-en">Encrypted HTTPS connection</span>
+            </span>
+          </p>
         </div>
         <nav class="footer-columns" aria-label="Liên kết cuối trang">
           <section class="footer-group">
             <h2><span class="lang-vi">Giới thiệu</span><span class="lang-en">About</span></h2>
             <ul>
               <li><a href="about.html"><span class="lang-vi">Giới thiệu USaD</span><span class="lang-en">About USaD</span></a></li>
-              <li><a href="index.html#tools"><span class="lang-vi">Các công cụ</span><span class="lang-en">Tools</span></a></li>
+              <li><a href="index.html#features"><span class="lang-vi">Tính năng</span><span class="lang-en">Features</span></a></li>
+              <li><a href="index.html#tools"><span class="lang-vi">Công cụ</span><span class="lang-en">Tools</span></a></li>
               <li><a href="support.html#guide"><span class="lang-vi">Hướng dẫn sử dụng</span><span class="lang-en">User guide</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Cập nhật phiên bản</span><span class="lang-en">Release updates</span></a></li>
             </ul>
           </section>
           <section class="footer-group">
             <h2><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></h2>
             <ul>
-              <li><a href="terms.html"><span class="lang-vi">Điều khoản sử dụng</span><span class="lang-en">Terms of use</span></a></li>
-              <li><a href="privacy.html"><span class="lang-vi">Chính sách bảo mật</span><span class="lang-en">Privacy policy</span></a></li>
+              <li><a href="terms.html"><span class="lang-vi">Điều khoản sử dụng</span><span class="lang-en">Terms of service</span></a></li>
+              <li><a href="privacy.html"><span class="lang-vi">Chính sách quyền riêng tư</span><span class="lang-en">Privacy policy</span></a></li>
               <li><a href="cookies.html"><span class="lang-vi">Chính sách Cookie</span><span class="lang-en">Cookie policy</span></a></li>
+              <li><a href="security-policy.html"><span class="lang-vi">Chính sách Session và bảo mật</span><span class="lang-en">Session &amp; security policy</span></a></li>
+              <li><a href="data-deletion.html"><span class="lang-vi">Xóa dữ liệu cá nhân</span><span class="lang-en">Personal data deletion</span></a></li>
+              <li><button type="button" class="footer-link-button" data-consent-open><span class="lang-vi">Quản lý sự đồng ý</span><span class="lang-en">Manage consent</span></button></li>
             </ul>
           </section>
           <section class="footer-group">
-            <h2><span class="lang-vi">Thông báo</span><span class="lang-en">Updates</span></h2>
+            <h2><span class="lang-vi">Thông báo</span><span class="lang-en">Notices</span></h2>
             <ul>
               <li><a href="notifications.html#system"><span class="lang-vi">Thông báo hệ thống</span><span class="lang-en">System notices</span></a></li>
-              <li><a href="notifications.html#release"><span class="lang-vi">Cập nhật phiên bản</span><span class="lang-en">Version updates</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Lịch sử cập nhật</span><span class="lang-en">Release history</span></a></li>
               <li><a href="notifications.html#policy"><span class="lang-vi">Thay đổi chính sách</span><span class="lang-en">Policy changes</span></a></li>
+              <li><a href="notifications.html#status"><span class="lang-vi">Tình trạng dịch vụ</span><span class="lang-en">Service status</span></a></li>
             </ul>
           </section>
-          <section class="footer-group">
-            <h2><span class="lang-vi">Hỗ trợ</span><span class="lang-en">Support</span></h2>
+          <section class="footer-group footer-contact">
+            <h2><span class="lang-vi">Hỗ trợ &amp; liên hệ</span><span class="lang-en">Support &amp; contact</span></h2>
             <ul>
-              <li><a href="support.html#help"><span class="lang-vi">Trung tâm trợ giúp</span><span class="lang-en">Help center</span></a></li>
-              <li><a href="support.html#contact"><span class="lang-vi">Liên hệ hỗ trợ</span><span class="lang-en">Contact support</span></a></li>
-              <li><a href="support.html#report"><span class="lang-vi">Báo cáo sự cố</span><span class="lang-en">Report an issue</span></a></li>
+              <li><a href="tel:+84829893181">0829893181</a></li>
+              <li><a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a></li>
+              <li><a href="https://usad.duckdns.org" rel="noopener">usad.duckdns.org</a></li>
+              <li><button type="button" class="footer-link-button" data-footer-copy><span class="lang-vi">Sao chép thông tin liên hệ</span><span class="lang-en">Copy contact details</span></button></li>
             </ul>
+            <p class="footer-copy-feedback" data-footer-copy-feedback role="status" aria-live="polite"></p>
           </section>
         </nav>
       </div>
       <div class="footer-bottom">
         <a class="footer-brand footer-brand-small" href="index.html" aria-label="USaD - Trang chủ">
-          <img src="logo and words.png?v=26" alt="USaD">
+          <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
         </a>
-        <p class="footer-copyright">© 2026 USaD. <span class="lang-vi">Mọi quyền được bảo lưu.</span><span class="lang-en">All rights reserved.</span></p>
-        <span class="footer-badge"><span class="u-dot"></span><span>Kết nối được mã hóa HTTPS</span></span>
+        <p class="footer-copyright">© <span data-footer-year>2026</span> USaD. <span class="lang-vi">Mọi quyền được bảo lưu.</span><span class="lang-en">All rights reserved.</span></p>
+        <nav class="footer-legal-links" aria-label="Liên kết pháp lý nhanh">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <button type="button" class="footer-link-button" data-consent-open>Cookie Preferences</button>
+        </nav>
+        <span class="footer-language" data-footer-language>Tiếng Việt</span>
       </div>
     </div>
   </footer>
-  <script src="js/effects.js?v=2" defer></script>
-  <script src="js/github-auth.js?v=9" defer></script>
 </body>
 </html>
 

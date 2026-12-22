@@ -11,7 +11,9 @@ myproject/
 ├── workspace.html             # Không gian làm việc: tài khoản + Docker workspace 100 MB + tệp
 ├── admin/index.html           # Cổng quản trị riêng cho admin (không dùng Docker)
 ├── about.html                 # Giới thiệu USaD
-├── terms.html                 # Điều khoản sử dụng dạng bản nháp
+├── terms.html                 # Điều khoản sử dụng (Legal Center)
+├── security-policy.html       # Chính sách Session và bảo mật
+├── data-deletion.html         # Yêu cầu xóa dữ liệu cá nhân + hủy liên kết OAuth
 ├── privacy.html               # Thông tin quyền riêng tư
 ├── cookies.html               # Thông tin lưu trữ và cookie
 ├── notifications.html         # Thông báo, cập nhật và thay đổi chính sách
@@ -23,7 +25,8 @@ myproject/
 │   ├── info.css               # Giao diện dùng chung cho các trang thông tin
 │   ├── dashboard.css          # Giao diện workspace (KPI, Studio, tệp, chuông thông báo, cảnh báo 80%)
 │   ├── admin.css              # Giao diện riêng cổng quản trị: sidebar, KPI, biểu đồ, modal chi tiết
-│   └── footer.css             # Footer trên trang chủ và trang xác thực
+│   ├── footer.css             # Footer công khai dùng chung (5 khu vực)
+│   └── consent.css            # Consent Center (banner + hộp thoại tùy chọn)
 ├── assets/illustrations/      # 4 minh họa 2D SVG: database.svg, diagram.svg, vector.svg, chart.svg
 ├── js/
 │   ├── effects.js             # Canvas 2D effects, scroll reveal, counters, tilt, mobile nav
@@ -41,6 +44,7 @@ myproject/
 │   ├── registration.test.js   # Kiểm tra biểu mẫu đăng ký và đặc tả tài khoản
 │   ├── backend.test.js        # Kiểm tra validation, HMAC, bcrypt, kết nối DB
 │   ├── oauth.test.js          # Kiểm tra OAuth state, PKCE, authorize URL, tài liệu cấu hình
+│   ├── legal.test.js          # Kiểm tra Legal Center, policy version, consent/deletion backend
 │   ├── command-center.test.js # Giám sát host, thẻ CSC/MMD, presence, endpoint admin mới
 │   └── platform.test.js       # Kiểm tra workspace 100 MB, admin riêng, seed/RBAC, giao diện
 ├── server/                    # API Node.js + MariaDB (xem server/README.md)
@@ -48,8 +52,10 @@ myproject/
 ├── server/admin-card-service.js # Thẻ bảo mật admin CSC 4 số + MMD 6 số (HMAC-SHA-256)
 ├── server/presence-service.js   # Heartbeat chức năng, online/offline, thống kê sử dụng
 ├── server/security-event-service.js # Sự kiện bảo mật, dò mật khẩu, đa phiên
-├── server/oauth-service.js    # Google / Facebook / X OAuth 2.0 + PKCE
-├── server/OAUTH_SETUP.md      # Hướng dẫn lấy chứng chỉ và cấu hình OAuth
+├── server/oauth-service.js    # Google / Facebook / GitHub / Discord OAuth 2.0 + PKCE
+├── server/consent-service.js  # Consent records + append-only history
+├── server/account-deletion-service.js # Yêu cầu xóa dữ liệu cá nhân thật
+├── OAUTH_SETUP.md # Hướng dẫn lấy chứng chỉ và cấu hình OAuth
 ├── server/workspace/Dockerfile # Image workspace Alpine non-root
 ├── database/                  # Script SQL, migration và tài liệu thiết kế CSDL
 ├── logo.png                   # Biểu tượng trang/fav icon
@@ -75,25 +81,27 @@ myproject/
 - **Đăng nhập:** tên đăng nhập/email, mật khẩu, hiện/ẩn mật khẩu, lựa chọn “Ghi nhớ tôi” và phản hồi trạng thái thực từ API.
 - **Đăng ký:** tên đăng nhập, email, mật khẩu, xác nhận mật khẩu và checkbox đồng ý với chính sách/điều khoản. Mỗi trường có chú thích quy tắc ngay bên dưới và kiểm tra trực tiếp (3–32 ký tự cho username; mật khẩu ≥ 12 ký tự gồm hoa/thường/số/ký tự đặc biệt), báo lỗi cụ thể khi thiếu.
 - **Khôi phục mật khẩu:** các bước nhập email, nhập OTP sáu số và đặt lại mật khẩu, gọi API `/api/auth/password/forgot`, `/api/auth/password/verify-otp`, `/api/auth/password/reset`. Chưa có dịch vụ gửi email nên OTP được trả trong `devOtp` khi bật `USAD_OTP_DEV_MODE=1`.
-- **Đăng nhập mạng xã hội:** Facebook, Google và X gọi `/api/auth/oauth/{provider}/start`; trạng thái bật/tắt lấy từ `/api/auth/oauth/providers`. Khi chưa cấu hình client ID/secret, nút báo “chưa được cấu hình”.
+- **Đăng nhập mạng xã hội:** Google, Facebook, GitHub và Discord gọi `/api/auth/oauth/{provider}/start`; trạng thái bật/tắt lấy từ `/api/auth/oauth/providers`. Khi chưa cấu hình client ID/secret, nút báo “chưa được cấu hình”. X đã bị loại bỏ.
 - Các màn hình đăng nhập, đăng ký và khôi phục chuyển đổi bằng URL hash như `#signup` và `#forgot-password`; nút Back/Forward của trình duyệt được đồng bộ với màn hình.
 - Footer trên trang này giống footer trang chủ.
 - Tài khoản thật được tạo qua API: `users`, `user_credentials` (hash bcrypt), `user_roles`, `auth_challenges` (OTP HMAC-SHA-256), `auth_sessions` (SHA-256 token), `login_events`, `audit_logs`, `user_policy_acceptances`; OAuth lưu liên kết tại `user_external_identities`. Đăng nhập thành công đặt cookie `usad_session` (HttpOnly, Secure, SameSite=Lax). Khi API không khả dụng, biểu mẫu hiển thị lỗi kết nối; không tạo tài khoản cục bộ.
 
 ### Các trang thông tin
 
-`about.html`, `terms.html`, `privacy.html`, `cookies.html`, `notifications.html` và `support.html` dùng chung bố cục trong `css/info.css`.
+`about.html`, `terms.html`, `privacy.html`, `cookies.html`, `security-policy.html`, `data-deletion.html`, `notifications.html` và `support.html` dùng chung bố cục trong `css/info.css` và footer công khai.
 
-- Các trang này không có footer; điều hướng về trang chủ/công cụ nằm trong header.
+- Các trang này có footer công khai dùng chung; điều hướng nhanh về trang chủ/công cụ nằm trong header.
 - **Header cố định:** logo, liên kết về trang chủ/công cụ và điều khiển ngôn ngữ/chủ đề.
 - **Thẻ nội dung:** tiêu đề, mô tả, thông báo phạm vi và các mục nội dung của từng trang.
 - Bấm vùng nền bên ngoài thẻ nội dung sẽ quay về trang trước; nếu không có trang trước, trang chủ được mở. Liên kết, nút và phần nội dung không kích hoạt thao tác thoát này.
 - **Giới thiệu:** mô tả nền tảng hoàn chỉnh, bốn Studio, workspace 20 GB, bảo mật và OAuth.
 - **Điều khoản:** điều khoản sử dụng áp dụng cho website, tài khoản, nội dung và hỗ trợ.
 - **Bảo mật:** dữ liệu tài khoản, OAuth, MFA, audit log, quyền truy cập và liên hệ quyền riêng tư.
-- **Cookie:** cookie phiên `usad_session`, `usad_device`, `usad_oauth_state`, `usad_admin_session` và localStorage.
+- **Cookie/Consent:** cookie phiên `usad_session`, `usad_device`, `usad_oauth_state`, `usad_admin_session`; lưu trữ tùy chọn chỉ bật khi đồng ý; Consent Center ghi lịch sử vào `consent_records`/`consent_history`.
+- **Session & bảo mật:** mô tả phiên, OAuth, MFA/thẻ bảo mật, audit chain và hạ tầng Docker.
+- **Xóa dữ liệu cá nhân:** hủy liên kết Google/Facebook/GitHub/Discord, xóa dữ liệu OAuth và gửi yêu cầu xóa tài khoản/dữ liệu (duyệt tại cổng quản trị).
 - **Thông báo:** thông báo hệ thống, cập nhật phiên bản và thay đổi chính sách.
-- **Hỗ trợ:** hướng dẫn sử dụng, xử lý sự cố và liên hệ `support@usad.io.vn`.
+- **Hỗ trợ:** hướng dẫn sử dụng, xử lý sự cố và liên hệ `levudi2005@gmail.com` / `0829893181`.
 - Các trang này là nội dung tĩnh, đã được cập nhật theo hướng sản phẩm thương mại; nên rà soát pháp lý trước khi phát hành chính thức.
 
 ## 3. Vai trò của stylesheet
@@ -103,7 +111,7 @@ myproject/
 - `css/style.css` định dạng trang xác thực split-screen, các trường nhập, trạng thái biểu mẫu, OTP, nút OAuth và header cố định.
 - `css/info.css` định dạng sáu trang thông tin, thẻ nội dung, header cố định và bố cục responsive.
 - `css/dashboard.css` định dạng workspace tổng quan (KPI, Studio, tệp, thông báo) và cổng quản trị.
-- `css/footer.css` định dạng footer dùng trên `index.html` và `auth.html`.
+- `css/footer.css` định dạng footer công khai dùng chung; `css/consent.css` định dạng banner/hộp thoại Consent Center.
 - Font chữ giao diện dùng **Barlow Semi Condensed**; logo và ký hiệu nhận diện được giữ nguyên. Nếu font ngoài không tải được, CSS dùng sans-serif dự phòng.
 - Quy tắc về font và header được ghi chi tiết trong `README.md`.
 
@@ -113,7 +121,7 @@ myproject/
 
 - Chuyển nội dung trang chủ giữa tiếng Việt và tiếng Anh.
 - Chuyển giao diện sáng/tối.
-- Lưu lựa chọn ngôn ngữ (`usad_language`) và chủ đề (`usad_theme`) trong `localStorage`.
+- Lưu lựa chọn ngôn ngữ (`usad_language`) và chủ đề (`usad_theme`) trong `localStorage` khi mục Preferences được đồng ý (mặc định không lưu).
 
 ### `js/github-auth.js`
 

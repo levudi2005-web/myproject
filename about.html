@@ -6,9 +6,13 @@
   <meta name="description" content="Giới thiệu USaD — nền tảng thiết kế đa năng với bốn Studio, workspace 20 GB, bảo mật MFA và audit chain cho đội ngũ chuyên nghiệp.">
   <title data-vi="Giới thiệu USaD" data-en="About USaD">Giới thiệu USaD</title>
   <meta name="theme-color" content="#2877f5">
-  <script src="js/theme-sync.js?v=1"></script>
+  <script src="js/theme-sync.js?v=2"></script>
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="css/info.css?v=6">
+  <link rel="stylesheet" href="css/info.css?v=7">
+  <link rel="stylesheet" href="css/footer.css?v=5">
+  <link rel="stylesheet" href="css/consent.css?v=1">
+  <script src="js/consent.js?v=2" defer></script>
+  <script src="js/footer.js?v=1" defer></script>
 </head>
 <body data-dismiss-on-outside-click>
   <div class="info-shell">
@@ -37,7 +41,7 @@
       <p class="info-lead"><span class="lang-vi">USaD giới thiệu các công cụ thiết kế và trực quan hóa thông tin qua một giao diện web gọn gàng.</span><span class="lang-en">USaD presents design and information-visualization tools through a simple web interface.</span></p>
       <aside class="info-notice">
         <strong><span class="lang-vi">Nền tảng hoàn chỉnh</span><span class="lang-en">A complete platform</span></strong>
-        <p><span class="lang-vi">USaD vận hành backend xác thực Node.js + MariaDB tại <code>/api/...</code>, không gian làm việc tại <code>/workspace.html</code> với Docker workspace riêng và hạn mức 100 MB nằm trong kho dùng chung 20 GB, cổng quản trị tách biệt có MFA và audit chain SHA-256, cùng bốn Studio chạy trực tiếp trên trình duyệt: Database Studio, Diagram Studio, Vector Studio và Chart Studio. Hệ thống hỗ trợ đăng nhập Google, Facebook và X qua OAuth 2.0 / OpenID Connect ngay khi quản trị viên cấu hình client ID và secret.</span><span class="lang-en">USaD runs a Node.js + MariaDB authentication backend at <code>/api/...</code>, a workspace at <code>/workspace.html</code> with an isolated Docker workspace and a 100 MB quota inside the shared 20 GB pool, a separate admin portal with MFA and a SHA-256 audit chain, plus four browser-based Studios: Database Studio, Diagram Studio, Vector Studio and Chart Studio. Google, Facebook and X sign-in over OAuth 2.0 / OpenID Connect is ready as soon as an administrator configures the client ID and secret.</span></p>
+        <p><span class="lang-vi">USaD vận hành backend xác thực Node.js + MariaDB tại <code>/api/...</code>, không gian làm việc tại <code>/workspace.html</code> với Docker workspace riêng và hạn mức 100 MB nằm trong kho dùng chung 20 GB, cổng quản trị tách biệt có MFA và audit chain SHA-256, cùng bốn Studio chạy trực tiếp trên trình duyệt: Database Studio, Diagram Studio, Vector Studio và Chart Studio. Hệ thống hỗ trợ đăng nhập Google, Facebook, GitHub và Discord qua OAuth 2.0 / OpenID Connect ngay khi quản trị viên cấu hình client ID và secret.</span><span class="lang-en">USaD runs a Node.js + MariaDB authentication backend at <code>/api/...</code>, a workspace at <code>/workspace.html</code> with an isolated Docker workspace and a 100 MB quota inside the shared 20 GB pool, a separate admin portal with MFA and a SHA-256 audit chain, plus four browser-based Studios: Database Studio, Diagram Studio, Vector Studio and Chart Studio. Google, Facebook, GitHub and Discord sign-in over OAuth 2.0 / OpenID Connect is ready as soon as an administrator configures the client ID and secret.</span></p>
       </aside>
       <section class="info-section">
         <h2><span class="lang-vi">Các công cụ được giới thiệu</span><span class="lang-en">Tools presented</span></h2>
@@ -50,10 +54,83 @@
       </section>
       <section class="info-section">
         <h2><span class="lang-vi">Thông tin vận hành</span><span class="lang-en">Operational information</span></h2>
-        <p><span class="lang-vi">Dịch vụ được vận hành bởi đội ngũ USaD trên hạ tầng máy chủ riêng tại <code>usad.duckdns.org</code>. Mọi kết nối được mã hóa HTTPS; dữ liệu tài khoản và tệp workspace được lưu trên máy chủ của hệ thống. Yêu cầu hỗ trợ, hợp tác hoặc xử lý dữ liệu vui lòng gửi tới <a href="mailto:support@usad.io.vn">support@usad.io.vn</a>.</span><span class="lang-en">The service is operated by the USaD team on its own server infrastructure at <code>usad.duckdns.org</code>. All traffic is encrypted with HTTPS; account data and workspace files are stored on system servers. For support, partnerships or data requests, contact <a href="mailto:support@usad.io.vn">support@usad.io.vn</a>.</span></p>
+        <p><span class="lang-vi">Dịch vụ được vận hành bởi đội ngũ USaD trên hạ tầng máy chủ riêng tại <code>usad.duckdns.org</code>. Mọi kết nối được mã hóa HTTPS; dữ liệu tài khoản và tệp workspace được lưu trên máy chủ của hệ thống. Yêu cầu hỗ trợ, hợp tác hoặc xử lý dữ liệu vui lòng gửi tới <a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a>.</span><span class="lang-en">The service is operated by the USaD team on its own server infrastructure at <code>usad.duckdns.org</code>. All traffic is encrypted with HTTPS; account data and workspace files are stored on system servers. For support, partnerships or data requests, contact <a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a>.</span></p>
       </section>
     </main>
   </div>
-  <script src="js/info.js?v=3" defer></script>
+  <script src="js/info.js?v=4" defer></script>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <a class="footer-brand" href="index.html" aria-label="USaD - Trang chủ">
+            <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
+          </a>
+          <p class="footer-description"><span class="lang-vi">USaD là không gian làm việc sáng tạo, hỗ trợ người dùng xây dựng, quản lý và phát triển các dự án công nghệ, dữ liệu và sơ đồ trong một môi trường thống nhất.</span><span class="lang-en">USaD is a creative workspace that helps people build, manage and grow technology, data and diagram projects in one unified environment.</span></p>
+          <p class="footer-meta">
+            <span class="footer-version"><span class="lang-vi">Phiên bản</span><span class="lang-en">Version</span> <strong>v1.5.0</strong></span>
+            <span class="footer-secure" data-footer-secure hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-7A1.5 1.5 0 0 1 5.5 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="lang-vi">Kết nối HTTPS đã mã hóa</span><span class="lang-en">Encrypted HTTPS connection</span>
+            </span>
+          </p>
+        </div>
+        <nav class="footer-columns" aria-label="Liên kết cuối trang">
+          <section class="footer-group">
+            <h2><span class="lang-vi">Giới thiệu</span><span class="lang-en">About</span></h2>
+            <ul>
+              <li><a href="about.html"><span class="lang-vi">Giới thiệu USaD</span><span class="lang-en">About USaD</span></a></li>
+              <li><a href="index.html#features"><span class="lang-vi">Tính năng</span><span class="lang-en">Features</span></a></li>
+              <li><a href="index.html#tools"><span class="lang-vi">Công cụ</span><span class="lang-en">Tools</span></a></li>
+              <li><a href="support.html#guide"><span class="lang-vi">Hướng dẫn sử dụng</span><span class="lang-en">User guide</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Cập nhật phiên bản</span><span class="lang-en">Release updates</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></h2>
+            <ul>
+              <li><a href="terms.html"><span class="lang-vi">Điều khoản sử dụng</span><span class="lang-en">Terms of service</span></a></li>
+              <li><a href="privacy.html"><span class="lang-vi">Chính sách quyền riêng tư</span><span class="lang-en">Privacy policy</span></a></li>
+              <li><a href="cookies.html"><span class="lang-vi">Chính sách Cookie</span><span class="lang-en">Cookie policy</span></a></li>
+              <li><a href="security-policy.html"><span class="lang-vi">Chính sách Session và bảo mật</span><span class="lang-en">Session &amp; security policy</span></a></li>
+              <li><a href="data-deletion.html"><span class="lang-vi">Xóa dữ liệu cá nhân</span><span class="lang-en">Personal data deletion</span></a></li>
+              <li><button type="button" class="footer-link-button" data-consent-open><span class="lang-vi">Quản lý sự đồng ý</span><span class="lang-en">Manage consent</span></button></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Thông báo</span><span class="lang-en">Notices</span></h2>
+            <ul>
+              <li><a href="notifications.html#system"><span class="lang-vi">Thông báo hệ thống</span><span class="lang-en">System notices</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Lịch sử cập nhật</span><span class="lang-en">Release history</span></a></li>
+              <li><a href="notifications.html#policy"><span class="lang-vi">Thay đổi chính sách</span><span class="lang-en">Policy changes</span></a></li>
+              <li><a href="notifications.html#status"><span class="lang-vi">Tình trạng dịch vụ</span><span class="lang-en">Service status</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group footer-contact">
+            <h2><span class="lang-vi">Hỗ trợ &amp; liên hệ</span><span class="lang-en">Support &amp; contact</span></h2>
+            <ul>
+              <li><a href="tel:+84829893181">0829893181</a></li>
+              <li><a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a></li>
+              <li><a href="https://usad.duckdns.org" rel="noopener">usad.duckdns.org</a></li>
+              <li><button type="button" class="footer-link-button" data-footer-copy><span class="lang-vi">Sao chép thông tin liên hệ</span><span class="lang-en">Copy contact details</span></button></li>
+            </ul>
+            <p class="footer-copy-feedback" data-footer-copy-feedback role="status" aria-live="polite"></p>
+          </section>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a class="footer-brand footer-brand-small" href="index.html" aria-label="USaD - Trang chủ">
+          <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
+        </a>
+        <p class="footer-copyright">© <span data-footer-year>2026</span> USaD. <span class="lang-vi">Mọi quyền được bảo lưu.</span><span class="lang-en">All rights reserved.</span></p>
+        <nav class="footer-legal-links" aria-label="Liên kết pháp lý nhanh">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <button type="button" class="footer-link-button" data-consent-open>Cookie Preferences</button>
+        </nav>
+        <span class="footer-language" data-footer-language>Tiếng Việt</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

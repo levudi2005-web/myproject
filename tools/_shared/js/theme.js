@@ -3,6 +3,26 @@
 const listeners = new Set();
 let current = "light";
 
+// Optional preference storage is only written when the visitor granted the
+// "preferences" category in the USaD Consent Center (same-origin localStorage).
+function preferencesAllowed() {
+  try {
+    const raw = localStorage.getItem("usad_cookie_consent");
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    return Boolean(
+      parsed &&
+        parsed.policyVersion === "2026-12-21" &&
+        parsed.choices &&
+        parsed.choices.preferences === true &&
+        parsed.choices.analytics !== true &&
+        parsed.choices.marketing !== true
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function getTheme() {
   return current;
 }
@@ -12,7 +32,7 @@ export function applyTheme(theme, { persist = true } = {}) {
   document.documentElement.dataset.theme = current;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", current === "dark" ? "#060c19" : "#2877f5");
-  if (persist) {
+  if (persist && preferencesAllowed()) {
     try {
       localStorage.setItem("usad_theme", current);
     } catch {
@@ -39,10 +59,12 @@ export function toggleTheme() {
 
 export function initTheme() {
   let saved = "light";
-  try {
-    saved = localStorage.getItem("usad_theme") === "dark" ? "dark" : "light";
-  } catch {
-    saved = "light";
+  if (preferencesAllowed()) {
+    try {
+      saved = localStorage.getItem("usad_theme") === "dark" ? "dark" : "light";
+    } catch {
+      saved = "light";
+    }
   }
   applyTheme(saved, { persist: false });
   document.querySelectorAll("button[data-theme]").forEach((button) => {
@@ -51,7 +73,9 @@ export function initTheme() {
     button.addEventListener("click", () => applyTheme(button.getAttribute("data-theme")));
   });
   window.addEventListener("storage", (event) => {
-    if (event.key === "usad_theme" && event.newValue) applyTheme(event.newValue, { persist: false });
+    if (event.key === "usad_theme" && event.newValue && preferencesAllowed()) {
+      applyTheme(event.newValue, { persist: false });
+    }
   });
   return current;
 }

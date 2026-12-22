@@ -1,13 +1,13 @@
 # USaD
 
-USaD có trang chủ giới thiệu các công cụ thiết kế, trang đăng nhập người dùng tại `/auth.html` và không gian làm việc tại `/workspace.html`. Giao diện hỗ trợ tiếng Việt/tiếng Anh, chủ đề sáng/tối, đăng nhập, đăng ký và khôi phục mật khẩu. Biểu mẫu xác thực gọi API Node.js tại `/api/...` (thư mục `server/`) lưu dữ liệu trong MariaDB (schema `usad` trên VPS); không còn chế độ mô phỏng khi API không khả dụng. Mỗi tài khoản người dùng được cấp một Docker workspace riêng giới hạn 100 MB; tài khoản quản trị dùng cổng `/admin/` riêng và không sử dụng Docker. Footer chỉ xuất hiện trên trang chủ và trang đăng nhập.
+USaD có trang chủ giới thiệu các công cụ thiết kế, trang đăng nhập người dùng tại `/auth.html` và không gian làm việc tại `/workspace.html`. Giao diện hỗ trợ tiếng Việt/tiếng Anh, chủ đề sáng/tối, đăng nhập, đăng ký và khôi phục mật khẩu. Biểu mẫu xác thực gọi API Node.js tại `/api/...` (thư mục `server/`) lưu dữ liệu trong MariaDB (schema `usad` trên VPS); không còn chế độ mô phỏng khi API không khả dụng. Mỗi tài khoản người dùng được cấp một Docker workspace riêng giới hạn 100 MB; tài khoản quản trị dùng cổng `/admin/` riêng và không sử dụng Docker. Footer chuyên nghiệp xuất hiện đồng nhất trên mọi trang công khai (trang chủ, đăng nhập, giới thiệu, pháp lý, thông báo, hỗ trợ); trang workspace và cổng quản trị có bố cục riêng, không dùng footer công khai. Hệ thống có Legal Center công khai, Consent Center lưu lịch sử đồng ý và hỗ trợ đăng nhập Google, Facebook, GitHub, Discord.
 
 ## Công nghệ
 
 - Frontend: HTML5, CSS3 và JavaScript thuần.
 - Backend: Node.js 18 (thư mục `server/`, không dùng framework), MariaDB 10.11 với connector `mariadb` và `bcryptjs`.
 - Biểu mẫu đăng nhập/đăng ký/khôi phục gửi JSON tới `/api/auth/...`; mật khẩu chỉ lưu dạng hash bcrypt, OTP lưu dạng HMAC-SHA-256, token phiên lưu dạng SHA-256. Ngôn ngữ và chủ đề vẫn lưu trong `localStorage`. Chi tiết API, cấu hình và vận hành xem `server/README.md`.
-- Dữ liệu nằm trong MariaDB `usad` (44 bảng, 3 view) khởi tạo từ các script trong `database/`.
+- Dữ liệu nằm trong MariaDB `usad` (53 bảng, 3 view trên VPS hiện tại: baseline trong `database/` + migration V001–V007 cho hardening, workspace, OAuth, Legal Center/Consent và đồng bộ băm Cookie Policy).
 
 ## Cấu trúc
 
@@ -38,8 +38,10 @@ tests/registration.test.js
 tests/backend.test.js
 tests/platform.test.js
 server/                  # API Node.js + kết nối MariaDB (xem server/README.md)
-server/oauth-service.js  # OAuth 2.0 / OpenID Connect: Google, Facebook, X (PKCE, state HMAC)
-server/OAUTH_SETUP.md    # Hướng dẫn lấy chứng chỉ và cấu hình đăng nhập xã hội
+server/oauth-service.js  # OAuth 2.0 / OpenID Connect: Google, Facebook, GitHub, Discord (PKCE, state HMAC)
+server/consent-service.js # Consent ledger: consent_records + consent_history (append-only)
+server/account-deletion-service.js # Yêu cầu xóa dữ liệu cá nhân, xóa thật + duyệt ở admin
+OAUTH_SETUP.md # Hướng dẫn lấy chứng chỉ và cấu hình đăng nhập xã hội
 server/.env.example      # Mẫu biến môi trường đầy đủ (không chứa secret thật)
 server/workspace/        # Dockerfile image workspace tối giản (Alpine, non-root)
 database/                # Script SQL, migration, seed tài khoản và tài liệu thiết kế CSDL
@@ -70,15 +72,16 @@ Header phải luôn cố định ở đầu màn hình trên tất cả trang, k
 ## Luồng và chức năng
 
 - Chuyển đổi tiếng Việt/tiếng Anh và giao diện sáng/tối.
-- Footer trên trang chủ và đăng nhập liên kết tới các trang giới thiệu, chính sách, thông báo và hỗ trợ. Các trang thông tin có chung giao diện, ngôn ngữ và chủ đề; không có footer.
-- Nội dung pháp lý, kênh liên hệ (`support@usad.io.vn`) và thông tin vận hành đã được cập nhật theo hướng sản phẩm thương mại; nên rà soát lại với tư vấn pháp lý trước khi phát hành chính thức.
+- Footer chuyên nghiệp dùng chung trên mọi trang công khai, gồm 5 khu vực (thương hiệu + phiên bản + HTTPS, Giới thiệu, Pháp lý, Thông báo, Hỗ trợ & liên hệ), tự cập nhật năm, hiển thị ngôn ngữ hiện tại, sao chép thông tin liên hệ và mở Consent Center từ nút Cookie Preferences. Trang workspace và admin không dùng footer công khai.
+- Legal Center (Điều khoản, Quyền riêng tư, Cookie, Session & bảo mật, Xóa dữ liệu cá nhân), Consent Center và kênh liên hệ (`levudi2005@gmail.com`, `0829893181`) đã được cập nhật; nội dung đối chiếu nguyên tắc Luật BDTTPCN 91/2025/QH15 và Nghị định 356/2025/NĐ-CP nhưng chưa phải chứng nhận tuân thủ — chủ dự án cần rà soát với tư vấn pháp lý trước khi phát hành chính thức.
 - Trang chủ giới thiệu Database Studio, Diagram Studio, Vector Studio và Chart Studio; nút bắt đầu mở `/workspace.html` (chuyển tới đăng nhập nếu chưa có phiên), thẻ Database Studio mở trực tiếp `/tools/database-studio/`, thẻ Diagram Studio mở trực tiếp `/tools/diagram-studio/`, hai thẻ còn lại mở workspace. Khu vực **Thư viện** (`#gallery`) trưng bày 4 minh họa SVG gốc cho sơ đồ, dashboard, ấn phẩm vector và lược đồ dữ liệu với hiệu ứng hover/reveal, có bản địa hóa VI/EN.
 - Nhập tên đăng nhập, nhập mật khẩu và hiện/ẩn mật khẩu.
 - Nút đăng nhập gửi `POST /api/auth/login`; thành công sẽ tạo phiên trong `auth_sessions` và cookie `usad_session` (hoặc 30 ngày khi chọn “Ghi nhớ tôi”), đồng thời khởi động Docker workspace 100 MB của tài khoản và chuyển thẳng tới `/workspace.html` (hoặc tham số `next` an toàn).
 - Tài khoản có vai trò `admin`/`super_admin` bị từ chối tại `POST /api/auth/login` (`403 admin_portal_required`); trang `/auth.html` không có biểu mẫu hay liên kết đăng nhập quản trị. Admin đăng nhập tại cổng riêng `/admin/` qua `POST /api/admin/login`.
 - Màn hình đăng ký kiểm tra trường bắt buộc, email, độ mạnh/độ khớp mật khẩu rồi gửi `POST /api/auth/register`; tài khoản mới ở trạng thái `pending_verification`.
 - Màn hình khôi phục mật khẩu gọi `/api/auth/password/forgot`, xác thực OTP và đặt lại mật khẩu qua `/api/auth/password/reset`.
-- Các nút Facebook, Google và X trên đăng nhập/đăng ký gọi luồng OAuth 2.0 / OpenID Connect thật (`/api/auth/oauth/{provider}/start` → callback), dùng state HMAC + cookie HttpOnly, PKCE S256 cho Google/X, tạo hoặc liên kết `user_external_identities` và phiên người dùng. Khi chưa điền client ID/secret, nút hiển thị trạng thái “chưa được cấu hình”. Xem hướng dẫn lấy chứng chỉ tại `server/OAUTH_SETUP.md` và mẫu biến môi trường `server/.env.example`.
+- Các nút Google, Facebook, GitHub và Discord trên đăng nhập/đăng ký gọi luồng OAuth 2.0 / OpenID Connect thật (`/api/auth/oauth/{provider}/start` → callback), dùng state HMAC + cookie HttpOnly, PKCE S256 cho Google/Discord, xác minh ID token Google qua JWKS, xác minh token Facebook qua `debug_token`, lấy email đã xác minh từ GitHub `/user/emails` và Discord `verified`, tạo hoặc liên kết `user_external_identities` và phiên người dùng. Không tạo email giả: thiếu email đã xác minh sẽ báo `oauth_email_missing`. Khi chưa điền client ID/secret, nút hiển thị trạng thái “chưa được cấu hình”. Xem hướng dẫn lấy chứng chỉ tại `OAUTH_SETUP.md` và mẫu biến môi trường `server/.env.example`.
+- Trang `/workspace.html` có thẻ **Tài khoản liên kết** để xem, liên kết và hủy liên kết Google/Facebook/GitHub/Discord (`GET /api/auth/linked-accounts`, `POST|DELETE /api/auth/oauth/{provider}/link`); không thể hủy liên kết phương thức đăng nhập cuối cùng.
 - Sau khi đăng ký, người dùng nhập OTP 6 số đã tạo trong `auth_challenges` (HMAC-SHA-256, hạn 5 phút, tối đa 5 lần thử); xác thực thành công sẽ kích hoạt tài khoản. Chưa có dịch vụ gửi email nên API trả OTP trong trường `devOtp` khi bật `USAD_OTP_DEV_MODE=1`.
 - Khi API không khả dụng, biểu mẫu hiển thị lỗi kết nối; không tạo tài khoản hay đăng nhập giả trong `localStorage`.
 - Liên kết tạo tài khoản, quên mật khẩu và quay lại đăng nhập chuyển giữa các màn hình tĩnh bằng URL hash.
@@ -169,7 +172,7 @@ cần `npx playwright install chromium`). Nginx cần chặn `/tools/diagram-stu
 apt-get install -y docker.io
 docker build -t usad-workspace:1.0 server/workspace
 
-# Áp migration + seed tài khoản (idempotent)
+# Áp migration (V001–V007; V006 tạo bảng consent/deletion + policy 2026-12-21, V007 đồng bộ băm Cookie Policy) + seed tài khoản (idempotent)
 mysql < database/11_workspaces_and_admin.sql
 mysql < database/10_seed_accounts.sql
 ```
@@ -201,7 +204,7 @@ Trên VPS, backend chạy nền bằng `usad-backend.service` và được Nginx
 Chạy kiểm thử bằng Node.js tích hợp sẵn:
 
 ```sh
-node --test tests/          # 37 test: footer, đăng ký, backend, OAuth, nền tảng/workspace
+node --test tests/          # 51 test: footer/legal/consent, đăng ký, backend, OAuth, nền tảng/workspace
 cd tools/database-studio && npm test   # 63 test Database Studio
 cd tools/diagram-studio && npm test    # 60 test Diagram Studio
 ```

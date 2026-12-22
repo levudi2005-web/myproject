@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Không gian làm việc USaD: tổng quan tài khoản, Docker workspace, tệp và 4 Studio thiết kế.">
   <meta name="theme-color" content="#2877f5">
-  <script src="js/theme-sync.js?v=1"></script>
+  <script src="js/theme-sync.js?v=2"></script>
   <title data-vi="Không gian làm việc | USaD" data-en="Workspace | USaD">Không gian làm việc | USaD</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="stylesheet" href="css/usad.css?v=3">
-  <link rel="stylesheet" href="css/dashboard.css?v=4">
+  <link rel="stylesheet" href="css/dashboard.css?v=6">
+  <link rel="stylesheet" href="css/consent.css?v=1">
+  <script src="js/consent.js?v=2" defer></script>
 </head>
 <body class="dash-page">
   <header class="dash-header">
@@ -217,7 +219,7 @@
         </div>
 
 
-        <aside class="dash-side">
+        <section class="account-grid" aria-label="Tài khoản và bảo mật">
           <section class="dash-card account-card">
             <div class="card-heading">
               <div>
@@ -258,6 +260,66 @@
             <p class="form-feedback" id="workspace-last-error" data-kind="error" hidden></p>
           </section>
 
+          <section class="dash-card dash-tip">
+            <div class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6.3v5.2c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V6.3L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="m8.8 12.2 2.1 2.1 4.4-4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <h2 data-i18n="overview.tipTitle">Mẹo bảo mật</h2>
+            <p data-i18n="overview.tipBody">Mọi tệp bạn tải lên đều nằm trong container riêng. Hãy đăng xuất khi dùng máy chung và xóa các tệp không còn cần thiết để giữ hạn mức luôn thoáng.</p>
+          </section>
+
+          <section class="dash-card" id="linked-accounts-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-eyebrow" data-i18n="linked.eyebrow">Bảo mật</p>
+                <h2 data-i18n="linked.title">Tài khoản liên kết</h2>
+              </div>
+            </div>
+            <p class="dash-muted small" data-i18n="linked.note">Liên kết Google, Facebook, GitHub hoặc Discord để đăng nhập nhanh. Email đã xác minh của nhà cung cấp được dùng để nhận diện tài khoản.</p>
+            <ul class="linked-list" id="linked-accounts-list"></ul>
+            <p class="form-feedback" id="linked-accounts-feedback" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="dash-card" id="sessions-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-eyebrow" data-i18n="sessions.eyebrow">Bảo mật</p>
+                <h2 data-i18n="sessions.title">Phiên đăng nhập</h2>
+              </div>
+              <button id="sessions-logout-others" class="ghost-button mini-button" type="button" data-i18n="sessions.logoutOthers">Đăng xuất thiết bị khác</button>
+            </div>
+            <p class="dash-muted small" data-i18n="sessions.note">Đây là các thiết bị đang đăng nhập vào tài khoản của bạn. Hãy thu hồi phiên bạn không nhận ra.</p>
+            <ul class="linked-list" id="sessions-list"></ul>
+            <p class="dash-empty" id="sessions-empty" hidden data-i18n="sessions.empty">Không có phiên nào đang hoạt động.</p>
+            <p class="form-feedback" id="sessions-feedback" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="dash-card" id="change-password-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-eyebrow" data-i18n="password.eyebrow">Bảo mật</p>
+                <h2 data-i18n="password.title">Đổi mật khẩu</h2>
+              </div>
+            </div>
+            <p class="dash-muted small" data-i18n="password.note">Sau khi đổi mật khẩu, mọi thiết bị khác sẽ bị đăng xuất.</p>
+            <form class="stack-form" id="change-password-form" method="post" novalidate>
+              <div class="field">
+                <label for="current-password" data-i18n="password.current">Mật khẩu hiện tại</label>
+                <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" placeholder="••••••••••••" required>
+              </div>
+              <div class="field">
+                <label for="new-password" data-i18n="password.new">Mật khẩu mới</label>
+                <input id="new-password" name="newPassword" type="password" minlength="12" autocomplete="new-password" placeholder="Ít nhất 12 ký tự, đủ loại ký tự" required>
+              </div>
+              <div class="field">
+                <label for="confirm-new-password" data-i18n="password.confirm">Nhập lại mật khẩu mới</label>
+                <input id="confirm-new-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu mới" required>
+              </div>
+              <p class="field-hint" data-i18n="password.hint">Tối thiểu 12 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.</p>
+              <button class="primary-button" id="change-password-submit" type="submit" data-i18n="password.submit">Cập nhật mật khẩu</button>
+            </form>
+            <p class="form-feedback" id="change-password-feedback" role="status" aria-live="polite"></p>
+          </section>
 
           <section class="dash-card" id="notifications-card">
             <div class="card-heading">
@@ -272,21 +334,14 @@
             <p class="form-feedback" id="notifications-feedback" role="status" aria-live="polite"></p>
           </section>
 
-          <section class="dash-card dash-tip">
-            <div class="tip-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6.3v5.2c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V6.3L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="m8.8 12.2 2.1 2.1 4.4-4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            </div>
-            <h2 data-i18n="overview.tipTitle">Mẹo bảo mật</h2>
-            <p data-i18n="overview.tipBody">Mọi tệp bạn tải lên đều nằm trong container riêng. Hãy đăng xuất khi dùng máy chung và xóa các tệp không còn cần thiết để giữ hạn mức luôn thoáng.</p>
-          </section>
-        </aside>
+        </section>
       </div>
     </div>
   </main>
 
   <script src="js/effects.js?v=2" defer></script>
   <script src="js/presence.js?v=1" data-feature="workspace" defer></script>
-  <script src="js/workspace.js?v=4" defer></script>
+  <script src="js/workspace.js?v=6" defer></script>
 </body>
 </html>
 

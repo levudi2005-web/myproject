@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Chính sách Cookie USaD: cookie phiên đăng nhập, OAuth state, ghi nhớ thiết bị và lưu trữ localStorage.">
+  <meta name="description" content="Chính sách Cookie USaD: phân loại cookie thiết yếu và tùy chọn, khác biệt Cookie và Session, Consent Center, lịch sử đồng ý và cách rút lại đồng ý.">
   <title data-vi="Chính sách Cookie" data-en="Cookie policy">Chính sách Cookie</title>
   <meta name="theme-color" content="#2877f5">
-  <script src="js/theme-sync.js?v=1"></script>
+  <script src="js/theme-sync.js?v=2"></script>
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="css/info.css?v=6">
+  <link rel="stylesheet" href="css/info.css?v=7">
+  <link rel="stylesheet" href="css/footer.css?v=5">
+  <link rel="stylesheet" href="css/consent.css?v=1">
 </head>
 <body data-dismiss-on-outside-click>
   <div class="info-shell">
@@ -16,7 +18,8 @@
       <a class="info-brand" href="index.html" aria-label="USaD"><img src="logo and words.png?v=26" alt="USaD"></a>
       <nav class="info-nav" aria-label="Điều hướng">
         <a href="index.html"><span class="lang-vi">Trang chủ</span><span class="lang-en">Home</span></a>
-        <a href="index.html#tools"><span class="lang-vi">Các công cụ</span><span class="lang-en">Tools</span></a>
+        <a href="privacy.html"><span class="lang-vi">Quyền riêng tư</span><span class="lang-en">Privacy</span></a>
+        <a href="security-policy.html"><span class="lang-vi">Bảo mật</span><span class="lang-en">Security</span></a>
       </nav>
       <div class="info-controls">
         <div class="info-language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
@@ -32,34 +35,147 @@
     <main class="info-content">
       <p class="info-eyebrow"><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></p>
       <h1><span class="lang-vi">Chính sách Cookie</span><span class="lang-en">Cookie policy</span></h1>
-      <p class="info-lead"><span class="lang-vi">Chính sách này liệt kê các cookie thiết yếu và dữ liệu lưu trong trình duyệt mà USaD sử dụng để vận hành đăng nhập, bảo mật và ghi nhớ tùy chọn giao diện.</span><span class="lang-en">This policy lists the essential cookies and browser storage USaD uses to operate sign-in, security and interface preferences.</span></p>
+      <p class="info-lead"><span class="lang-vi">Chính sách này liệt kê từng cookie thiết yếu, lưu trữ tùy chọn, Consent Center và cách bạn thay đổi hoặc rút lại sự đồng ý. Phiên bản 2026-12-21, cập nhật 21/12/2026.</span><span class="lang-en">This policy lists every essential cookie, optional storage, the Consent Center and how to change or withdraw consent. Version 2026-12-21, updated 21 December 2026.</span></p>
       <aside class="info-notice">
-        <strong><span class="lang-vi">Không có cookie quảng cáo</span><span class="lang-en">No advertising cookies</span></strong>
-        <p><span class="lang-vi">USaD không đặt cookie theo dõi của bên thứ ba và không dùng cookie cho quảng cáo. Các cookie dưới đây là cookie thiết yếu để xác thực và bảo vệ phiên.</span><span class="lang-en">USaD does not set third-party tracking cookies and uses no advertising cookies. The cookies below are essential for authentication and session security.</span></p>
+        <strong><span class="lang-vi">Không có cookie quảng cáo hay phân tích</span><span class="lang-en">No advertising or analytics cookies</span></strong>
+        <p><span class="lang-vi">USaD không đặt cookie theo dõi của bên thứ ba, không dùng cookie quảng cáo và chưa triển khai công cụ phân tích. Cookie thiết yếu luôn hoạt động; lưu trữ tùy chọn (ngôn ngữ/chủ đề) mặc định TẮT và chỉ bật sau khi bạn đồng ý.</span><span class="lang-en">USaD sets no third-party tracking cookies, uses no advertising cookies and has not deployed analytics. Essential cookies always run; optional preference storage is OFF by default and only enabled after you consent.</span></p>
       </aside>
       <section class="info-section">
-        <h2><span class="lang-vi">Cookie do máy chủ thiết lập</span><span class="lang-en">Cookies set by the server</span></h2>
+        <h2><span class="lang-vi">1. Cookie và Session khác nhau thế nào?</span><span class="lang-en">1. Cookie vs Session</span></h2>
+        <p><span class="lang-vi"><strong>Cookie</strong> là dữ liệu nhỏ lưu trong trình duyệt và gửi kèm mỗi yêu cầu HTTP. <strong>Session</strong> là trạng thái đăng nhập được lưu trên máy chủ (bảng <code>auth_sessions</code>). Với USaD, cookie <code>usad_session</code> chỉ mang token ngẫu nhiên; máy chủ lưu băm SHA-256 của token để nhận diện phiên. Xóa cookie phiên sẽ đăng xuất bạn; xóa cookie quảng cáo không tồn tại vì USaD không tạo chúng. Chi tiết bảo mật phiên ở <a href="security-policy.html">Chính sách Session và bảo mật</a>.</span><span class="lang-en"><strong>A cookie</strong> is small data stored in the browser and sent with every HTTP request. <strong>A session</strong> is sign-in state stored on the server (<code>auth_sessions</code>). In USaD the <code>usad_session</code> cookie only carries a random token; the server stores the token's SHA-256 hash to recognise the session. Clearing the session cookie signs you out; there are no advertising cookies to clear because USaD does not create them. Session security details are in the <a href="security-policy.html">Session &amp; Security Policy</a>.</span></p>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">2. Phân loại cookie và lưu trữ</span><span class="lang-en">2. Cookie and storage categories</span></h2>
         <ul>
-          <li><span class="lang-vi"><code>usad_session</code> — phiên đăng nhập người dùng (HttpOnly, Secure, SameSite=Lax; 12 giờ, hoặc 30 ngày khi chọn “Ghi nhớ tôi”). Xóa khi đăng xuất hoặc đặt lại mật khẩu.</span><span class="lang-en"><code>usad_session</code> — user sign-in session (HttpOnly, Secure, SameSite=Lax; 12 hours, or 30 days with “Remember me”). Cleared on sign-out or password reset.</span></li>
-          <li><span class="lang-vi"><code>usad_device</code> — chỉ đặt khi chọn “Ghi nhớ tôi”; máy chủ chỉ lưu băm của mã thiết bị trong bảng <code>remembered_devices</code>.</span><span class="lang-en"><code>usad_device</code> — set only with “Remember me”; the server stores only the device token hash in <code>remembered_devices</code>.</span></li>
-          <li><span class="lang-vi"><code>usad_oauth_state</code> — cookie tạm 10 phút (HttpOnly, Path=/api/auth/oauth) bảo vệ luồng đăng nhập Google/Facebook/X trước CSRF và lưu PKCE verifier; bị xóa ngay sau callback.</span><span class="lang-en"><code>usad_oauth_state</code> — a 10-minute temporary cookie (HttpOnly, Path=/api/auth/oauth) that protects Google/Facebook/X sign-in against CSRF and holds the PKCE verifier; cleared right after the callback.</span></li>
-          <li><span class="lang-vi"><code>usad_admin_session</code> — phiên cổng quản trị riêng (HttpOnly, Secure, SameSite=Strict, Path=/api/admin, 4 giờ).</span><span class="lang-en"><code>usad_admin_session</code> — separate admin portal session (HttpOnly, Secure, SameSite=Strict, Path=/api/admin, 4 hours).</span></li>
+          <li><span class="lang-vi"><strong>Essential (thiết yếu):</strong> phiên đăng nhập, thiết bị ghi nhớ, OAuth state/PKCE, cổng quản trị, ghi nhớ quyết định đồng ý. Luôn bật để dịch vụ hoạt động và an toàn.</span><span class="lang-en"><strong>Essential:</strong> sign-in session, remembered device, OAuth state/PKCE, admin portal, remembering the consent decision. Always on for service operation and security.</span></li>
+          <li><span class="lang-vi"><strong>Preferences (tùy chọn):</strong> ghi nhớ ngôn ngữ và chủ đề sáng/tối trong localStorage. Chỉ lưu khi bạn bật mục này; mặc định không lưu.</span><span class="lang-en"><strong>Preferences (optional):</strong> remembers language and light/dark theme in localStorage. Stored only when you enable this category; off by default.</span></li>
+          <li><span class="lang-vi"><strong>Analytics:</strong> chưa triển khai — không có script đo lường/tracking nào được tải; mục này hiển thị trong Consent Center ở trạng thái không khả dụng.</span><span class="lang-en"><strong>Analytics:</strong> not deployed — no measurement/tracking script is loaded; the category appears disabled in the Consent Center.</span></li>
+          <li><span class="lang-vi"><strong>Marketing:</strong> chưa triển khai — không có quảng cáo, không chia sẻ dữ liệu cho mạng quảng cáo.</span><span class="lang-en"><strong>Marketing:</strong> not deployed — no advertising, no data sharing with ad networks.</span></li>
         </ul>
       </section>
       <section class="info-section">
-        <h2><span class="lang-vi">Lưu trữ localStorage</span><span class="lang-en">localStorage</span></h2>
+        <h2><span class="lang-vi">3. Cookie do máy chủ USaD thiết lập</span><span class="lang-en">3. Cookies set by the USaD server</span></h2>
         <ul>
-          <li><span class="lang-vi"><code>usad_language</code> — ngôn ngữ hiển thị (vi/en).</span><span class="lang-en"><code>usad_language</code> — display language (vi/en).</span></li>
-          <li><span class="lang-vi"><code>usad_theme</code> — chủ đề sáng/tối.</span><span class="lang-en"><code>usad_theme</code> — light/dark theme.</span></li>
-          <li><span class="lang-vi">Dự án trong các Studio được lưu cục bộ bằng IndexedDB/localStorage của trình duyệt, không gửi lên máy chủ.</span><span class="lang-en">Studio projects are stored locally in the browser via IndexedDB/localStorage and are not uploaded to the server.</span></li>
+          <li><span class="lang-vi"><code>usad_session</code> — thiết yếu; phiên đăng nhập người dùng; HttpOnly, Secure, SameSite=Lax, Path=/; 12 giờ hoặc 30 ngày khi chọn “Ghi nhớ tôi”; thu hồi khi đăng xuất/đặt lại mật khẩu.</span><span class="lang-en"><code>usad_session</code> — essential; user sign-in session; HttpOnly, Secure, SameSite=Lax, Path=/; 12 hours or 30 days with “Remember me”; revoked on sign-out/password reset.</span></li>
+          <li><span class="lang-vi"><code>usad_device</code> — thiết yếu, chỉ đặt khi chọn “Ghi nhớ tôi”; HttpOnly, Secure, SameSite=Lax, Path=/; máy chủ chỉ lưu băm token thiết bị trong <code>remembered_devices</code>.</span><span class="lang-en"><code>usad_device</code> — essential, set only with “Remember me”; HttpOnly, Secure, SameSite=Lax, Path=/; the server stores only the device token hash in <code>remembered_devices</code>.</span></li>
+          <li><span class="lang-vi"><code>usad_refresh</code> — thiết yếu; token làm mới phiên, HttpOnly, Secure, SameSite=Lax, Path=/api/auth; được xoay vòng sau mỗi lần làm mới và không sống quá thời hạn của phiên sở hữu; thu hồi khi đăng xuất, thu hồi phiên hoặc đổi/đặt lại mật khẩu.</span><span class="lang-en"><code>usad_refresh</code> — essential; session refresh token, HttpOnly, Secure, SameSite=Lax, Path=/api/auth; rotated on every refresh and never outlives the owning session; revoked on sign-out, session revoke or password change/reset.</span></li>
+          <li><span class="lang-vi"><code>usad_oauth_state</code> — thiết yếu tạm thời; cookie ký HMAC bảo vệ luồng OAuth Google/Facebook/GitHub/Discord và giữ PKCE verifier/nonce; HttpOnly, Secure, SameSite=Lax, Path=/api/auth/oauth; 10 phút; xóa ngay sau callback.</span><span class="lang-en"><code>usad_oauth_state</code> — essential transient; HMAC-signed cookie protecting the Google/Facebook/GitHub/Discord OAuth flow and holding the PKCE verifier/nonce; HttpOnly, Secure, SameSite=Lax, Path=/api/auth/oauth; 10 minutes; cleared right after the callback.</span></li>
+          <li><span class="lang-vi"><code>usad_admin_session</code> — thiết yếu cho cổng quản trị; HttpOnly, Secure, SameSite=Strict, Path=/api/admin; 4 giờ; chỉ dành cho tài khoản quản trị.</span><span class="lang-en"><code>usad_admin_session</code> — essential for the admin portal; HttpOnly, Secure, SameSite=Strict, Path=/api/admin; 4 hours; admin accounts only.</span></li>
+          <li><span class="lang-vi"><code>usad_cookie_consent</code> (localStorage) — thiết yếu để ghi nhớ quyết định đồng ý: consent ID, phiên bản chính sách, lựa chọn mục đích, thời gian đồng ý/cập nhật. Không chứa dữ liệu theo dõi.</span><span class="lang-en"><code>usad_cookie_consent</code> (localStorage) — essential to remember the consent decision: consent ID, policy version, purpose choices, consent/update timestamps. It contains no tracking data.</span></li>
         </ul>
       </section>
       <section class="info-section">
-        <h2><span class="lang-vi">Quản lý tùy chọn</span><span class="lang-en">Managing preferences</span></h2>
-        <p><span class="lang-vi">Bạn có thể xóa dữ liệu website trong cài đặt trình duyệt để xóa localStorage; thao tác này sẽ đăng xuất bạn khỏi phiên hiện tại. Vì cookie xác thực là thiết yếu, tắt cookie sẽ khiến đăng nhập và workspace không hoạt động.</span><span class="lang-en">You can clear site data in your browser settings to remove localStorage; this will sign you out of the current session. Because authentication cookies are essential, blocking cookies will prevent sign-in and workspace access.</span></p>
+        <h2><span class="lang-vi">4. Lưu trữ tùy chọn (Preferences)</span><span class="lang-en">4. Optional preference storage</span></h2>
+        <ul>
+          <li><span class="lang-vi"><code>usad_language</code> — ngôn ngữ hiển thị (vi/en). Chỉ ghi khi mục Preferences được đồng ý; nếu không, lựa chọn ngôn ngữ chỉ có hiệu lực trong trang hiện tại.</span><span class="lang-en"><code>usad_language</code> — display language (vi/en). Written only when Preferences are granted; otherwise the language choice applies only to the current page.</span></li>
+          <li><span class="lang-vi"><code>usad_theme</code> — chủ đề sáng/tối. Chỉ ghi khi mục Preferences được đồng ý; nếu không, trang mặc định chủ đề sáng.</span><span class="lang-en"><code>usad_theme</code> — light/dark theme. Written only when Preferences are granted; otherwise pages default to light.</span></li>
+          <li><span class="lang-vi">Dự án Studio được lưu cục bộ trong trình duyệt (IndexedDB/localStorage) khi bạn chủ động lưu, không gửi lên máy chủ và không phải cookie theo dõi; bạn có thể xóa trong cài đặt trình duyệt.</span><span class="lang-en">Studio projects are saved locally in your browser (IndexedDB/localStorage) when you save them, are never uploaded to the server and are not tracking cookies; you can clear them in browser settings.</span></li>
+          <li><span class="lang-vi">Khi bạn từ chối Preferences hoặc rút lại đồng ý: các khóa <code>usad_language</code>/<code>usad_theme</code> bị xóa, phiên đăng nhập và cookie bảo mật vẫn hoạt động bình thường, không có phân tích/theo dõi nào được bật.</span><span class="lang-en">When you decline Preferences or withdraw consent: <code>usad_language</code>/<code>usad_theme</code> are removed, sign-in sessions and security cookies keep working normally, and no analytics/tracking is enabled.</span></li>
+        </ul>
+      </section>
+      <section class="info-section" id="preferences">
+        <h2><span class="lang-vi">5. Consent Center và lịch sử đồng ý</span><span class="lang-en">5. Consent Center and consent history</span></h2>
+        <p><span class="lang-vi">Khi chưa có lựa chọn hợp lệ cho phiên bản chính sách 2026-12-21, USaD hiển thị bảng thông báo với ba lựa chọn: <strong>Chấp nhận tất cả</strong>, <strong>Chỉ Cookie thiết yếu</strong>, <strong>Tùy chỉnh</strong>. Không có checkbox tùy chọn nào được chọn sẵn. Bạn có thể mở lại Consent Center bằng nút “Cookie preferences” ở footer hoặc nút bên dưới.</span><span class="lang-en">When no valid choice exists for policy version 2026-12-21, USaD shows a banner with three options: <strong>Accept all</strong>, <strong>Essential only</strong>, <strong>Customise</strong>. No optional checkbox is pre-ticked. You can reopen the Consent Center from the “Cookie preferences” footer button or the button below.</span></p>
+        <p><button type="button" class="usad-consent-btn usad-consent-btn-primary" data-consent-open><span class="lang-vi">Mở Cookie preferences</span><span class="lang-en">Open Cookie preferences</span></button></p>
+        <ul>
+          <li><span class="lang-vi">Mỗi lần lưu, USaD ghi nhận Consent ID, User ID (nếu đã đăng nhập), trạng thái từng mục đích, phiên bản chính sách, thời gian đồng ý/thay đổi, nguồn thao tác vào <code>consent_records</code> và thêm một dòng vào <code>consent_history</code> (không ghi đè lịch sử cũ).</span><span class="lang-en">On every save USaD records the consent ID, user ID (if signed in), per-purpose choices, policy version, consent/change timestamps and source in <code>consent_records</code>, and appends a row to <code>consent_history</code> (history is never overwritten).</span></li>
+          <li><span class="lang-vi">Lựa chọn còn hiệu lực được nhớ qua các lần tải trang; USaD chỉ hỏi lại khi bạn chưa chọn hoặc khi phiên bản chính sách thay đổi cần đồng ý mới.</span><span class="lang-en">A valid choice is remembered across page loads; USaD asks again only when no choice exists or when the policy version changes and requires fresh consent.</span></li>
+          <li><span class="lang-vi">Rút lại đồng ý: mở Consent Center → chọn “Chỉ thiết yếu” hoặc bỏ chọn Preferences → Lưu. Hành động này ghi một sự kiện <code>withdrawn</code>, xóa lưu trữ tùy chọn và không ảnh hưởng phiên đăng nhập.</span><span class="lang-en">Withdrawing consent: open the Consent Center → choose “Essential only” or untick Preferences → Save. This records a <code>withdrawn</code> event, clears optional storage and does not affect your signed-in session.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">6. Yêu cầu bên thứ ba</span><span class="lang-en">6. Third-party requests</span></h2>
+        <ul>
+          <li><span class="lang-vi"><strong>Google Fonts:</strong> để hiển thị đúng kiểu chữ Barlow Semi Condensed, trình duyệt tải CSS/font từ <code>fonts.googleapis.com</code> và <code>fonts.gstatic.com</code>. Yêu cầu này gửi IP, trình duyệt và trang tham chiếu tới Google; USaD không đặt cookie USaD trong yêu cầu đó và không kiểm soát cookie của Google.</span><span class="lang-en"><strong>Google Fonts:</strong> to render Barlow Semi Condensed, your browser loads CSS/fonts from <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>. This request sends your IP, browser and referring page to Google; USaD sets no USaD cookie in that request and does not control Google cookies.</span></li>
+          <li><span class="lang-vi"><strong>Trang nhà cung cấp OAuth:</strong> khi bạn bấm Google/Facebook/GitHub/Discord, trình duyệt chuyển sang trang của nhà cung cấp, nơi họ có thể đặt cookie theo chính sách của họ. USaD không nhúng SDK theo dõi của các nhà cung cấp này.</span><span class="lang-en"><strong>OAuth provider pages:</strong> when you click Google/Facebook/GitHub/Discord, your browser navigates to the provider's site where they may set cookies under their own policies. USaD does not embed tracking SDKs from these providers.</span></li>
+          <li><span class="lang-vi">Ngoài Google Fonts và luồng OAuth do bạn chủ động mở, USaD không gọi tài nguyên/quảng cáo/analytics bên thứ ba.</span><span class="lang-en">Apart from Google Fonts and OAuth flows you actively open, USaD makes no third-party advertising/analytics requests.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">7. Quản lý trong trình duyệt</span><span class="lang-en">7. Managing in your browser</span></h2>
+        <p><span class="lang-vi">Bạn có thể xóa cookie/localStorage trong cài đặt trình duyệt bất cứ lúc nào; lưu ý xóa cookie thiết yếu sẽ đăng xuất bạn khỏi phiên hiện tại và xóa quyết định đồng ý (bảng Consent Center sẽ hiện lại). Chặn hoàn toàn cookie sẽ khiến đăng nhập, OAuth và Workspace không hoạt động. Vì USaD không triển khai theo dõi, việc bật tín hiệu “Do Not Track” không làm thay đổi hành vi hệ thống.</span><span class="lang-en">You can clear cookies/localStorage in browser settings at any time; note that clearing essential cookies signs you out of the current session and removes the consent decision (the Consent Center banner will reappear). Blocking cookies entirely prevents sign-in, OAuth and the Workspace from working. Because USaD deploys no tracking, enabling “Do Not Track” does not change system behaviour.</span></p>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">8. Liên hệ và cơ sở pháp lý</span><span class="lang-en">8. Contact and legal basis</span></h2>
+        <p><span class="lang-vi">Câu hỏi về cookie/đồng ý: <a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a> hoặc <a href="tel:+84829893181">0829893181</a>. Chính sách này vận hành theo nguyên tắc của Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP về đồng ý, minh bạch và rút lại đồng ý; đây không phải chứng nhận tuân thủ. Xem thêm <a href="privacy.html">Chính sách quyền riêng tư</a>, <a href="security-policy.html">Chính sách Session và bảo mật</a>, <a href="terms.html">Điều khoản sử dụng</a>, <a href="data-deletion.html">Xóa dữ liệu cá nhân</a>.</span><span class="lang-en">Cookie/consent questions: <a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a> or <a href="tel:+84829893181">0829893181</a>. This policy follows the principles of Personal Data Protection Law No. 91/2025/QH15 and Decree 356/2025/NĐ-CP on consent, transparency and withdrawal; it is not a compliance certification. See also the <a href="privacy.html">Privacy Policy</a>, <a href="security-policy.html">Session &amp; Security Policy</a>, <a href="terms.html">Terms of Service</a> and <a href="data-deletion.html">Personal Data Deletion</a>.</span></p>
       </section>
     </main>
   </div>
-  <script src="js/info.js?v=3" defer></script>
+  <script src="js/consent.js?v=2" defer></script>
+  <script src="js/footer.js?v=1" defer></script>
+  <script src="js/info.js?v=4" defer></script>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <a class="footer-brand" href="index.html" aria-label="USaD - Trang chủ">
+            <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
+          </a>
+          <p class="footer-description"><span class="lang-vi">USaD là không gian làm việc sáng tạo, hỗ trợ người dùng xây dựng, quản lý và phát triển các dự án công nghệ, dữ liệu và sơ đồ trong một môi trường thống nhất.</span><span class="lang-en">USaD is a creative workspace that helps people build, manage and grow technology, data and diagram projects in one unified environment.</span></p>
+          <p class="footer-meta">
+            <span class="footer-version"><span class="lang-vi">Phiên bản</span><span class="lang-en">Version</span> <strong>v1.5.0</strong></span>
+            <span class="footer-secure" data-footer-secure hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-7A1.5 1.5 0 0 1 5.5 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="lang-vi">Kết nối HTTPS đã mã hóa</span><span class="lang-en">Encrypted HTTPS connection</span>
+            </span>
+          </p>
+        </div>
+        <nav class="footer-columns" aria-label="Liên kết cuối trang">
+          <section class="footer-group">
+            <h2><span class="lang-vi">Giới thiệu</span><span class="lang-en">About</span></h2>
+            <ul>
+              <li><a href="about.html"><span class="lang-vi">Giới thiệu USaD</span><span class="lang-en">About USaD</span></a></li>
+              <li><a href="index.html#features"><span class="lang-vi">Tính năng</span><span class="lang-en">Features</span></a></li>
+              <li><a href="index.html#tools"><span class="lang-vi">Công cụ</span><span class="lang-en">Tools</span></a></li>
+              <li><a href="support.html#guide"><span class="lang-vi">Hướng dẫn sử dụng</span><span class="lang-en">User guide</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Cập nhật phiên bản</span><span class="lang-en">Release updates</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></h2>
+            <ul>
+              <li><a href="terms.html"><span class="lang-vi">Điều khoản sử dụng</span><span class="lang-en">Terms of service</span></a></li>
+              <li><a href="privacy.html"><span class="lang-vi">Chính sách quyền riêng tư</span><span class="lang-en">Privacy policy</span></a></li>
+              <li><a href="cookies.html"><span class="lang-vi">Chính sách Cookie</span><span class="lang-en">Cookie policy</span></a></li>
+              <li><a href="security-policy.html"><span class="lang-vi">Chính sách Session và bảo mật</span><span class="lang-en">Session &amp; security policy</span></a></li>
+              <li><a href="data-deletion.html"><span class="lang-vi">Xóa dữ liệu cá nhân</span><span class="lang-en">Personal data deletion</span></a></li>
+              <li><button type="button" class="footer-link-button" data-consent-open><span class="lang-vi">Quản lý sự đồng ý</span><span class="lang-en">Manage consent</span></button></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Thông báo</span><span class="lang-en">Notices</span></h2>
+            <ul>
+              <li><a href="notifications.html#system"><span class="lang-vi">Thông báo hệ thống</span><span class="lang-en">System notices</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Lịch sử cập nhật</span><span class="lang-en">Release history</span></a></li>
+              <li><a href="notifications.html#policy"><span class="lang-vi">Thay đổi chính sách</span><span class="lang-en">Policy changes</span></a></li>
+              <li><a href="notifications.html#status"><span class="lang-vi">Tình trạng dịch vụ</span><span class="lang-en">Service status</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group footer-contact">
+            <h2><span class="lang-vi">Hỗ trợ &amp; liên hệ</span><span class="lang-en">Support &amp; contact</span></h2>
+            <ul>
+              <li><a href="tel:+84829893181">0829893181</a></li>
+              <li><a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a></li>
+              <li><a href="https://usad.duckdns.org" rel="noopener">usad.duckdns.org</a></li>
+              <li><button type="button" class="footer-link-button" data-footer-copy><span class="lang-vi">Sao chép thông tin liên hệ</span><span class="lang-en">Copy contact details</span></button></li>
+            </ul>
+            <p class="footer-copy-feedback" data-footer-copy-feedback role="status" aria-live="polite"></p>
+          </section>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a class="footer-brand footer-brand-small" href="index.html" aria-label="USaD - Trang chủ">
+          <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
+        </a>
+        <p class="footer-copyright">© <span data-footer-year>2026</span> USaD. <span class="lang-vi">Mọi quyền được bảo lưu.</span><span class="lang-en">All rights reserved.</span></p>
+        <nav class="footer-legal-links" aria-label="Liên kết pháp lý nhanh">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <button type="button" class="footer-link-button" data-consent-open>Cookie Preferences</button>
+        </nav>
+        <span class="footer-language" data-footer-language>Tiếng Việt</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

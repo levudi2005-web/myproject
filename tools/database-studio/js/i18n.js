@@ -7,6 +7,24 @@ const DICTIONARIES = { vi, en };
 const listeners = new Set();
 let current = "vi";
 
+function preferencesAllowed() {
+  try {
+    const raw = localStorage.getItem("usad_cookie_consent");
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    return Boolean(
+      parsed &&
+        parsed.policyVersion === "2026-12-21" &&
+        parsed.choices &&
+        parsed.choices.preferences === true &&
+        parsed.choices.analytics !== true &&
+        parsed.choices.marketing !== true
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function getLanguage() {
   return current;
 }
@@ -58,7 +76,7 @@ export function applyI18n(root = document) {
 export function setLanguage(language, { persist = true } = {}) {
   current = language === "en" ? "en" : "vi";
   document.documentElement.lang = current;
-  if (persist) {
+  if (persist && preferencesAllowed()) {
     try {
       localStorage.setItem("usad_language", current);
     } catch {
@@ -82,10 +100,12 @@ export function setLanguage(language, { persist = true } = {}) {
 
 export function initI18n() {
   let saved = "vi";
-  try {
-    saved = localStorage.getItem("usad_language") === "en" ? "en" : "vi";
-  } catch {
-    saved = "vi";
+  if (preferencesAllowed()) {
+    try {
+      saved = localStorage.getItem("usad_language") === "en" ? "en" : "vi";
+    } catch {
+      saved = "vi";
+    }
   }
   current = saved;
   document.documentElement.lang = current;

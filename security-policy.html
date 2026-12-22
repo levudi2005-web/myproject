@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chính sách Session và bảo mật USaD: cookie phiên, HTTPS, OAuth, MFA quản trị, audit chain, Docker workspace và cách báo cáo sự cố.">
+  <title data-vi="Chính sách Session và bảo mật" data-en="Session and security policy">Chính sách Session và bảo mật</title>
+  <meta name="theme-color" content="#2877f5">
+  <script src="js/theme-sync.js?v=2"></script>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="css/info.css?v=7">
+  <link rel="stylesheet" href="css/footer.css?v=5">
+  <link rel="stylesheet" href="css/consent.css?v=1">
+</head>
+<body data-dismiss-on-outside-click>
+  <div class="info-shell">
+    <header class="info-header">
+      <a class="info-brand" href="index.html" aria-label="USaD"><img src="logo and words.png?v=26" alt="USaD"></a>
+      <nav class="info-nav" aria-label="Điều hướng">
+        <a href="index.html"><span class="lang-vi">Trang chủ</span><span class="lang-en">Home</span></a>
+        <a href="index.html#tools"><span class="lang-vi">Các công cụ</span><span class="lang-en">Tools</span></a>
+        <a href="privacy.html"><span class="lang-vi">Quyền riêng tư</span><span class="lang-en">Privacy</span></a>
+      </nav>
+      <div class="info-controls">
+        <div class="info-language-switch" role="group" aria-label="Ngôn ngữ hiển thị">
+          <button class="info-language-button is-selected" type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button class="info-language-button" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="info-theme-switch" role="group" aria-label="Chế độ màu">
+          <button class="info-theme-button is-selected" type="button" data-theme="light" aria-label="Bật chế độ sáng" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lang-vi">Sáng</span><span class="lang-en">Light</span></button>
+          <button class="info-theme-button" type="button" data-theme="dark" aria-label="Bật chế độ tối" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" fill="currentColor"/></svg><span class="lang-vi">Tối</span><span class="lang-en">Dark</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="info-content">
+      <p class="info-eyebrow"><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></p>
+      <h1><span class="lang-vi">Chính sách Session và bảo mật</span><span class="lang-en">Session and security policy</span></h1>
+      <p class="info-lead"><span class="lang-vi">Trang này mô tả kỹ thuật cách USaD tạo và bảo vệ phiên đăng nhập, xác thực, dữ liệu và hạ tầng. Phiên bản 2026-12-21, cập nhật lần cuối 21/12/2026.</span><span class="lang-en">This page describes the technical way USaD creates and protects sign-in sessions, authentication, data and infrastructure. Version 2026-12-21, last updated 21 December 2026.</span></p>
+      <aside class="info-notice">
+        <strong><span class="lang-vi">Session không phải là Cookie</span><span class="lang-en">A session is not a cookie</span></strong>
+        <p><span class="lang-vi">Session là trạng thái đăng nhập được máy chủ lưu trong cơ sở dữ liệu (bảng <code>auth_sessions</code>). Cookie <code>usad_session</code> chỉ là vật mang token ngẫu nhiên đã được băm khi lưu; trình duyệt gửi cookie này theo từng yêu cầu để máy chủ nhận diện phiên. Chi tiết từng cookie nằm trong <a href="cookies.html">Chính sách Cookie</a>.</span><span class="lang-en">A session is sign-in state stored by the server in the database (<code>auth_sessions</code>). The <code>usad_session</code> cookie is only a carrier for a random token that is hashed at rest; the browser sends it with each request so the server can recognise the session. Per-cookie details are in the <a href="cookies.html">Cookie Policy</a>.</span></p>
+      </aside>
+      <section class="info-section">
+        <h2><span class="lang-vi">1. Phiên đăng nhập</span><span class="lang-en">1. Sign-in sessions</span></h2>
+        <ul>
+          <li><span class="lang-vi">Token phiên là chuỗi ngẫu nhiên 32 byte (256 bit); máy chủ chỉ lưu băm SHA-256 trong <code>auth_sessions.session_token_hash</code>, không lưu token gốc.</span><span class="lang-en">Session tokens are 32 random bytes (256 bits); the server stores only the SHA-256 hash in <code>auth_sessions.session_token_hash</code>, never the raw token.</span></li>
+          <li><span class="lang-vi">Cookie <code>usad_session</code> có <code>HttpOnly</code>, <code>Secure</code> (khi HTTPS), <code>SameSite=Lax</code>, <code>Path=/</code>; thời hạn 12 giờ, hoặc 30 ngày khi chọn “Ghi nhớ tôi”.</span><span class="lang-en"><code>usad_session</code> is <code>HttpOnly</code>, <code>Secure</code> (on HTTPS) and <code>SameSite=Lax</code>, <code>Path=/</code>; it lasts 12 hours, or 30 days with “Remember me”.</span></li>
+          <li><span class="lang-vi">Đăng xuất thu hồi phiên và thiết bị ghi nhớ trong cơ sở dữ liệu; đặt lại mật khẩu thu hồi toàn bộ phiên và thiết bị của tài khoản.</span><span class="lang-en">Signing out revokes the session and remembered device in the database; resetting a password revokes every session and remembered device of the account.</span></li>
+          <li><span class="lang-vi">Đăng nhập bằng Google/Facebook/GitHub/Discord thu hồi phiên người dùng cũ trên cùng trình duyệt và cấp token phiên USaD mới; token của nhà cung cấp không được dùng làm session.</span><span class="lang-en">Social sign-in with Google/Facebook/GitHub/Discord revokes the previous user session in the same browser and issues a fresh USaD session token; provider tokens are never used as a USaD session.</span></li>
+          <li><span class="lang-vi">USaD ghi sự kiện khi phát hiện nhiều phiên hoạt động từ các địa chỉ IP khác nhau trong 15 phút gần nhất để quản trị viên theo dõi.</span><span class="lang-en">USaD records a security event when concurrent sessions from different IP addresses are active within the last 15 minutes so administrators can review it.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">2. Bảo vệ tài khoản</span><span class="lang-en">2. Account protection</span></h2>
+        <ul>
+          <li><span class="lang-vi">Mật khẩu được băm bằng bcrypt (cost 12 theo cấu hình mặc định); mật khẩu gốc không được lưu, ghi log hay gửi qua email.</span><span class="lang-en">Passwords are hashed with bcrypt (default cost 12); plaintext passwords are never stored, logged or emailed.</span></li>
+          <li><span class="lang-vi">Mã OTP 6 chữ số có hiệu lực 5 phút, tối đa 5 lần thử, gửi lại sau 60 giây; máy chủ chỉ lưu digest HMAC-SHA-256 có khóa và so sánh thời gian hằng.</span><span class="lang-en">Six-digit OTP codes expire after 5 minutes, allow at most 5 attempts and a 60-second resend cooldown; only a keyed HMAC-SHA-256 digest is stored and compared in constant time.</span></li>
+          <li><span class="lang-vi">Token đặt lại mật khẩu ngẫu nhiên 32 byte, lưu dạng HMAC, hiệu lực 10 phút và chỉ dùng một lần.</span><span class="lang-en">Password-reset tokens are 32 random bytes, stored as an HMAC, valid for 10 minutes and single-use.</span></li>
+          <li><span class="lang-vi">Giới hạn tần suất áp dụng cho đăng nhập, đăng ký, OTP, OAuth, liên kết tài khoản, yêu cầu xóa dữ liệu và cổng quản trị; phản hồi quên mật khẩu không tiết lộ email có tồn tại hay không.</span><span class="lang-en">Rate limits cover sign-in, registration, OTP, OAuth, account linking, deletion requests and the admin portal; forgotten-password responses do not reveal whether an email exists.</span></li>
+          <li><span class="lang-vi">Kiểm tra yêu cầu khác nguồn (same-origin/CSRF) kết hợp cookie <code>SameSite</code>; cổng quản trị yêu cầu thêm header <code>X-USaD-Admin: 1</code>.</span><span class="lang-en">Cross-origin/CSRF checks combine with <code>SameSite</code> cookies; the admin portal additionally requires the <code>X-USaD-Admin: 1</code> header.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">3. Đăng nhập bên thứ ba</span><span class="lang-en">3. Third-party sign-in</span></h2>
+        <ul>
+          <li><span class="lang-vi">Chỉ hỗ trợ Google, Facebook, GitHub và Discord, dùng Authorization Code Flow xử lý hoàn toàn ở backend. <code>state</code> được ký HMAC trong cookie <code>usad_oauth_state</code> (HttpOnly, 10 phút, Path=/api/auth/oauth).</span><span class="lang-en">Only Google, Facebook, GitHub and Discord are supported, using the Authorization Code flow handled entirely by the backend. <code>state</code> is HMAC-signed inside the <code>usad_oauth_state</code> cookie (HttpOnly, 10 minutes, Path=/api/auth/oauth).</span></li>
+          <li><span class="lang-vi">PKCE S256 dùng cho Google và Discord; Google dùng thêm <code>nonce</code> và xác minh ID token cục bộ bằng JWKS (issuer, audience, expiry, nonce, <code>email_verified</code>); Facebook xác minh token bằng <code>debug_token</code>; GitHub lấy email chính đã xác minh từ <code>/user/emails</code>; Discord yêu cầu email <code>verified</code>.</span><span class="lang-en">PKCE S256 is used for Google and Discord; Google adds a <code>nonce</code> and local ID-token verification against JWKS (issuer, audience, expiry, nonce, <code>email_verified</code>); Facebook verifies the token with <code>debug_token</code>; GitHub reads the primary verified email from <code>/user/emails</code>; Discord requires a <code>verified</code> email.</span></li>
+          <li><span class="lang-vi">Không lưu access token hay refresh token của nhà cung cấp; chỉ lưu định danh bất biến <code>(provider_code, provider_subject)</code> cùng hồ sơ công khai cần thiết (<code>provider_email</code>, <code>provider_username</code>, <code>avatar_url</code>).</span><span class="lang-en">Provider access and refresh tokens are never stored; only the immutable <code>(provider_code, provider_subject)</code> identity and the necessary public profile fields (<code>provider_email</code>, <code>provider_username</code>, <code>avatar_url</code>) are kept.</span></li>
+          <li><span class="lang-vi">Không tự động hợp nhất hoặc liên kết tài khoản chỉ vì trùng email. Muốn liên kết phải đăng nhập tài khoản USaD hiện có rồi bấm liên kết trong Không gian làm việc; <code>state</code> liên kết gắn mã người dùng và băm token phiên để chống phát lại.</span><span class="lang-en">Accounts are never merged or linked automatically just because an email matches. Linking requires signing in to the existing USaD account and starting the link from the workspace; the link <code>state</code> binds the user id and the session-token hash to stop replay.</span></li>
+          <li><span class="lang-vi">OAuth mới luôn có vai trò <code>user</code>; tài khoản quản trị bị chặn tại cổng người dùng. Không thể hủy liên kết phương thức đăng nhập cuối cùng nếu chưa có mật khẩu hoặc liên kết khác.</span><span class="lang-en">New OAuth accounts always receive the <code>user</code> role; admin accounts are blocked at the user portal. The last remaining sign-in method cannot be unlinked unless a password or another provider is available.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">4. Cổng quản trị</span><span class="lang-en">4. Admin portal</span></h2>
+        <ul>
+          <li><span class="lang-vi">Cookie quản trị riêng <code>usad_admin_session</code> (HttpOnly, Secure, SameSite=Strict, Path=/api/admin, 4 giờ); chỉ tài khoản có vai trò <code>admin</code> hoặc <code>super_admin</code> đăng nhập được.</span><span class="lang-en">Separate admin cookie <code>usad_admin_session</code> (HttpOnly, Secure, SameSite=Strict, Path=/api/admin, 4 hours); only accounts with the <code>admin</code> or <code>super_admin</code> role can sign in.</span></li>
+          <li><span class="lang-vi">Thẻ bảo mật CSC (4 số) và MMD (6 số) chỉ lưu dạng HMAC-SHA-256; MFA TOTP lưu khóa mã hóa AES-256-GCM. Quyền quản trị kiểm tra ở backend theo RBAC.</span><span class="lang-en">The CSC (4 digits) and MMD (6 digits) security card is stored only as HMAC-SHA-256; TOTP MFA secrets are stored encrypted with AES-256-GCM. Admin permissions are enforced server-side through RBAC.</span></li>
+          <li><span class="lang-vi">Nhật ký kiểm toán <code>audit_logs</code> nối chuỗi SHA-256 và chỉ cho phép thêm (trigger từ chối UPDATE/DELETE). Yêu cầu xóa dữ liệu cá nhân được quản trị viên xem và xử lý tại cổng quản trị; thao tác xóa được ghi audit với mã yêu cầu.</span><span class="lang-en">The <code>audit_logs</code> ledger is SHA-256 hash-chained and append-only (database triggers reject UPDATE/DELETE). Personal-data deletion requests are reviewed by an administrator in the admin portal; erasure is audited by request id.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">5. Hạ tầng và lưu trữ</span><span class="lang-en">5. Infrastructure and storage</span></h2>
+        <ul>
+          <li><span class="lang-vi">Website phục vụ qua HTTPS với chứng chỉ Let’s Encrypt; HTTP được chuyển hướng sang HTTPS. Nginx chỉ phục vụ tệp công khai và chặn truy cập <code>server/</code>, <code>database/</code>, <code>tests/</code> và các tệp <code>.md</code>, <code>.sql</code>, <code>.env</code>.</span><span class="lang-en">The site is served over HTTPS with a Let’s Encrypt certificate; HTTP redirects to HTTPS. Nginx serves public files only and denies <code>server/</code>, <code>database/</code>, <code>tests/</code> and <code>.md</code>, <code>.sql</code>, <code>.env</code> files.</span></li>
+          <li><span class="lang-vi">Biến môi trường và khóa bí mật nằm trong <code>/etc/usad/backend.env</code> (quyền 600, ngoài thư mục web). Khóa HMAC, mật khẩu và secret OAuth không nằm trong mã nguồn công khai.</span><span class="lang-en">Environment variables and secrets live in <code>/etc/usad/backend.env</code> (mode 600, outside the web root). HMAC keys, passwords and OAuth secrets are never in public source.</span></li>
+          <li><span class="lang-vi">Mỗi tài khoản thường có container Docker riêng chạy Alpine với user 1000:1000, root filesystem chỉ đọc, không mạng, bỏ toàn bộ capability, giới hạn PID/RAM và ảnh ext4 tối đa 100 MB. Tài khoản quản trị không dùng Docker.</span><span class="lang-en">Each normal account gets an isolated Alpine Docker container running as 1000:1000, read-only root filesystem, no network, all capabilities dropped, PID/RAM limits and a 100 MB ext4 image. Admin accounts do not use Docker.</span></li>
+          <li><span class="lang-vi">Dữ liệu nằm trong MariaDB <code>usad</code> và ổ đĩa VPS; bản sao lưu vận hành (nếu có) lưu trên VPS với quyền truy cập hạn chế. Chủ dự án cần xác nhận lịch sao lưu và thời hạn lưu bản sao lưu.</span><span class="lang-en">Data resides in the MariaDB <code>usad</code> schema and on the VPS disk; operational backups (if any) stay on the VPS with restricted access. The project owner must confirm the backup schedule and retention.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">6. Ghi nhật ký và dữ liệu không bao giờ ghi log</span><span class="lang-en">6. Logging and data never logged</span></h2>
+        <p><span class="lang-vi">USaD ghi <code>login_events</code> (thời gian, kết quả, IP, trình duyệt), <code>security_events</code> (giới hạn tần suất, thẻ/MFA sai, phiên đồng thời khác IP, dò mật khẩu) và <code>audit_logs</code> (hành động, đối tượng, metadata đã lọc). Mật khẩu, OTP gốc, token phiên, reset token, client secret và access/refresh token của nhà cung cấp không được ghi vào log hay audit metadata.</span><span class="lang-en">USaD records <code>login_events</code> (time, outcome, IP, browser), <code>security_events</code> (rate limits, failed card/MFA, concurrent sessions from another IP, password probing) and <code>audit_logs</code> (action, subject, filtered metadata). Passwords, raw OTPs, session tokens, reset tokens, client secrets and provider access/refresh tokens are never written to logs or audit metadata.</span></p>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">7. Ứng phó sự cố và báo cáo lỗ hổng</span><span class="lang-en">7. Incident response and vulnerability reporting</span></h2>
+        <ul>
+          <li><span class="lang-vi">Báo cáo sự cố hoặc lỗ hổng qua điện thoại <a href="tel:+84829893181">0829893181</a> hoặc email <a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a> với tiêu đề “USaD Incident”. Không gửi mật khẩu, OTP hoặc token phiên.</span><span class="lang-en">Report incidents or vulnerabilities by phone <a href="tel:+84829893181">0829893181</a> or email <a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a> with the subject “USaD Incident”. Never send passwords, OTP codes or session tokens.</span></li>
+          <li><span class="lang-vi">USaD ghi nhận, xác minh và khắc phục; mục tiêu phản hồi ban đầu trong 72 giờ làm việc. Khi sự cố ảnh hưởng dữ liệu cá nhân, USaD thông báo cho người dùng bị ảnh hưởng và cơ quan có thẩm quyền theo quy định pháp luật áp dụng.</span><span class="lang-en">USaD acknowledges, verifies and remediates; the target for an initial response is 72 working hours. Where an incident affects personal data, USaD notifies affected users and the competent authority as required by applicable law.</span></li>
+          <li><span class="lang-vi">Không thực hiện thử nghiệm xâm nhập trên hệ thống thật khi chưa có thỏa thuận; báo cáo lỗ hổng qua kênh trên để được phối hợp kiểm thử an toàn.</span><span class="lang-en">Do not run penetration testing against the live system without agreement; report vulnerabilities through the channel above so testing can be coordinated safely.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">8. Khuyến nghị cho người dùng</span><span class="lang-en">8. User recommendations</span></h2>
+        <ul>
+          <li><span class="lang-vi">Dùng mật khẩu riêng dài từ 12 ký tự, không tái sử dụng; bật “Ghi nhớ tôi” chỉ trên thiết bị cá nhân; đăng xuất khi dùng máy chung.</span><span class="lang-en">Use a unique password of at least 12 characters; enable “Remember me” only on personal devices; sign out on shared computers.</span></li>
+          <li><span class="lang-vi">Kiểm tra Tài khoản liên kết trong Không gian làm việc để hủy nhà cung cấp không còn dùng; không chia sẻ mã OTP hoặc liên kết đăng nhập.</span><span class="lang-en">Review Linked accounts in the workspace to unlink providers you no longer use; never share OTP codes or sign-in links.</span></li>
+        </ul>
+      </section>
+      <section class="info-section">
+        <h2><span class="lang-vi">9. Giới hạn và rà soát pháp lý</span><span class="lang-en">9. Limitations and legal review</span></h2>
+        <p><span class="lang-vi">Trang này mô tả biện pháp kỹ thuật đang triển khai, không phải chứng nhận tuân thủ hay tư vấn pháp lý. USaD đối chiếu nguyên tắc với Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP; một số nghĩa vụ cụ thể (đăng ký xử lý dữ liệu, đánh giá tác động, quy trình thông báo vi phạm, thời hạn lưu nhật ký) cần chủ dự án xác nhận cùng tư vấn pháp lý. Xem thêm <a href="terms.html">Điều khoản sử dụng</a>, <a href="privacy.html">Chính sách quyền riêng tư</a>, <a href="cookies.html">Chính sách Cookie</a> và <a href="data-deletion.html">Xóa dữ liệu cá nhân</a>.</span><span class="lang-en">This page describes technical measures in place; it is not a compliance certification or legal advice. USaD reviews principles against Personal Data Protection Law No. 91/2025/QH15 and Decree 356/2025/NĐ-CP; specific obligations (processing registration, impact assessments, breach notification procedure, log retention periods) must be confirmed by the project owner with legal counsel. See also the <a href="terms.html">Terms of Service</a>, <a href="privacy.html">Privacy Policy</a>, <a href="cookies.html">Cookie Policy</a> and <a href="data-deletion.html">Personal Data Deletion</a>.</span></p>
+      </section>
+    </main>
+  </div>
+  <script src="js/consent.js?v=2" defer></script>
+  <script src="js/footer.js?v=1" defer></script>
+  <script src="js/info.js?v=4" defer></script>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <a class="footer-brand" href="index.html" aria-label="USaD - Trang chủ">
+            <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
+          </a>
+          <p class="footer-description"><span class="lang-vi">USaD là không gian làm việc sáng tạo, hỗ trợ người dùng xây dựng, quản lý và phát triển các dự án công nghệ, dữ liệu và sơ đồ trong một môi trường thống nhất.</span><span class="lang-en">USaD is a creative workspace that helps people build, manage and grow technology, data and diagram projects in one unified environment.</span></p>
+          <p class="footer-meta">
+            <span class="footer-version"><span class="lang-vi">Phiên bản</span><span class="lang-en">Version</span> <strong>v1.5.0</strong></span>
+            <span class="footer-secure" data-footer-secure hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-7A1.5 1.5 0 0 1 5.5 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="lang-vi">Kết nối HTTPS đã mã hóa</span><span class="lang-en">Encrypted HTTPS connection</span>
+            </span>
+          </p>
+        </div>
+        <nav class="footer-columns" aria-label="Liên kết cuối trang">
+          <section class="footer-group">
+            <h2><span class="lang-vi">Giới thiệu</span><span class="lang-en">About</span></h2>
+            <ul>
+              <li><a href="about.html"><span class="lang-vi">Giới thiệu USaD</span><span class="lang-en">About USaD</span></a></li>
+              <li><a href="index.html#features"><span class="lang-vi">Tính năng</span><span class="lang-en">Features</span></a></li>
+              <li><a href="index.html#tools"><span class="lang-vi">Công cụ</span><span class="lang-en">Tools</span></a></li>
+              <li><a href="support.html#guide"><span class="lang-vi">Hướng dẫn sử dụng</span><span class="lang-en">User guide</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Cập nhật phiên bản</span><span class="lang-en">Release updates</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Pháp lý</span><span class="lang-en">Legal</span></h2>
+            <ul>
+              <li><a href="terms.html"><span class="lang-vi">Điều khoản sử dụng</span><span class="lang-en">Terms of service</span></a></li>
+              <li><a href="privacy.html"><span class="lang-vi">Chính sách quyền riêng tư</span><span class="lang-en">Privacy policy</span></a></li>
+              <li><a href="cookies.html"><span class="lang-vi">Chính sách Cookie</span><span class="lang-en">Cookie policy</span></a></li>
+              <li><a href="security-policy.html"><span class="lang-vi">Chính sách Session và bảo mật</span><span class="lang-en">Session &amp; security policy</span></a></li>
+              <li><a href="data-deletion.html"><span class="lang-vi">Xóa dữ liệu cá nhân</span><span class="lang-en">Personal data deletion</span></a></li>
+              <li><button type="button" class="footer-link-button" data-consent-open><span class="lang-vi">Quản lý sự đồng ý</span><span class="lang-en">Manage consent</span></button></li>
+            </ul>
+          </section>
+          <section class="footer-group">
+            <h2><span class="lang-vi">Thông báo</span><span class="lang-en">Notices</span></h2>
+            <ul>
+              <li><a href="notifications.html#system"><span class="lang-vi">Thông báo hệ thống</span><span class="lang-en">System notices</span></a></li>
+              <li><a href="notifications.html#release"><span class="lang-vi">Lịch sử cập nhật</span><span class="lang-en">Release history</span></a></li>
+              <li><a href="notifications.html#policy"><span class="lang-vi">Thay đổi chính sách</span><span class="lang-en">Policy changes</span></a></li>
+              <li><a href="notifications.html#status"><span class="lang-vi">Tình trạng dịch vụ</span><span class="lang-en">Service status</span></a></li>
+            </ul>
+          </section>
+          <section class="footer-group footer-contact">
+            <h2><span class="lang-vi">Hỗ trợ &amp; liên hệ</span><span class="lang-en">Support &amp; contact</span></h2>
+            <ul>
+              <li><a href="tel:+84829893181">0829893181</a></li>
+              <li><a href="mailto:levudi2005@gmail.com">levudi2005@gmail.com</a></li>
+              <li><a href="https://usad.duckdns.org" rel="noopener">usad.duckdns.org</a></li>
+              <li><button type="button" class="footer-link-button" data-footer-copy><span class="lang-vi">Sao chép thông tin liên hệ</span><span class="lang-en">Copy contact details</span></button></li>
+            </ul>
+            <p class="footer-copy-feedback" data-footer-copy-feedback role="status" aria-live="polite"></p>
+          </section>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a class="footer-brand footer-brand-small" href="index.html" aria-label="USaD - Trang chủ">
+          <img src="logo and words.png?v=26" alt="USaD" loading="lazy">
+        </a>
+        <p class="footer-copyright">© <span data-footer-year>2026</span> USaD. <span class="lang-vi">Mọi quyền được bảo lưu.</span><span class="lang-en">All rights reserved.</span></p>
+        <nav class="footer-legal-links" aria-label="Liên kết pháp lý nhanh">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <button type="button" class="footer-link-button" data-consent-open>Cookie Preferences</button>
+        </nav>
+        <span class="footer-language" data-footer-language>Tiếng Việt</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

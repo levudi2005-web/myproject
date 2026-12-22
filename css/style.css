@@ -557,7 +557,7 @@
 
 .social-buttons {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
 }
 
@@ -594,7 +594,8 @@
 
 .facebook-mark { color: #1877f2; }
 .google-mark { color: #4285f4; }
-.x-mark { color: var(--text); }
+.github-mark { color: var(--text); }
+.discord-mark { color: #5865f2; }
 
 .social-dot {
   position: absolute;

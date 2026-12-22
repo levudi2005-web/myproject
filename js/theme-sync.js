@@ -7,13 +7,36 @@
   "use strict";
 
   var STORAGE_KEY = "usad_theme";
+  var CONSENT_KEY = "usad_cookie_consent";
+  var POLICY_VERSION = "2026-12-21";
   var THEME_COLORS = { light: "#2877f5", dark: "#060c19" };
 
   function normalize(theme) {
     return theme === "dark" ? "dark" : "light";
   }
 
+  // Optional preference storage stays off until the visitor grants the
+  // "preferences" category in the USaD Consent Center (default deny).
+  function preferencesAllowed() {
+    try {
+      var raw = localStorage.getItem(CONSENT_KEY);
+      if (!raw) return false;
+      var parsed = JSON.parse(raw);
+      return Boolean(
+        parsed &&
+          parsed.policyVersion === POLICY_VERSION &&
+          parsed.choices &&
+          parsed.choices.preferences === true &&
+          parsed.choices.analytics !== true &&
+          parsed.choices.marketing !== true
+      );
+    } catch (error) {
+      return false;
+    }
+  }
+
   function readSaved() {
+    if (!preferencesAllowed()) return "light";
     try {
       return normalize(localStorage.getItem(STORAGE_KEY));
     } catch (error) {
@@ -40,7 +63,7 @@
     var next = normalize(theme);
     var persist = !options || options.persist !== false;
     document.documentElement.dataset.theme = next;
-    if (persist) {
+    if (persist && preferencesAllowed()) {
       try {
         localStorage.setItem(STORAGE_KEY, next);
       } catch (error) {
@@ -83,6 +106,7 @@
     storageKey: STORAGE_KEY,
     get: get,
     apply: apply,
+    preferencesAllowed: preferencesAllowed,
     toggle: function () {
       return apply(get() === "dark" ? "light" : "dark", { persist: true });
     },
@@ -93,7 +117,15 @@
   apply(readSaved(), { persist: false });
 
   window.addEventListener("storage", function (event) {
-    if (event.key === STORAGE_KEY && event.newValue) apply(event.newValue, { persist: false });
+    if (event.key === STORAGE_KEY && event.newValue && preferencesAllowed()) {
+      apply(event.newValue, { persist: false });
+    }
+  });
+
+  document.addEventListener("usad:consentchange", function (event) {
+    var choices = event && event.detail && event.detail.choices;
+    if (choices && choices.preferences === true) apply(readSaved(), { persist: false });
+    else apply("light", { persist: false });
   });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

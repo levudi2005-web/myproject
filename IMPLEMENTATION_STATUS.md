@@ -413,3 +413,17 @@ Redirect URIs must match each provider dashboard exactly. Details and console wa
   `server/rbac.js` (all 10 admin permissions + role grants) and applied live; a parity test was
   added to `tests/platform.test.js`.
 
+
+---
+
+# Footer, Legal Center, Consent Center & OAuth 4 nhà cung cấp (2026-12-21)
+
+Phần này thay thế các ghi chú cũ còn nhắc tới X/Twitter và `THIRD_PARTY_OAUTH_SETUP.md`.
+
+- **Footer:** 5 khu vực dùng chung trên 10 trang công khai (`index`, `auth`, `about`, `terms`, `privacy`, `cookies`, `security-policy`, `data-deletion`, `notifications`, `support`); không có ở `workspace.html` và `admin/`. Tự cập nhật năm, badge HTTPS khi `https:` + secure context, nhãn ngôn ngữ hiện tại, nút sao chép liên hệ (`0829893181`, `levudi2005@gmail.com`, `usad.duckdns.org`), nút Cookie Preferences mở Consent Center.
+- **Legal Center:** `terms.html`, `privacy.html`, `cookies.html`, `security-policy.html`, `data-deletion.html` (song ngữ VI/EN, phiên bản `2026-12-21`). `policy_versions` có bản published mới cho terms/privacy/cookies; hash SHA-256 của cả 5 trang được ghi trong V006.
+- **Consent Center:** `js/consent.js` + `css/consent.css`; banner 3 lựa chọn, hộp thoại không tick sẵn mục tùy chọn, lưu `usad_cookie_consent`, gửi `POST /api/consent`; bảng `consent_records` + `consent_history` (granted/updated/withdrawn). Mặc định từ chối lưu trữ tùy chọn; `theme-sync.js`, `info.js`, `about.js`, `github-auth.js`, `workspace.js` và các Studio kiểm tra trạng thái đồng ý trước khi đọc/ghi `usad_language`/`usad_theme`.
+- **Xóa dữ liệu cá nhân:** `data-deletion.html` + `js/data-deletion.js` dùng API thật; `oauth_data` xử lý ngay, `account`/`personal_data` tạo yêu cầu `pending`; quản trị viên duyệt/từ chối ở panel “Dữ liệu & xóa” trong `/admin/`. Duyệt xóa thật hồ sơ, credentials, liên kết OAuth, phiên, thông báo, thống kê, workspace và giả định danh `users`; audit/consent history được giả định danh.
+- **OAuth:** chỉ còn Google, Facebook, GitHub, Discord. Bỏ tự động hợp nhất theo email — trùng email trả `oauth_account_exists`, buộc đăng nhập và liên kết trong workspace (state liên kết gắn user + hash phiên). Tài liệu cấu hình đổi tên thành `OAUTH_SETUP.md`.
+- **Hạ tầng:** migration V006 đã áp dụng trên `usad`; `USAD_POLICY_VERSION=2026-12-21` trong `/etc/usad/backend.env`; `usad-backend` active; bộ test `node --test tests/` pass 51/51.
+- **Chờ chủ dự án:** tạo 4 ứng dụng OAuth và điền client ID/secret thật để chuyển provider từ `CREDENTIALS_PENDING` sang `PRODUCTION_VERIFIED`; xác nhận pháp lý/chủ thể vận hành, đăng ký xử lý dữ liệu/đánh giá tác động, lịch xóa log/sao lưu.
